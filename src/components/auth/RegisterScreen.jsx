@@ -4,6 +4,8 @@ import colors from "../../theme/colors.js";
 import { useContext, useState } from "react";
 import ButtonCustom from "../buttons/ButtonCustom.jsx";
 import AuthContext from "../../contexts/AuthContext.js";
+import AppContext from "../../contexts/AppContext.js";
+import { validate } from "../../utils/validate.js";
 
 const initialValues = {
     fullName: "",
@@ -14,8 +16,11 @@ const initialValues = {
 
 export default function RegisterScreen({ navigation }) {
     const { onRegister, isPending } = useContext(AuthContext);
+    const { theme } = useContext(AppContext);
 
     const [values, setValues] = useState(initialValues);
+    const [errors, setErrors] = useState({});
+    const [touched, setTouched] = useState({});
 
     function changeHandler(name, value) {
         setValues(state => ({
@@ -24,12 +29,39 @@ export default function RegisterScreen({ navigation }) {
         }));
     };
 
+    function validateHandler(name, value) {
+
+        const fieldErrors = validate(values);
+
+        setErrors(fieldErrors);
+
+        setTouched((state) => ({
+            ...state,
+            [name]: true
+        }));
+    };
+
     async function submitHandler() {
+        const fieldErrors = validate(values);
+        setErrors(fieldErrors);
+
+        if (Object.keys(fieldErrors).length > 0) {
+            console.log(fieldErrors);
+
+            setValues((state) => ({
+                ...state,
+                password: ""
+            }));
+
+            return
+        }
 
         await onRegister(values.email, values.password, values.fullName);
 
         Keyboard.dismiss();
         setValues(initialValues);
+        setTouched({});
+        setErrors({});
     }
 
     return (
@@ -43,10 +75,40 @@ export default function RegisterScreen({ navigation }) {
                 </View>
 
                 <Text style={styles.loginText}>Create an account</Text>
-                <TextInput placeholder="FullName" value={values.fullName} onChangeText={(text) => changeHandler("fullName", text)} style={styles.input} />
-                <TextInput placeholder="Email" value={values.email} onChangeText={(text) => changeHandler("email", text)} style={styles.input} />
-                <TextInput placeholder="Password" value={values.password} onChangeText={(text) => changeHandler("password", text)} secureTextEntry style={styles.input} />
-                <TextInput placeholder="Confirm Password" value={values.confirmPassword} onChangeText={(text) => changeHandler("confirmPassword", text)} secureTextEntry style={styles.input} />
+                <TextInput
+                    placeholder="FullName"
+                    value={values.fullName}
+                    onChangeText={(text) => changeHandler("fullName", text)}
+                    style={[styles.input, touched.fullName && errors.fullName ? { borderColor: theme.colors.error } : ""]}
+                    onEndEditing={() => validateHandler("fullName", values.fullName)}
+                />
+                {errors.fullName && touched.fullName ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.fullName}</Text> : ""}
+                <TextInput
+                    placeholder="Email"
+                    value={values.email}
+                    onChangeText={(text) => changeHandler("email", text)}
+                    style={[styles.input, touched.email && errors.email ? { borderColor: theme.colors.error } : ""]}
+                    onEndEditing={() => validateHandler("email", values.email)}
+                />
+                {errors.email && touched.email ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.email}</Text> : ""}
+                <TextInput
+                    placeholder="Password"
+                    value={values.password}
+                    onChangeText={(text) => changeHandler("password", text)}
+                    secureTextEntry
+                    style={[styles.input, touched.password && errors.password ? { borderColor: theme.colors.error } : ""]}
+                    onEndEditing={() => validateHandler("password", values.password)}
+                />
+                {errors.password && touched.password ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.password}</Text> : ""}
+                <TextInput
+                    placeholder="Confirm Password"
+                    value={values.confirmPassword}
+                    onChangeText={(text) => changeHandler("confirmPassword", text)}
+                    secureTextEntry
+                    style={[styles.input, touched.confirmPassword && errors.confirmPassword ? { borderColor: theme.colors.error } : ""]}
+                    onEndEditing={() => validateHandler("confirmPassword", values.confirmPassword)}
+                />
+                {errors.confirmPassword && touched.confirmPassword ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.confirmPassword}</Text> : ""}
                 <ButtonCustom text="Register" background={styles.button} textColor={styles.buttonText} onPress={submitHandler} />
                 <Pressable onPress={() => navigation.goBack()}>
                     <Text style={styles.link}>Already have an account? Go to login</Text>
@@ -109,5 +171,10 @@ const styles = StyleSheet.create({
     buttonText: {
         color: colors.textOnPrimary,
         fontWeight: 700
+    },
+    error: {
+        fontSize: 10,
+        marginTop: -10,
+        textAlign: "center"
     }
 })

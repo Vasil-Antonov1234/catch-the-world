@@ -5,6 +5,7 @@ import ButtonPrimary from "../buttons/ButtonPrimary.jsx";
 import AuthContext from "../../contexts/AuthContext.js";
 import ButtonCustom from "../buttons/ButtonCustom.jsx";
 import { validate } from "../../utils/validate.js";
+import AppContext from "../../contexts/AppContext.js";
 
 const initialValues = {
     email: "",
@@ -14,6 +15,7 @@ const initialValues = {
 export default function LoginScreen({ navigation }) {
     const { onLogin, isPending } = useContext(AuthContext);
     const [values, setValues] = useState(initialValues);
+    const { theme } = useContext(AppContext);
 
     const [errors, setErrors] = useState({});
     const [touched, setTouched] = useState({});
@@ -23,19 +25,18 @@ export default function LoginScreen({ navigation }) {
             ...state,
             [name]: value
         }));
-
-        const fieldErrors = validate(value);
-        setErrors(fieldErrors);
     };
 
     function validateHandler(name, value) {
+
+        const fieldErrors = validate(values);
+
+        setErrors(fieldErrors);
+        
         setTouched((state) => ({
             ...state,
             [name]: true
         }));
-
-        const fieldErrors = validate(value);
-        setErrors(fieldErrors);
     };
 
     async function submitHandler() {
@@ -54,11 +55,12 @@ export default function LoginScreen({ navigation }) {
             return
         }
 
-        // await onLogin(values.email, values.password);
-        console.log("logged successfully")
+        await onLogin(values.email, values.password);
 
         Keyboard.dismiss();
         setValues(initialValues);
+        setTouched({});
+        setErrors({});
     };
 
     return (
@@ -71,8 +73,23 @@ export default function LoginScreen({ navigation }) {
             </View>
 
             <Text style={styles.loginText}>Login to continue</Text>
-            <TextInput placeholder="Email" value={values.email} onChangeText={(text) => changeHandler("email", text)} style={styles.input} />
-            <TextInput placeholder="Password" value={values.password} onChangeText={(text) => changeHandler("password", text)} secureTextEntry style={styles.input} />
+            <TextInput
+                placeholder="Email"
+                value={values.email}
+                onChangeText={(text) => changeHandler("email", text)}
+                onEndEditing={() => validateHandler("email", values.email)}
+                style={[styles.input, touched.email && errors.email  ? { borderColor: theme.colors.error } : ""]}
+            />
+            {errors.email && touched.email ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.email}</Text> : ""}
+            <TextInput
+                placeholder="Password"
+                value={values.password}
+                onChangeText={(text) => changeHandler("password", text)}
+                secureTextEntry
+                style={[styles.input, touched.password && errors.password ? { borderColor: theme.colors.error } : ""]}
+                onEndEditing={() => validateHandler("password", values.password)}
+            />
+            {errors.password && touched.password ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.password}</Text> : ""}
             <ButtonCustom text="Login" background={styles.button} textColor={styles.buttonText} onPress={submitHandler} />
             <Pressable onPress={() => navigation.navigate("Register")}>
                 <Text style={styles.link}>Don't have an account? Go to register</Text>
@@ -134,5 +151,10 @@ const styles = StyleSheet.create({
     buttonText: {
         color: colors.textOnPrimary,
         fontWeight: 700
+    },
+    error: {
+        fontSize: 10,
+        marginTop: -10,
+        textAlign: "center"
     }
 })
