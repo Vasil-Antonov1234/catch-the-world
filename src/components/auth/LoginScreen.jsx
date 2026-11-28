@@ -45,7 +45,6 @@ export default function LoginScreen({ navigation }) {
         setErrors(fieldErrors);
 
         if (Object.keys(fieldErrors).length > 0) {
-            console.log(fieldErrors);
 
             setValues((state) => ({
                 ...state,
@@ -78,7 +77,7 @@ export default function LoginScreen({ navigation }) {
                 value={values.email}
                 onChangeText={(text) => changeHandler("email", text)}
                 onEndEditing={() => validateHandler("email", values.email)}
-                style={[styles.input, touched.email && errors.email  ? { borderColor: theme.colors.error } : ""]}
+                style={[styles.input, touched.email && errors.email ? { borderColor: theme.colors.error } : ""]}
             />
             {errors.email && touched.email ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.email}</Text> : ""}
             <TextInput

@@ -16,6 +16,7 @@ import AppContext from '../contexts/AppContext.js';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { getErrorMessage } from '../utils/error.util.js';
 import { convertDate } from '../utils/convertDate.js';
+import { validate } from '../utils/validate.js';
 
 const initialValues = {
     name: "",
@@ -37,6 +38,9 @@ export default function ManageTripScreen({ navigation, route }) {
     const headerHeight = useHeaderHeight();
     const { theme } = useContext(AppContext);
     const scrollRef = useRef(null);
+
+    const [errors, setErrors] = useState({});
+    const [touched, setTouched] = useState({});
 
     const tripId = route.params?.tripId;
 
@@ -67,6 +71,18 @@ export default function ManageTripScreen({ navigation, route }) {
         setValues(state => ({
             ...state,
             [name]: value
+        }));
+    };
+
+    function validateHandler(name, value) {
+
+        const fieldErrors = validate(values);
+
+        setErrors(fieldErrors);
+
+        setTouched((state) => ({
+            ...state,
+            [name]: true
         }));
     };
 
@@ -171,6 +187,14 @@ export default function ManageTripScreen({ navigation, route }) {
     };
 
     async function submitHandler() {
+        const fieldErrors = validate(values);
+        setErrors(fieldErrors);
+
+        if (Object.keys(fieldErrors).length > 0) {
+
+            return;
+        };
+
         setIsPending(true);
 
         try {
@@ -197,6 +221,8 @@ export default function ManageTripScreen({ navigation, route }) {
             };
 
             setValues(initialValues);
+            setTouched({});
+            setErrors({});
             navigation.goBack();
         } catch (error) {
             Alert.alert(getErrorMessage(error));
@@ -225,12 +251,14 @@ export default function ManageTripScreen({ navigation, route }) {
                 <View style={styles.field}>
                     <Text style={[styles.label, { color: theme.colors.textPrimary }]}>Place name</Text>
                     <TextInput
-                        style={[styles.input, { backgroundColor: theme.colors.surface, borderColor: theme.colors.LightBlue, color: theme.colors.textPrimary }]}
+                        style={[styles.input, { backgroundColor: theme.colors.surface, borderColor: theme.colors.LightBlue, color: theme.colors.textPrimary }, touched.name && errors.name ? { borderColor: theme.colors.error } : ""]}
                         value={values.name}
                         onChangeText={(text) => changeHandler("name", text)}
-                        placeholder="Enter trip name"
+                        placeholder="Enter destination name"
                         placeholderTextColor="#9CA3AF"
+                        onEndEditing={() => validateHandler("name", values.name)}
                     />
+                    {errors.name && touched.name ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.name}</Text> : ""}
                 </View>
                 <View style={styles.field}>
                     <Text style={[styles.label, { color: theme.colors.textPrimary }]}>Poster</Text>
@@ -281,12 +309,14 @@ export default function ManageTripScreen({ navigation, route }) {
                 <View style={styles.field}>
                     <Text style={[styles.label, { color: theme.colors.textPrimary }]}>Location</Text>
                     <TextInput
-                        style={[styles.input, { backgroundColor: theme.colors.surface, borderColor: theme.colors.LightBlue, color: theme.colors.textPrimary }]}
+                        style={[styles.input, { backgroundColor: theme.colors.surface, borderColor: theme.colors.LightBlue, color: theme.colors.textPrimary }, touched.location && errors.location ? { borderColor: theme.colors.error } : ""]}
                         value={values.location}
                         onChangeText={(text) => changeHandler("location", text)}
                         placeholder="Enter location"
                         placeholderTextColor="#9CA3AF"
+                        onEndEditing={() => validateHandler("location", values.location)}
                     />
+                    {errors.location && touched.location ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.location}</Text> : ""}
                     <View style={styles.setLocationCtr}>
                         <Text style={[styles.text, { color: theme.colors.backgroundDarck }]}>or use my current location</Text>
                         <ButtonIcon
@@ -335,7 +365,7 @@ export default function ManageTripScreen({ navigation, route }) {
                     <View style={styles.dateButtonsCtr}>
                         <ButtonCustom
                             text={tripId ? "Edit dates" : "Set dates"}
-                            background={[styles.posterButton, { backgroundColor: theme.colors.LightBlue }]}
+                            background={[styles.posterButton, { backgroundColor: theme.colors.LightBlue }, (errors.startdate || errors.enddate) ? { borderColor: theme.colors.error, borderWidth: 1 } : ""]}
                             textColor={[styles.posterButtonText, { color: theme.colors.primary }]}
                             onPress={setDatesHandler}
                             icon="calendar"
@@ -343,6 +373,7 @@ export default function ManageTripScreen({ navigation, route }) {
                             iconColor={theme.colors.primary}
                         />
                     </View>
+                    {errors.startdate || errors.enddate ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.startdate}</Text> : ""}
                 </View>
 
                 {isShowModal ? <TripDatePicker onCancel={() => setIsShowModal(false)} onConfirm={setDateHandler} /> : ""}
@@ -472,5 +503,10 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center"
+    },
+    error: {
+        fontSize: 10,
+        marginTop: 4,
+        textAlign: "center"
     }
 });

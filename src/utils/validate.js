@@ -37,5 +37,33 @@ export function validate(values) {
 		errors["fullName"] = "Full name must be at least 2 characters long";
 	};
 
+	// Validate Trip Name
+	if (values.name === "") {
+		errors["name"] = "Trip name is required";
+	};
+
+	if (values.name && values.name.length < 2) {
+		errors["name"] = "Trip name must be at least 2 characters long";
+	};
+
+	// Validate Location
+	if (values.location === "") {
+		errors["location"] = "Location is required";
+	};
+
+	if (values.location && values.location.length < 2) {
+		errors["location"] = "Location must be at least 2 characters long";
+	};
+
+	// Validate Start Date
+	if (!values.startdate) {
+		errors["startdate"] = "Date for the trip is required";
+	};
+
+	// Validate End Date
+	if (!values.enddate) {
+		errors["enddate"] = "Date for the trip is required";
+	};
+
 	return errors;
 };
