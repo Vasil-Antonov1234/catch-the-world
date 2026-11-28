@@ -1,0 +1,41 @@
+export function validate(values) {
+	const errors = {};
+
+	// Validate Email
+	if (values.email === "") {
+		errors["email"] = "Email is required";
+	};
+
+	if (values.email && values.email.length < 9) {
+		errors["email"] = "Email must be at least 9 characters long";
+	};
+
+	if (values.email && !values.email.match(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)) {
+		errors["email"] = "Invalid email address";
+	};
+
+	// Validate Password
+	if (values.password === "") {
+		errors["password"] = "Password is required";
+	};
+
+	if (values.password && values.confirmPassword && values.password !== values.confirmPassword) {
+		errors["password"] = "Passwords mismatch";
+		errors["confirmPassword"] = "Password mismatch";
+	};
+
+	if (values.password && values.password.length < 6) {
+		errors["password"] = "Password must be at least 6 characters long";
+	};
+
+	// Validate Full Name
+	if (values.fullName === "") {
+		errors["fullName"] = "Full name is required"
+	};
+
+	if (values.fullName && values.fullName.length < 2) {
+		errors["fullName"] = "Full name must be at least 2 characters long";
+	};
+
+	return errors;
+};

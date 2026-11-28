@@ -1,9 +1,10 @@
-import { Pressable, View, Text, StyleSheet, TextInput, Keyboard, KeyboardAvoidingView, Platform, ActivityIndicator } from "react-native";
+import { Pressable, View, Text, StyleSheet, TextInput, Keyboard, KeyboardAvoidingView, Platform, ActivityIndicator, Alert } from "react-native";
 import colors from "../../theme/colors.js";
 import { useContext, useState } from "react";
 import ButtonPrimary from "../buttons/ButtonPrimary.jsx";
 import AuthContext from "../../contexts/AuthContext.js";
 import ButtonCustom from "../buttons/ButtonCustom.jsx";
+import { validate } from "../../utils/validate.js";
 
 const initialValues = {
     email: "",
@@ -12,35 +13,49 @@ const initialValues = {
 
 export default function LoginScreen({ navigation }) {
     const { onLogin, isPending } = useContext(AuthContext);
-   
     const [values, setValues] = useState(initialValues);
+
+    const [errors, setErrors] = useState({});
+    const [touched, setTouched] = useState({});
 
     function changeHandler(name, value) {
         setValues(state => ({
             ...state,
             [name]: value
         }));
+
+        const fieldErrors = validate(value);
+        setErrors(fieldErrors);
+    };
+
+    function validateHandler(name, value) {
+        setTouched((state) => ({
+            ...state,
+            [name]: true
+        }));
+
+        const fieldErrors = validate(value);
+        setErrors(fieldErrors);
     };
 
     async function submitHandler() {
 
-        if (!values.email) {
-            alert("Email is required");
-            return;
-        };
+        const fieldErrors = validate(values);
+        setErrors(fieldErrors);
 
-        if (!values.email.includes("@")) {
-            alert("Invalid email");
-            return;
-        };
+        if (Object.keys(fieldErrors).length > 0) {
+            console.log(fieldErrors);
 
-        if (!values.password) {
-            alert("Password is required");
-            return;
+            setValues((state) => ({
+                ...state,
+                password: ""
+            }));
+
+            return
         }
 
-
-        await onLogin(values.email, values.password);
+        // await onLogin(values.email, values.password);
+        console.log("logged successfully")
 
         Keyboard.dismiss();
         setValues(initialValues);
