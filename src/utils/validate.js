@@ -56,12 +56,12 @@ export function validate(values) {
 	};
 
 	// Validate Start Date
-	if (!values.startdate) {
+	if (values.startdate === null) {
 		errors["startdate"] = "Date for the trip is required";
 	};
 
 	// Validate End Date
-	if (!values.enddate) {
+	if (values.enddate === null) {
 		errors["enddate"] = "Date for the trip is required";
 	};
 

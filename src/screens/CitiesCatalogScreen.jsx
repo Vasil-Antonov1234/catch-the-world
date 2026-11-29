@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import colors from "../theme/colors.js";
-import { StyleSheet, View, TextInput, Pressable, ScrollView, Text, Keyboard, FlatList, Alert } from "react-native";
+import { StyleSheet, View, TextInput, Pressable, ScrollView, Text, Keyboard, Alert } from "react-native";
+import { FlatList } from "react-native-gesture-handler";
 import JourneyCard from "../components/journey-card/JourneyCard.jsx";
 import CityDetailsScreen from "./CityDetailsScreen.jsx";
 import ButtonIcon from "../components/buttons/ButtonIcon.jsx";

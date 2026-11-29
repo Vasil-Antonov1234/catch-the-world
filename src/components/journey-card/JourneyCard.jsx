@@ -1,11 +1,10 @@
-import { View, Text, StyleSheet, Image, Pressable } from "react-native";
+import { View, Text, StyleSheet, Image, Pressable, useWindowDimensions, PixelRatio } from "react-native";
 import { useContext } from "react";
 import AppContext from "../../contexts/AppContext.js";
 import colors from "../../theme/colors.js";
 import ButtonSecondaty from "../buttons/ButtonSecondary.jsx";
 import ButtonIcon from "../buttons/ButtonIcon.jsx";
 import Animated from 'react-native-reanimated';
-// import { Icon } from "react-native-paper";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 
@@ -27,6 +26,12 @@ export default function JourneyCard({ place: {
 }) {
     const { theme, addToWishlist, wishList } = useContext(AppContext);
     const navigation = useNavigation();
+    const { width } = useWindowDimensions();
+    const fontScale = PixelRatio.getFontScale();
+
+    const isSmallScreen = width < 360;
+    const isLargeText = fontScale > 1.15;
+    const posterWidth = isSmallScreen || isLargeText ? "48%" : "58%";
 
     const isInWishlist = !!(wishList.find((x) => x.id === id));
 
@@ -34,10 +39,10 @@ export default function JourneyCard({ place: {
         <>
             <Animated.View style={style}>
                 <Pressable
-                    style={({ pressed }) => [{ elevation: pressed ? 0 : 3 }, styles.container, { backgroundColor: theme.colors.surface, shadowColor: colors.shadowColor }]}
+                    style={({ pressed }) => [{ elevation: pressed ? 0 : 3 }, styles.container, { backgroundColor: theme.colors.surface, shadowColor: colors.shadowColor, height: Math.max(110, 110 * Math.min(fontScale, 1.3)) }]}
                     onPress={() => pressHandler(id, wishlistId)}
                 >
-                    <View style={styles.posterCtr}>
+                    <View style={[styles.posterCtr, { width: posterWidth }]}>
                         <Image
                             source={{ uri: poster }}
                             style={styles.poster}
@@ -45,25 +50,42 @@ export default function JourneyCard({ place: {
                     </View>
                     <View style={styles.containerSecondary}>
                         <View style={styles.containerSecondaryHeader}>
-                            <Text style={[styles.title, { color: theme.colors.textPrimary }]}>{name}</Text>
+                            <Text
+                                style={[styles.title, { color: theme.colors.textPrimary }]}
+                                numberOfLines={isLargeText ? 2 : 1}
+                                ellipsizeMode="tail"
+                                maxFontSizeMultiplier={1.25}
+                            >
+                                {name}
+                            </Text>
                             <View style={styles.ratingCtr}>
                                 <Ionicons name="star" color={theme.colors.golden} size={14}/>
-                                <Text style={[styles.textBold, { color: theme.colors.textSecondary }]}>{rating}/5</Text>
+                                <Text
+                                    style={[styles.textBold, { color: theme.colors.textSecondary }]}
+                                    maxFontSizeMultiplier={1.25}
+                                >
+                                    {rating}/5
+                                </Text>
                             </View>
                         </View>
-                        <View>
-                            <View style={styles.locationCtr}>
-                                <Ionicons name="location" color={theme.colors.backgroundDarck} size={30} />
-                                <Text style={[styles.textBold, { color: theme.colors.textSecondary }]}>{location}</Text>
-                            </View>
+                        <View style={styles.locationCtr}>
+                            <Ionicons name="location" color={theme.colors.backgroundDarck} size={24} />
+                            <Text
+                                style={[styles.textBold, styles.locationText, { color: theme.colors.textSecondary }]}
+                                numberOfLines={2}
+                                ellipsizeMode="tail"
+                                maxFontSizeMultiplier={1.25}
+                            >
+                                {location}
+                            </Text>
                         </View>
                         <View style={styles.containerSecondaryFavoritre}>
-                            {isInWishlist ? <Ionicons name={"heart-circle"} size={30} color={theme.colors.error} /> : ""}
+                            {isInWishlist ? <Ionicons name={"heart-circle"} size={26} color={theme.colors.error} /> : ""}
                         </View>
                     </View>
                 </Pressable>
             </Animated.View>
-            <View style={[styles.hiddenMenu, hiddenMenuStyle ]}>
+            <View style={[styles.hiddenMenu, { top: posterWidth === "48%" ? "10%" : "0%" }, hiddenMenuStyle ]}>
                 <View style={styles.actionContainer}>
                     <ButtonIcon
                         color="white"
@@ -115,7 +137,8 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 14,
         fontWeight: 'bold',
-        flexShrink: 1
+        flexShrink: 1,
+        marginRight: 4
     },
     containerSecondary: {
         flex: 1,
@@ -127,6 +150,7 @@ const styles = StyleSheet.create({
     containerSecondaryHeader: {
         width: "100%",
         flexDirection: "row",
+        alignItems: "flex-start",
         justifyContent: "space-between"
     },
     containerSecondaryFavoritre: {
@@ -145,7 +169,6 @@ const styles = StyleSheet.create({
         borderRadius: 15,
         marginTop: 20,
         position: "absolute",
-        top: "0%",
         left: "0%",
         zIndex: -1,
         alignItems: "flex-end",
@@ -166,10 +189,17 @@ const styles = StyleSheet.create({
     },
     locationCtr: {
         flexDirection: "row",
-        alignItems: "flex-end",
+        alignItems: "center",
+        minHeight: 24
+    },
+    locationText: {
+        flex: 1,
+        flexShrink: 1
     },
     ratingCtr: {
         flexDirection: "row",
-        gap: 3
+        alignItems: "center",
+        gap: 3,
+        flexShrink: 0
     }
 })

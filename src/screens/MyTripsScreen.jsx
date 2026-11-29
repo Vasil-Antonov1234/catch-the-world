@@ -69,11 +69,11 @@ const styles = StyleSheet.create({
     },
     container: {
         padding: 24,
-        gap: 20
+        gap: 10
     },
     row: {
         justifyContent: "center",
-        gap: 20
+        gap: 10
     },
     buttonWrapper: {
         position: "absolute",
