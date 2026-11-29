@@ -79,6 +79,7 @@ api.interceptors.response.use(
             original.headers.Authorization = `Bearer ${newToken}`;
             return api.request(original);
         } catch (refreshError) {
+            console.log("refresh error:", refreshError.message, refreshError.response?.status);
             // axios network errors have `request` but no `response`.
             // Server rejections have `response`. Our own errors have neither.
             if (refreshError.response || !refreshError.request) {

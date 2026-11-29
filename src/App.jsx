@@ -9,7 +9,7 @@ import AppContext from './contexts/AppContext.js';
 import Banner from './components/banner/Banner.jsx';
 
 export default function App() {
-    const { isAuthenticated } = useContext(AuthContext);
+    const { isAuthenticated, auth } = useContext(AuthContext);
     const { theme, isDarkTheme } = useContext(AppContext);
 
     return (

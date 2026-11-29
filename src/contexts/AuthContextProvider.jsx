@@ -10,11 +10,12 @@ import { auth, setAccessToken, setAuthHandlers } from "../api/api.js";
 import { refresh } from "@react-native-community/netinfo";
 
 export default function AuthContextProvider({ children }) {
-    const [session, setSession] = useSecureState("auth", null);
+    const [session, setSession, isSessionLoaded] = useSecureState("auth", null);
     const [isPending, setIsPending] = useState(false);
     const { clearWishlist, resetTheme } = useContext(AppContext);
 
     const sessionRef = useRef(null);
+    sessionRef.current = session;
 
     useEffect(() => {
         setAuthHandlers({
@@ -25,16 +26,25 @@ export default function AuthContextProvider({ children }) {
                     throw new Error("No refresh token");
                 };
 
-                console.log("try to sent refresh token")
-                const response = await auth.post("/token?grant_type=refresh_token", {
-                    refresh_token: current.refresh_token,
-                });
+                try {
+                    const response = await auth.post("/token?grant_type=refresh_token", {
+                        refresh_token: current?.refresh_token,
+                    });
 
-                sessionRef.current = response.data;
-                setSession(JSON.stringify(response.data));
-                setAccessToken(response.data.access_token);
+                    if (!response.data?.access_token) {
+                        throw new Error("No access token in refresh response");
+                    };
 
-                return response.data.access_token;
+                    sessionRef.current = response.data;
+                    setSession(response.data);
+                    setAccessToken(response.data.access_token);
+
+                    return response.data.access_token;
+                } catch (error) {
+                    console.log("refresh failed:", error.response?.status, error.response?.data, error.message);
+                    throw error
+                }
+
             },
             onExpired: onLogout
         });
