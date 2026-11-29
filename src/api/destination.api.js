@@ -33,10 +33,31 @@ export async function getById(id) {
 export async function getTopDestinations() {
 
     try {
-        const result = await api.get("/destinations?order=rating.desc.nullslast,name.asc&limit=5");
+        // const result = await api.get("/destinations?order=rating.desc.nullslast,name.asc&limit=5");
+        const result = await api.get("/destinations", {
+            params: {
+                order: "rating.desc.nullslast,name.asc",
+                limit: 5
+            }
+        });
         return result.data;
     } catch (error) {
         Alert.alert(getErrorMessage(error));
     };
 
 };
+
+export async function getBySearchQuery(query) {
+
+    try {
+        const result = await api.get("/destinations", {
+            params: {
+                name: `ilike.*${query}*`
+            }
+        });
+
+        return result.data;
+    } catch (error) {
+        Alert.alert(getErrorMessage(error));
+    };
+}

@@ -6,14 +6,17 @@ import colors from "../theme/colors.js";
 import { View, Text, StyleSheet, Keyboard } from "react-native";
 import { useContext } from "react";
 import AppContext from "../contexts/AppContext.js";
+import { destinationsApi } from "../api/index.js";
 
 const Stack = createStackNavigator();
 
 export default function HomeNavigator() {
     const { theme } = useContext(AppContext);
 
-    function searchHandler(query) {
-        alert(query)
+    async function searchHandler(query) {
+        const result = await destinationsApi.getBySearchQuery(query);
+
+
     };
 
     function cancelHandler() {
@@ -28,7 +31,7 @@ export default function HomeNavigator() {
                 options={{
                     headerTitle: () =>
                         <View style={[styles.logoCtr, { backgroundColor: theme.colors.primary }]}>
-                            <Text style={[styles.logoL, { color: theme.colors.textOnPrimary }]}>Catch <Text style={[styles.logoM, { color: theme.colors.textOnPrimary }]}>the </Text><Text style={[styles.loroR, { color: theme.colors.logo }]}>World</Text></Text>
+                            <Text style={[styles.logoL, { color: theme.colors.textOnPrimary }]}>Catch <Text style={[styles.logoM, { color: theme.colors.textOnPrimary }]}>the </Text><Text style={[styles.logoR, { color: theme.colors.logo }]}>World</Text></Text>
                         </View>,
                     headerTitleAlign: "center",
                     headerStyle: {
@@ -59,15 +62,17 @@ export default function HomeNavigator() {
                 name='CitiesCatalog'
                 component={CitiesCatalogScreen}
                 options={{
-                    headerSearchBarOptions: {
-                        headerIconColor: "black",
-                        barTintColor: theme.colors.surface,
-                        placeholder: "Search...",
-                        onChangeText: (event) => event.nativeEvent.text === "" ? cancelHandler() : "",
-                        onSubmitEditing: (event) => searchHandler(event.nativeEvent.text),
-                        // onCancelButtonPress/onCloseButtonPress: () => cancelHandler()
-                    },
+                    // headerSearchBarOptions: {
+                    //     headerIconColor: "black",
+                    //     barTintColor: theme.colors.surface,
+                    //     placeholder: "Search by name and location...",
+                    //     onChangeText: (event) => event.nativeEvent.text === "" ? cancelHandler() : "",
+                    //     onSubmitEditing: (event) => searchHandler(event.nativeEvent.text),
+                    // },
                     title: "Explore Cities",
+                    headerTitleStyle: {
+                        fontSize: 18
+                    },
                     headerStyle: {
                         backgroundColor: theme.colors.LightBlue,
                         borderBottomLeftRadius: 20,
@@ -93,7 +98,7 @@ const styles = StyleSheet.create({
         fontSize: 20,
         fontWeight: '900',
     },
-    loroR: {
+    logoR: {
         fontSize: 20,
         fontWeight: '900',
     },

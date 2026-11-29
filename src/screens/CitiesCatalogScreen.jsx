@@ -9,11 +9,13 @@ import CreatePlace from "../components/create-place/CreatePlace.jsx";
 import { destinationsApi } from "../api/index.js";
 import SwipeablePlaceCard from "../components/SwipablePlace/SwipeablePlaceCard.jsx";
 import AppContext from "../contexts/AppContext.js";
+import SearchInput from "../components/search-input/SearchInput.jsx";
 
 export default function CitiesCatalogScreen({ route, navigation }) {
     const [showModal, setShowModal] = useState(false);
     const [cities, setCities] = useState([]);
     const { addToWishlist } = useContext(AppContext);
+    const [searchQuery, setSearchQuery] = useState("");
 
     const continentId = route.params.continentId;
 
@@ -43,8 +45,30 @@ export default function CitiesCatalogScreen({ route, navigation }) {
         addToWishlist(item);
     };
 
+    async function searchHandler(query) {
+        setSearchQuery(query);
+
+        console.log(searchQuery)
+    }
+
+    // <TextInput
+    //     style={[styles.input, { backgroundColor: theme.colors.surface, borderColor: theme.colors.LightBlue, color: theme.colors.textPrimary }, touched.name && errors.name ? { borderColor: theme.colors.error } : ""]}
+    //     value={values.name}
+    //     onChangeText={(text) => changeHandler("name", text)}
+    //     placeholder="Enter destination name"
+    //     placeholderTextColor="#9CA3AF"
+    //     onEndEditing={() => validateHandler("name", values.name)}
+    // />
+
     return (
         <>
+
+            <SearchInput
+                value={searchQuery}
+                onChangeText={searchHandler}
+                placeholder="Search by Name and Location..."
+            />
+
             <FlatList
                 data={cities}
                 renderItem={({ item }) => <SwipeablePlaceCard

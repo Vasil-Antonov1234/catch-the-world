@@ -52,7 +52,7 @@ export default function HomeScreen({ navigation }) {
                     </ScrollView>
                 </> : ""
             }
-            <Text style={[styles.title, {color: theme.colors.primary}]}>Area</Text>
+            <Text style={[styles.title, {color: theme.colors.primary}]}>Select a Location</Text>
             <View style={styles.continentContainer} >
                 {continents?.map((c) => <ContinentCard
                     key={c.id}

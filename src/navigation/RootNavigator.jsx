@@ -25,7 +25,7 @@ export default function RootNavigator() {
             },
             headerTitle: () =>
                 <View style={[styles.logoCtr, {backgroundColor: theme.colors.primary}]}>
-                    <Text style={[styles.logoL, {color: theme.colors.textOnPrimary}]}>Catch <Text style={[styles.logoM, {color: theme.colors.textOnPrimary}]}>the </Text><Text style={[styles.loroR, {color: theme.colors.accent}]}>World</Text></Text>
+                    <Text style={[styles.logoL, {color: theme.colors.textOnPrimary}]}>Catch <Text style={[styles.logoM, {color: theme.colors.textOnPrimary}]}>the </Text><Text style={[styles.logoR, {color: theme.colors.accent}]}>World</Text></Text>
                 </View>,
             headerTitleAlign: "center",
             // headerTitleContainerStyle: {left: 0, right: 0},
@@ -38,7 +38,7 @@ export default function RootNavigator() {
                 name="HomeTab"
                 component={HomeNavigator}
                 options={{
-                    tabBarIcon: ({ color, size }) => <Ionicons name="home" color={color} size={size} />,
+                    tabBarIcon: ({ color, size }) => <Ionicons name="earth" color={color} size={size} />,
                     title: "Home",
                     headerShown: false
                 }}
@@ -48,7 +48,7 @@ export default function RootNavigator() {
                 name="WishlistTab"
                 component={WishListNavigator}
                 options={{
-                    tabBarIcon: ({ color, size }) => <Ionicons name="compass" color={color} size={size} />,
+                    tabBarIcon: ({ color, size }) => <Ionicons name="star" color={color} size={size} />,
                     title: "Wishlist",
                     tabBarBadge: wishList.length > 0 ? wishList.length : undefined,
                     tabBarBadgeStyle: { backgroundColor: theme.colors.error, fontSize: 7, fontWeight: 700 },
@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
         fontSize: 20,
         fontWeight: '900'
     },
-    loroR: {
+    logoR: {
         fontSize: 20,
         fontWeight: '900'
     },
