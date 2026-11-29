@@ -1,4 +1,5 @@
-import { View, Text, StyleSheet, FlatList } from "react-native";
+import { View, Text, StyleSheet } from "react-native";
+import { FlatList, GestureDetector, useNativeGesture } from "react-native-gesture-handler";
 import ButtonCustom from "../components/buttons/ButtonCustom.jsx";
 import colors from "../theme/colors.js";
 import { useContext } from "react";
@@ -18,24 +19,30 @@ export default function WishlistScreen({ navigation }) {
         removeFromWishlist(item.wishlistId);
     };
 
+    const scrollGesture = useNativeGesture()
+
     return (
 
         <View style={styles.container}>
             <Text style={styles.title}>Wishlist</Text>
             {wishList.length === 0 ?
                 <Text style={styles.text}>Your wishlist is empty</Text> :
-                <FlatList
-                    data={wishList}
-                    renderItem={({ item }) => <SwipeablePlaceCard
-                        place={item}
-                        pressHandler={selectDates}
-                        onHiddenButtonPress={removeHandler}
-                        icon="delete"
-                        hiddenMenuStyle={{ backgroundColor: "#D64545"}}
-                        iconLabel="Delete from"
-                    />}
-                    showsVerticalScrollIndicator={false}
-                />
+                <GestureDetector gesture={scrollGesture}>
+                    <FlatList
+                        data={wishList}
+                        renderItem={({ item }) => <SwipeablePlaceCard
+                            place={item}
+                            pressHandler={selectDates}
+                            onHiddenButtonPress={removeHandler}
+                            icon="delete"
+                            hiddenMenuStyle={{ backgroundColor: "#D64545" }}
+                            iconLabel="Delete from"
+                            scrollGesture={scrollGesture}
+                        />}
+                        showsVerticalScrollIndicator={false}
+                        keyExtractor={(item) => item.wishlistId}
+                    />
+                </GestureDetector>
             }
         </View>
     );

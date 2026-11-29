@@ -2,10 +2,13 @@ import { GestureDetector, usePanGesture } from "react-native-gesture-handler";
 import JourneyCard from "../journey-card/JourneyCard.jsx";
 import { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 
-export default function SwipeablePlaceCard(props) {
+export default function SwipeablePlaceCard({scrollGesture, ...props}) {
     const translateX = useSharedValue(0);
 
     const pan = usePanGesture({
+        activeOffsetX: [-12, 12],
+        failOffsetY: [-8, 8],
+        simultaneousWith: scrollGesture,
         onBegin() {
 
         },
