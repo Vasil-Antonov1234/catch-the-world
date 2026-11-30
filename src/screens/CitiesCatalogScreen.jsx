@@ -16,6 +16,7 @@ export default function CitiesCatalogScreen({ route, navigation }) {
     const [cities, setCities] = useState([]);
     const { addToWishlist } = useContext(AppContext);
     const [searchQuery, setSearchQuery] = useState("");
+    const [isSearch, setIsSearch] = useState(false);
 
     const continentId = route.params.continentId;
 
@@ -45,20 +46,36 @@ export default function CitiesCatalogScreen({ route, navigation }) {
         addToWishlist(item);
     };
 
-    async function searchHandler(query) {
+    function onChangeSearchHandler(query) {
         setSearchQuery(query);
 
-        console.log(searchQuery)
-    }
+        if (!query.trim()) {
+            setIsSearch(false);
+        };
+    };
+
+    async function submitSearchHandler(query) {
+        const result = await destinationsApi.getBySearchQuery(query);
+        setCities(result);
+        setIsSearch(true);
+    };
 
     return (
         <>
 
             <SearchInput
                 value={searchQuery}
-                onChangeText={searchHandler}
+                onChangeText={onChangeSearchHandler}
                 placeholder="Search by Name and Location..."
+                onSubmitEditing={submitSearchHandler}
+                onSetIsSearch={setIsSearch}
             />
+
+            {searchQuery.trim() && isSearch &&
+                <View>
+                    <Text>Result for {searchQuery}</Text>
+                </View>
+            }
 
             <FlatList
                 data={cities}

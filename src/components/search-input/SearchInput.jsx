@@ -1,17 +1,19 @@
-import { View, TextInput, Pressable, Text, StyleSheet } from "react-native";
+import { View, TextInput, Pressable, Text, StyleSheet, Keyboard } from "react-native";
 import colors from "../../theme/colors.js";
 
-// <TextInput
-//     style={[styles.input, { backgroundColor: theme.colors.surface, borderColor: theme.colors.LightBlue, color: theme.colors.textPrimary }, touched.name && errors.name ? { borderColor: theme.colors.error } : ""]}
-//     value={values.name}
-//     onChangeText={(text) => changeHandler("name", text)}
-//     placeholder="Enter destination name"
-//     placeholderTextColor="#9CA3AF"
-//     onEndEditing={() => validateHandler("name", values.name)}
-// />
+export default function SearchInput({
+    value = "",
+    onChangeText = () => { },
+    placeholder = "",
+    onSubmitEditing = () => { },
+    onSetIsSearch = () => { }
+}) {
+    function clearHandler() {
+        onChangeText("");
+        onSetIsSearch(false);
+        Keyboard.dismiss();
+    };
 
-
-export default function SearchInput({ value = "", onChangeText = () => {}, placeholder = "" }) {
     return (
         <View style={styles.container}>
             <TextInput
@@ -23,9 +25,10 @@ export default function SearchInput({ value = "", onChangeText = () => {}, place
                 autoCapitalize="none"
                 autoCorrect={false}
                 returnKeyType="search"
+                onSubmitEditing={({ nativeEvent: { text } }) => onSubmitEditing(text)}
             />
             {value.length > 0 && (
-                <Pressable onPress={() => onChangeText("")} hitSlop={10}>
+                <Pressable onPress={clearHandler} hitSlop={10}>
                     <Text style={styles.clear}>✕</Text>
                 </Pressable>
             )}
@@ -48,7 +51,7 @@ const styles = StyleSheet.create({
     input: {
         flex: 1,
         paddingVertical: 12,
-        fontSize: 16,
+        fontSize: 12,
         color: colors.textPrimary,
     },
     clear: {

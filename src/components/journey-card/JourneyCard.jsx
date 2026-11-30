@@ -105,7 +105,7 @@ export default function JourneyCard({ place: {
                             onPress={hiddenButtonPressHandler}
                         />
                         <View style={styles.textWrapper}>
-                            <Text style={styles.menuText}>{iconLabel}</Text>
+                            <Text ellipsizeMode="tail" numberOfLines={1} style={styles.menuText}>{iconLabel}</Text>
                             <Text style={styles.menuText}>wishlist</Text>
                         </View>
                     </View>

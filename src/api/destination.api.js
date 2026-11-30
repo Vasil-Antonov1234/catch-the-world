@@ -52,7 +52,7 @@ export async function getBySearchQuery(query) {
     try {
         const result = await api.get("/destinations", {
             params: {
-                name: `ilike.*${query}*`
+                or: `(name.ilike.*${query}*,location.ilike.*${query}*)`
             }
         });
 
