@@ -34,18 +34,6 @@ export default function CityDetailsScreen({ navigation, route }) {
 
     const isInWishList = !!(wishList.find((x) => placeId === x.id));
 
-    // function closeEditPlaceHandler() {
-    //     setShowEditPlace(false);
-    // };
-
-    // async function editHandler() {
-    //     Alert.alert("Edit");
-    // };
-
-    // function deleteHandler() {
-    //     Alert.alert("Delete");
-    // };
-
     return (
         <ScrollView contentContainerStyle={styles.content}>
             <View>
@@ -100,7 +88,7 @@ export default function CityDetailsScreen({ navigation, route }) {
                 /> */}
 
                 {isInWishList ?
-                    <Text style={[styles.addedText, {color: theme.colors.textPrimary}]}>Added to the wishlist</Text> :
+                    <Text style={[styles.addedText, {color: theme.colors.textPrimary}]}>Added to your wishlist</Text> :
                     <ButtonCustom
                         text="Add to Wishlist"
                         background={[styles.button, {backgroundColor: theme.colors.primary}]}

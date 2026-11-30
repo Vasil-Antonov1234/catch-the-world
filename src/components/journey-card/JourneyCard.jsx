@@ -17,8 +17,8 @@ export default function JourneyCard({ place: {
     description,
     wishlistId
 },
-    pressHandler = () => {},
-    onHiddenButtonPress = () => {},
+    pressHandler = () => { },
+    onHiddenButtonPress = () => { },
     style = {},
     icon = "",
     hiddenMenuStyle = {},
@@ -59,7 +59,7 @@ export default function JourneyCard({ place: {
                                 {name}
                             </Text>
                             <View style={styles.ratingCtr}>
-                                <Ionicons name="star" color={theme.colors.golden} size={14}/>
+                                <Ionicons name="star" color={theme.colors.golden} size={14} />
                                 <Text
                                     style={[styles.textBold, { color: theme.colors.textSecondary }]}
                                     maxFontSizeMultiplier={1.25}
@@ -85,27 +85,33 @@ export default function JourneyCard({ place: {
                     </View>
                 </Pressable>
             </Animated.View>
-            <View style={[styles.hiddenMenu, { top: posterWidth === "48%" ? "10%" : "0%" }, hiddenMenuStyle ]}>
-                <View style={styles.actionContainer}>
-                    <ButtonIcon
-                        color="white"
-                        icon={icon}
-                        size={40}
-                        onPress={() => onHiddenButtonPress({
-                            id,
-                            name,
-                            poster,
-                            location,
-                            rating,
-                            description,
-                            wishlistId
-                        })}
-                    />
-                    <View style={styles.textWrapper}>
-                        <Text style={styles.menuText}>{iconLabel}</Text>
-                        <Text style={styles.menuText}>wishlist</Text>
+            <View style={[styles.hiddenMenu, { top: posterWidth === "48%" ? "10%" : "0%" }, hiddenMenuStyle]}>
+                {isInWishlist && !wishlistId ?
+                    <View style={[styles.textWrapper, { height: "100%" }]}>
+                        <Text style={styles.menuText}>Added to</Text>
+                        <Text style={styles.menuText}>your wishlist</Text>
+                    </View> :
+                    <View style={styles.actionContainer}>
+                        <ButtonIcon
+                            color="white"
+                            icon={icon}
+                            size={40}
+                            onPress={() => onHiddenButtonPress({
+                                id,
+                                name,
+                                poster,
+                                location,
+                                rating,
+                                description,
+                                wishlistId
+                            })}
+                        />
+                        <View style={styles.textWrapper}>
+                            <Text style={styles.menuText}>{iconLabel}</Text>
+                            <Text style={styles.menuText}>wishlist</Text>
+                        </View>
                     </View>
-                </View>
+                }
             </View>
         </>
     );
@@ -180,7 +186,10 @@ const styles = StyleSheet.create({
     },
     textWrapper: {
         marginTop: -10,
-        alignItems: "center"
+        alignItems: "center",
+        justifyContent: "center",
+        width: "17%",
+        // height: "100%"
     },
     menuText: {
         color: "white",
