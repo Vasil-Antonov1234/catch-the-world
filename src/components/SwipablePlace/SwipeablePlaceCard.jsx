@@ -25,6 +25,10 @@ export default function SwipeablePlaceCard({scrollGesture, ...props}) {
         }
     });
 
+    function resetPosition() {
+        translateX.value = withSpring(0);
+    }
+
     const animatedStyle = useAnimatedStyle(() => {
         return {
             transform: [{ translateX: translateX.value }]
@@ -33,7 +37,7 @@ export default function SwipeablePlaceCard({scrollGesture, ...props}) {
 
     return (
         <GestureDetector gesture={pan}>
-            <JourneyCard {...props} style={animatedStyle} />
+            <JourneyCard {...props} style={animatedStyle} resetPosition={resetPosition} />
         </GestureDetector>
     );
 }

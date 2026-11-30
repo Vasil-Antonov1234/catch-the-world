@@ -22,7 +22,8 @@ export default function JourneyCard({ place: {
     style = {},
     icon = "",
     hiddenMenuStyle = {},
-    iconLabel = "press"
+    iconLabel = "press",
+    resetPosition = () => {}
 }) {
     const { theme, addToWishlist, wishList } = useContext(AppContext);
     const navigation = useNavigation();
@@ -34,6 +35,11 @@ export default function JourneyCard({ place: {
     const posterWidth = isSmallScreen || isLargeText ? "48%" : "58%";
 
     const isInWishlist = !!(wishList.find((x) => x.id === id));
+
+    function hiddenButtonPressHandler() {
+        resetPosition();
+        onHiddenButtonPress({ id, name, poster, location, rating, description, wishlistId });
+    }
 
     return (
         <>
@@ -96,15 +102,7 @@ export default function JourneyCard({ place: {
                             color="white"
                             icon={icon}
                             size={40}
-                            onPress={() => onHiddenButtonPress({
-                                id,
-                                name,
-                                poster,
-                                location,
-                                rating,
-                                description,
-                                wishlistId
-                            })}
+                            onPress={hiddenButtonPressHandler}
                         />
                         <View style={styles.textWrapper}>
                             <Text style={styles.menuText}>{iconLabel}</Text>

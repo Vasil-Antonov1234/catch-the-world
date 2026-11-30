@@ -51,15 +51,6 @@ export default function CitiesCatalogScreen({ route, navigation }) {
         console.log(searchQuery)
     }
 
-    // <TextInput
-    //     style={[styles.input, { backgroundColor: theme.colors.surface, borderColor: theme.colors.LightBlue, color: theme.colors.textPrimary }, touched.name && errors.name ? { borderColor: theme.colors.error } : ""]}
-    //     value={values.name}
-    //     onChangeText={(text) => changeHandler("name", text)}
-    //     placeholder="Enter destination name"
-    //     placeholderTextColor="#9CA3AF"
-    //     onEndEditing={() => validateHandler("name", values.name)}
-    // />
-
     return (
         <>
 
