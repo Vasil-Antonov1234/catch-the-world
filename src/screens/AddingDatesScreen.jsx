@@ -18,13 +18,23 @@ export default function AddingDatesScreen({ navigation, route }) {
 
     const placeId = route.params.placeId;
     const wishlistId = route.params.wishlistId;
+    const userId = route.params.user_id;
+
+    console.log(userId);
 
     useEffect(() => {
 
         (async () => {
 
             try {
-                const currentPlaceData = await destinationsApi.getById(placeId);
+
+                let currentPlaceData = {};
+
+                if (userId) {
+                    currentPlaceData = await tripsApi.getById(placeId);
+                } else {
+                    currentPlaceData = await destinationsApi.getById(placeId);
+                }
 
                 setCurrentPlace(currentPlaceData);
             } catch (error) {

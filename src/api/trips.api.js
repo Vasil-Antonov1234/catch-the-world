@@ -35,9 +35,13 @@ export async function uploadImage(file, fileName) {
     };
 };
 
-export async function getAll() {
+export async function getAll(userId) {
     try {
-        const result = await api.get("/trips");
+        const result = await api.get("/trips", {
+            params: {
+                user_id: `eq.${userId}`
+            }
+        });
 
         return result.data;
     } catch (error) {

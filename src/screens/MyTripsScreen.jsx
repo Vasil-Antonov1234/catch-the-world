@@ -6,15 +6,21 @@ import TripCard from "../components/trip-card/TripCard.jsx";
 import AppContext from "../contexts/AppContext.js";
 import ButtonIcon from "../components/buttons/ButtonIcon.jsx";
 import { useFocusEffect } from "@react-navigation/native";
+import AuthContext from "../contexts/AuthContext.js";
 
 export default function MyTripsScreen({ navigation }) {
     const { theme } = useContext(AppContext);
+    const { user } = useContext(AuthContext);
     const [refreshing, setRefreshing] = useState(false);
     const [trips, setTrips] = useState([]);
 
     useEffect(() => {
+        if (!user || !user.sub) {
+            return
+        }
+
         refreshHandler();
-    }, [])
+    }, [user])
 
     useFocusEffect(
         useCallback(() => {
@@ -26,7 +32,7 @@ export default function MyTripsScreen({ navigation }) {
         setRefreshing(true);
 
         try {
-            const tripsData = await tripsApi.getAll();
+            const tripsData = await tripsApi.getAll(user.sub);
 
             setTrips(tripsData);
         } catch (error) {

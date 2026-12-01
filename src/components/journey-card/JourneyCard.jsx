@@ -7,6 +7,7 @@ import ButtonIcon from "../buttons/ButtonIcon.jsx";
 import Animated from 'react-native-reanimated';
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
+import AuthContext from "../../contexts/AuthContext.js";
 
 export default function JourneyCard({ place: {
     id,
@@ -15,7 +16,8 @@ export default function JourneyCard({ place: {
     location,
     rating,
     description,
-    wishlistId
+    wishlistId,
+    user_id
 },
     pressHandler = () => { },
     onHiddenButtonPress = () => { },
@@ -23,9 +25,10 @@ export default function JourneyCard({ place: {
     icon = "",
     hiddenMenuStyle = {},
     iconLabel = "press",
-    resetPosition = () => {}
+    resetPosition = () => { }
 }) {
     const { theme, addToWishlist, wishList } = useContext(AppContext);
+    const { user } = useContext(AuthContext);
     const navigation = useNavigation();
     const { width } = useWindowDimensions();
     const fontScale = PixelRatio.getFontScale();
@@ -35,6 +38,8 @@ export default function JourneyCard({ place: {
     const posterWidth = isSmallScreen || isLargeText ? "48%" : "58%";
 
     const isInWishlist = !!(wishList.find((x) => x.id === id));
+
+    const isOwner = user_id === user.sub;
 
     function hiddenButtonPressHandler() {
         resetPosition();
@@ -46,7 +51,7 @@ export default function JourneyCard({ place: {
             <Animated.View style={style}>
                 <Pressable
                     style={({ pressed }) => [{ elevation: pressed ? 0 : 3 }, styles.container, { backgroundColor: theme.colors.surface, shadowColor: colors.shadowColor, height: Math.max(110, 110 * Math.min(fontScale, 1.3)) }]}
-                    onPress={() => pressHandler(id, wishlistId)}
+                    onPress={() => pressHandler(id, wishlistId, user_id)}
                 >
                     <View style={[styles.posterCtr, { width: posterWidth }]}>
                         <Image
@@ -92,23 +97,30 @@ export default function JourneyCard({ place: {
                 </Pressable>
             </Animated.View>
             <View style={[styles.hiddenMenu, { top: posterWidth === "48%" ? "10%" : "0%" }, hiddenMenuStyle]}>
-                {isInWishlist && !wishlistId ?
+                {isOwner ?
                     <View style={[styles.textWrapper, { height: "100%" }]}>
-                        <Text style={styles.menuText}>Added to</Text>
-                        <Text style={styles.menuText}>your wishlist</Text>
+                        <Text style={styles.menuText}>Your trip</Text>
                     </View> :
-                    <View style={styles.actionContainer}>
-                        <ButtonIcon
-                            color="white"
-                            icon={icon}
-                            size={40}
-                            onPress={hiddenButtonPressHandler}
-                        />
-                        <View style={styles.textWrapper}>
-                            <Text ellipsizeMode="tail" numberOfLines={1} style={styles.menuText}>{iconLabel}</Text>
-                            <Text style={styles.menuText}>wishlist</Text>
+
+                    isInWishlist && !wishlistId ?
+
+                        <View style={[styles.textWrapper, { height: "100%" }]}>
+                            <Text style={styles.menuText}>Added to</Text>
+                            <Text style={styles.menuText}>your wishlist</Text>
+                        </View> :
+
+                        <View style={styles.actionContainer}>
+                            <ButtonIcon
+                                color="white"
+                                icon={icon}
+                                size={40}
+                                onPress={hiddenButtonPressHandler}
+                            />
+                            <View style={styles.textWrapper}>
+                                <Text ellipsizeMode="tail" numberOfLines={1} style={styles.menuText}>{iconLabel}</Text>
+                                <Text style={styles.menuText}>wishlist</Text>
+                            </View>
                         </View>
-                    </View>
                 }
             </View>
         </>
