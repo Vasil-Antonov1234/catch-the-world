@@ -6,11 +6,7 @@ import { convertDate } from "../utils/convertDate.js";
 export async function create(values) {
     try {
         const response = await api.post("/trips", {
-            name: values.name,
-            poster: values.poster,
-            location: values.location,
-            rating: values.rating,
-            description: values.description,
+            ...values,
             startdate: convertDate(values.startdate, true),
             enddate: convertDate(values.enddate, true)
         });

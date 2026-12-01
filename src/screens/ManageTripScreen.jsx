@@ -216,7 +216,8 @@ export default function ManageTripScreen({ navigation, route }) {
             } else {
                 await tripsApi.create({
                     ...values,
-                    poster: imageUrl
+                    poster: imageUrl,
+                    sharable: true
                 });
             };
 

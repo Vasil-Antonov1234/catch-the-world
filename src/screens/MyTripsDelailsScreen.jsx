@@ -1,4 +1,4 @@
-import { Alert, Dimensions, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Dimensions, Image, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import { useContext, useEffect, useState, useCallback } from "react";
 import { Ionicons } from "@expo/vector-icons";
@@ -14,6 +14,7 @@ const { width } = Dimensions.get("window");
 export default function MyTripsDelailsScreen({ navigation, route }) {
     const { theme } = useContext(AppContext);
     const [currentPlace, setCurrentPlace] = useState({});
+    const [isPending, setIsPending] = useState(false);
     const placeId = route.params.placeId;
 
     useEffect(() => {
@@ -31,7 +32,7 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
         })();
 
     }, [placeId]);
-    
+
     useFocusEffect(
         useCallback(() => {
             (async () => {
@@ -49,11 +50,29 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
 
         Alert.alert("Delete Trip", "Are you sure you want to delete this trip?", [
             { text: "Cancel", style: "cancel" },
-            { text: "OK", onPress: async () => {
-                await tripsApi.deleteById(placeId);
-                navigation.goBack();
-            }}
+            {
+                text: "OK", onPress: async () => {
+                    await tripsApi.deleteById(placeId);
+                    navigation.goBack();
+                }
+            }
         ]);
+    };
+
+    async function manageTripStatusHandler() {
+        try {
+            setIsPending(true);
+            await tripsApi.updateById(placeId, { ...currentPlace, is_public: !currentPlace.is_public });
+
+            setCurrentPlace((state) => ({
+                ...state,
+                is_public: !state.is_public
+            }));
+        } catch (error) {
+            Alert.alert(getErrorMessage(error))
+        } finally {
+            setIsPending(false);
+        };
     };
 
     return (
@@ -95,9 +114,22 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
                     <Amenity icon="calendar-outline" label={currentPlace.enddate} theme={theme} text="end date" />
                 </View>
                 <Text style={[styles.sectionTitle, { color: theme.colors.primary }]}>About this place</Text>
+
                 <Text style={[styles.description, { color: theme.colors.textPrimary }]}>
                     {currentPlace.description || 'No description yet.'}
                 </Text>
+
+                {isPending ? <ActivityIndicator size="large" /> : ""}
+                <View style={styles.statusManagerCrt}>
+                    <Text style={[styles.statusLabel, { backgroundColor: currentPlace.is_public ? theme.colors.background : theme.colors.LightBlue, color: theme.colors.textPrimary }]}>{currentPlace.is_public ? "Public" : "Private"}</Text>
+                    <View style={{ alignItems: "center" }}>
+                        <Text style={[styles.description, { color: theme.colors.textPrimary }]}>Change trip status</Text>
+                        <Switch
+                            onValueChange={manageTripStatusHandler}
+                            value={currentPlace.is_public}
+                        />
+                    </View>
+                </View>
                 <View style={styles.buttonCtr}>
                     <ButtonIcon
                         icon="pen"
@@ -244,6 +276,19 @@ const styles = StyleSheet.create({
     },
     buttonCtr: {
         flexDirection: "row",
-        justifyContent: "space-evenly"
+        justifyContent: "space-evenly",
+        marginTop: 20
+    },
+    statusManagerCrt: {
+        flexDirection: "row",
+        gap: 20,
+        alignItems: "center",
+        justifyContent: "flex-end"
+    },
+    statusLabel: {
+        paddingHorizontal: 10,
+        paddingVertical: 5,
+        borderWidth: 0.7,
+        borderRadius: 15
     }
 });
