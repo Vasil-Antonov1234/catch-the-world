@@ -43,7 +43,7 @@ export default function JourneyCard({ place: {
 
     function hiddenButtonPressHandler() {
         resetPosition();
-        onHiddenButtonPress({ id, name, poster, location, rating, description, wishlistId });
+        onHiddenButtonPress({ id, name, poster, location, rating, description, wishlistId, user_id });
     }
 
     return (

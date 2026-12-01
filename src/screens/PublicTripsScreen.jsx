@@ -18,6 +18,7 @@ export default function PublicTripsScreen({ navigation }) {
     };
 
     function hiddenPressHandler(item) {
+        console.log(item);
         addToWishlist(item);
     };
 

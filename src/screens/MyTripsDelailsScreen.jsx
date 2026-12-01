@@ -120,6 +120,8 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
                 </Text>
 
                 {isPending ? <ActivityIndicator size="large" /> : ""}
+
+                {currentPlace.sharable ? 
                 <View style={styles.statusManagerCrt}>
                     <Text style={[styles.statusLabel, { backgroundColor: currentPlace.is_public ? theme.colors.background : theme.colors.LightBlue, color: theme.colors.textPrimary }]}>{currentPlace.is_public ? "Public" : "Private"}</Text>
                     <View style={{ alignItems: "center" }}>
@@ -129,7 +131,8 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
                             value={currentPlace.is_public}
                         />
                     </View>
-                </View>
+                </View> : null
+            }
                 <View style={styles.buttonCtr}>
                     <ButtonIcon
                         icon="pen"

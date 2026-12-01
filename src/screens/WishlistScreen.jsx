@@ -13,12 +13,7 @@ export default function WishlistScreen({ navigation }) {
     console.log(wishList)
 
     function selectDates(id, wishlistId, user_id) {
-        
-        console.log(id)
-        console.log(wishlistId)
-        console.log(user_id)
-        
-        // navigation.navigate("WishListDetails", { placeId: id, wishlistId, user_id });
+        navigation.navigate("WishListDetails", { placeId: id, wishlistId, user_id });
     }
 
     function removeHandler(item) {

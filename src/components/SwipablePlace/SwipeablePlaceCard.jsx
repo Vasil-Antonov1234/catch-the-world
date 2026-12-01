@@ -5,6 +5,8 @@ import { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reani
 export default function SwipeablePlaceCard({scrollGesture, ...props}) {
     const translateX = useSharedValue(0);
 
+    // console.log(props['place']['user_id'])
+
     const pan = usePanGesture({
         activeOffsetX: [-12, 12],
         failOffsetY: [-8, 8],

@@ -20,8 +20,6 @@ export default function AddingDatesScreen({ navigation, route }) {
     const wishlistId = route.params.wishlistId;
     const userId = route.params.user_id;
 
-    console.log(userId);
-
     useEffect(() => {
 
         (async () => {
