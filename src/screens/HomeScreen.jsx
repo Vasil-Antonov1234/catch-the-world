@@ -44,9 +44,9 @@ export default function HomeScreen({ navigation }) {
                     text="explore shared experience"
                     background={[styles.filledButton, { backgroundColor: theme.colors.primary}]}
                     textColor={[styles.filledButtonText, { color: theme.colors.textOnPrimary }]}
-                    icon="binoculars"
                     iconColor={theme.colors.textOnPrimary}
                     iconSize={20}
+                    iconBack="forward"
                     onPress={() => { navigation.navigate("PublicPlaces") }}
                 />
             </View>

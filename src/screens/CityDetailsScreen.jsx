@@ -4,7 +4,7 @@ import { useContext, useEffect, useState } from 'react';
 import ButtonSecondaty from '../components/buttons/ButtonSecondary.jsx';
 import ButtonIcon from '../components/buttons/ButtonIcon.jsx';
 import CreatePlace from '../components/create-place/CreatePlace.jsx';
-import { destinationsApi } from '../api/index.js';
+import { destinationsApi, tripsApi } from '../api/index.js';
 import ButtonCustom from '../components/buttons/ButtonCustom.jsx';
 import AppContext from '../contexts/AppContext.js';
 import { getErrorMessage } from '../utils/error.util.js';
@@ -13,6 +13,7 @@ export default function CityDetailsScreen({ navigation, route }) {
     const [showImageModal, setShowImageModal] = useState("");
     const [currentPlace, setCurrentPlace] = useState({});
     const placeId = route.params.placeId;
+    const isSharedPlace = route.params.isSharedPlace;
 
     const { wishList, addToWishlist, theme } = useContext(AppContext);
 
@@ -21,7 +22,14 @@ export default function CityDetailsScreen({ navigation, route }) {
         (async () => {
 
             try {
-                const currentPlaceData = await destinationsApi.getById(placeId);
+                let currentPlaceData = {};
+
+                if (isSharedPlace) {
+                    currentPlaceData = await tripsApi.getById(placeId);
+                } else {
+                    currentPlaceData = await destinationsApi.getById(placeId);
+                }
+
 
                 setCurrentPlace(currentPlaceData);
             } catch (error) {
@@ -42,34 +50,34 @@ export default function CityDetailsScreen({ navigation, route }) {
 
 
             <View style={styles.titleRow}>
-                <Text style={[styles.name, {color: theme.colors.textPrimary}]}>{currentPlace.name}</Text>
-                <View style={[styles.ratingBadge, {backgroundColor: theme.colors.accent}]}>
-                    <Text style={[styles.ratingText, {color: theme.colors.textOnPrimary}]}>★ {currentPlace.rating}</Text>
+                <Text style={[styles.name, { color: theme.colors.textPrimary }]}>{currentPlace.name}</Text>
+                <View style={[styles.ratingBadge, { backgroundColor: theme.colors.accent }]}>
+                    <Text style={[styles.ratingText, { color: theme.colors.textOnPrimary }]}>★ {currentPlace.rating}</Text>
                 </View>
             </View>
 
-            <Text style={[styles.location, {color: theme.colors.textSecondary}]}>{currentPlace.location}</Text>
+            <Text style={[styles.location, { color: theme.colors.textSecondary }]}>{currentPlace.location}</Text>
 
-            <Text style={[styles.sectionTitle, {color: theme.colors.primary}]}>About this place</Text>
-            <Text style={[styles.description, {color: theme.colors.textPrimary}]}>
+            <Text style={[styles.sectionTitle, { color: theme.colors.primary }]}>About this place</Text>
+            <Text style={[styles.description, { color: theme.colors.textPrimary }]}>
                 {currentPlace.description || 'No description yet.'}
             </Text>
 
             <ScrollView contentContainerStyle={styles.gallery} horizontal>
                 <Pressable onPress={() => setShowImageModal("https://cdn.getyourguide.com/image/format=avif%2Cfit=cover%2Cgravity=auto%2Cquality=60/dam/iStock-1855850613-2-Header%20Mobile.jpg")}>
-                    <Image style={[styles.image, {borderColor: theme.colors.textOnPrimary}]} source={{ uri: "https://cdn.getyourguide.com/image/format=avif%2Cfit=cover%2Cgravity=auto%2Cquality=60/dam/iStock-1855850613-2-Header%20Mobile.jpg" }} />
+                    <Image style={[styles.image, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: "https://cdn.getyourguide.com/image/format=avif%2Cfit=cover%2Cgravity=auto%2Cquality=60/dam/iStock-1855850613-2-Header%20Mobile.jpg" }} />
                 </Pressable>
                 <Pressable onPress={() => setShowImageModal("https://visitasevilla.es/en/wp-content/uploads/sites/2/2026/03/royal-alcazar-of-seville.jpg")}>
-                    <Image style={[styles.image, {borderColor: theme.colors.textOnPrimary}]} source={{ uri: "https://visitasevilla.es/en/wp-content/uploads/sites/2/2026/03/royal-alcazar-of-seville.jpg" }} />
+                    <Image style={[styles.image, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: "https://visitasevilla.es/en/wp-content/uploads/sites/2/2026/03/royal-alcazar-of-seville.jpg" }} />
                 </Pressable>
                 <Pressable onPress={() => setShowImageModal("https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=375%2Cheight=375%2Cdpr=2/tour_img/2aa009310af5c647b65b19c4359626cdeea853694cf3f10a8b9139522264d33c.jpg")}>
-                    <Image style={[styles.image, {borderColor: theme.colors.textOnPrimary}]} source={{ uri: "https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=375%2Cheight=375%2Cdpr=2/tour_img/2aa009310af5c647b65b19c4359626cdeea853694cf3f10a8b9139522264d33c.jpg" }} />
+                    <Image style={[styles.image, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: "https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=375%2Cheight=375%2Cdpr=2/tour_img/2aa009310af5c647b65b19c4359626cdeea853694cf3f10a8b9139522264d33c.jpg" }} />
                 </Pressable>
                 <Pressable onPress={() => setShowImageModal("https://www.r1hotels.com/data/fotos/1459356203_1127092828.jpg")}>
-                    <Image style={[styles.image, {borderColor: theme.colors.textOnPrimary}]} source={{ uri: "https://www.r1hotels.com/data/fotos/1459356203_1127092828.jpg" }} />
+                    <Image style={[styles.image, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: "https://www.r1hotels.com/data/fotos/1459356203_1127092828.jpg" }} />
                 </Pressable>
                 <Pressable onPress={() => setShowImageModal("https://media.istockphoto.com/id/537383379/photo/plaza-del-triunfo-in-seville-spain.jpg?s=612x612&w=0&k=20&c=caBGrjo_4uBveh-3-dvNqXWWjsTbqXB-JLJdUiTC1Kw=")}>
-                    <Image style={[styles.image, {borderColor: theme.colors.textOnPrimary}]} source={{ uri: "https://media.istockphoto.com/id/537383379/photo/plaza-del-triunfo-in-seville-spain.jpg?s=612x612&w=0&k=20&c=caBGrjo_4uBveh-3-dvNqXWWjsTbqXB-JLJdUiTC1Kw=" }} />
+                    <Image style={[styles.image, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: "https://media.istockphoto.com/id/537383379/photo/plaza-del-triunfo-in-seville-spain.jpg?s=612x612&w=0&k=20&c=caBGrjo_4uBveh-3-dvNqXWWjsTbqXB-JLJdUiTC1Kw=" }} />
                 </Pressable>
             </ScrollView>
             <View style={styles.buttonsCtr}>
@@ -88,11 +96,11 @@ export default function CityDetailsScreen({ navigation, route }) {
                 /> */}
 
                 {isInWishList ?
-                    <Text style={[styles.addedText, {color: theme.colors.textPrimary}]}>Added to your wishlist</Text> :
+                    <Text style={[styles.addedText, { color: theme.colors.textPrimary }]}>Added to your wishlist</Text> :
                     <ButtonCustom
                         text="Add to Wishlist"
-                        background={[styles.button, {backgroundColor: theme.colors.primary}]}
-                        textColor={[styles.buttonText, {color: theme.colors.textOnPrimary}]}
+                        background={[styles.button, { backgroundColor: theme.colors.primary }]}
+                        textColor={[styles.buttonText, { color: theme.colors.textOnPrimary }]}
                         onPress={() => addToWishlist(currentPlace)}
                     />
 
@@ -106,7 +114,7 @@ export default function CityDetailsScreen({ navigation, route }) {
                 animationType='slide'
                 backdropColor={colors.transperant}
             >
-                {showImageModal && <Image style={[styles.modalImage, {borderColor: theme.colors.textOnPrimary}]} source={{ uri: showImageModal }} />}
+                {showImageModal && <Image style={[styles.modalImage, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: showImageModal }} />}
                 <View style={styles.buttonsCtr}>
                     <ButtonIcon
                         icon="close"

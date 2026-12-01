@@ -14,7 +14,7 @@ export default function PublicTripsScreen({ navigation }) {
     const [sharedPlaces, setSharedPlaces] = useState([]);
 
     function navigateToDetailsHandler(id) {
-        navigation.navigate("TopDestinationDetails", { placeId: id });
+        navigation.navigate("TopDestinationDetails", { placeId: id, isSharedPlace: true });
     };
 
     function hiddenPressHandler(item) {
