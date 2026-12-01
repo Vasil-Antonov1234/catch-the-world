@@ -5,6 +5,7 @@ import { continentApi, destinationsApi } from "../api/index.js";
 import { useContext } from "react";
 import AppContext from "../contexts/AppContext.js";
 import TripCard from "../components/trip-card/TripCard.jsx";
+import ButtonCustom from "../components/buttons/ButtonCustom.jsx";
 
 export default function HomeScreen({ navigation }) {
     const [continents, setContinents] = useState([]);
@@ -34,12 +35,24 @@ export default function HomeScreen({ navigation }) {
 
     return (
         <ScrollView
-            style={[styles.container, {backgroundColor: theme.colors.background}]}
+            style={[styles.container, { backgroundColor: theme.colors.background }]}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
         >
+            <View style={styles.headerCtr}>
+                <Text style={styles.headerText}>Choose from the catalog or</Text>
+                <ButtonCustom 
+                    text="explore shared experience"
+                    background={[styles.filledButton, { backgroundColor: theme.colors.primary}]}
+                    textColor={[styles.filledButtonText, { color: theme.colors.textOnPrimary }]}
+                    icon="binoculars"
+                    iconColor={theme.colors.textOnPrimary}
+                    iconSize={20}
+                    onPress={() => { navigation.navigate("PublicPlaces") }}
+                />
+            </View>
             {topDestinations?.length ?
                 <>
-                    <Text style={[styles.title, {color: theme.colors.primary}]}>Top Destinations</Text>
+                    <Text style={[styles.title, { color: theme.colors.primary }]}>Top Destinations</Text>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.topDestinationsContainer}>
                         {topDestinations.map((x) => (
                             <TripCard
@@ -52,7 +65,7 @@ export default function HomeScreen({ navigation }) {
                     </ScrollView>
                 </> : ""
             }
-            <Text style={[styles.title, {color: theme.colors.primary}]}>Select a Location</Text>
+            <Text style={[styles.title, { color: theme.colors.primary }]}>Select a Location</Text>
             <View style={styles.continentContainer} >
                 {continents?.map((c) => <ContinentCard
                     key={c.id}
@@ -85,5 +98,21 @@ const styles = StyleSheet.create({
         fontSize: 12,
         fontWeight: 900,
         marginBottom: 10
+    },
+    filledButton: {
+        paddingVertical: 14,
+        paddingHorizontal: 24
+    },
+    headerCtr: {
+        marginVertical: 10,
+        gap: 10
+    },
+     filledButtonText: {
+        fontSize: 16,
+        fontWeight: 'bold'
+    },
+    headerText: {
+        textAlign: "center",
+        fontSize: 10
     }
 })

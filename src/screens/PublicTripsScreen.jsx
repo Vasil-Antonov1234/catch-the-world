@@ -1,0 +1,131 @@
+import { StyleSheet, View, Text, Keyboard, Alert } from "react-native";
+import { useContext, useEffect, useState } from "react";
+import { FlatList } from "react-native-gesture-handler";
+import SwipeablePlaceCard from "../components/SwipablePlace/SwipeablePlaceCard.jsx";
+import AppContext from "../contexts/AppContext.js";
+import SearchInput from "../components/search-input/SearchInput.jsx";
+import colors from "../theme/colors.js";
+import { tripsApi } from "../api/index.js";
+
+export default function PublicTripsScreen({ navigation }) {
+    const { addToWishlist } = useContext(AppContext);
+    const [searchQuery, setSearchQuery] = useState("");
+    const [isSearch, setIsSearch] = useState(false);
+    const [sharedPlaces, setSharedPlaces] = useState([]);
+
+    function navigateToDetailsHandler(id) {
+        navigation.navigate("TopDestinationDetails", { placeId: id });
+    };
+
+    function hiddenPressHandler(item) {
+        addToWishlist(item);
+    };
+
+    function onChangeSearchHandler(query) {
+        setSearchQuery(query);
+
+        if (!query.trim()) {
+            setIsSearch(false);
+        };
+    };
+
+    useEffect(() => {
+
+        (async() => {
+            const sharedPlacesData = await tripsApi.getPublic();
+
+            setSharedPlaces(sharedPlacesData);
+        })()
+
+    }, []);
+
+    async function submitSearchHandler(query) {
+        
+        console.log(query)
+        // const result = await destinationsApi.getBySearchQuery(query);
+            // setSharedPlaces(result);
+            // setIsSearch(true);
+        };
+
+    return (
+        <>
+
+            <SearchInput
+                value={searchQuery}
+                onChangeText={onChangeSearchHandler}
+                placeholder="Search by Name and Location..."
+                onSubmitEditing={submitSearchHandler}
+                onSetIsSearch={setIsSearch}
+            />
+
+            {searchQuery.trim() && isSearch &&
+                <View>
+                    <Text>Result for {searchQuery}</Text>
+                </View>
+            }
+
+            <FlatList
+                data={sharedPlaces}
+                renderItem={({ item }) => <SwipeablePlaceCard
+                    place={item}
+                    pressHandler={navigateToDetailsHandler}
+                    onHiddenButtonPress={hiddenPressHandler}
+                    icon="heart-circle"
+                    hiddenMenuStyle={{ backgroundColor: "#0B4F6C" }}
+                    iconLabel="Add to"
+                />}
+                keyExtractor={item => item.id}
+                contentContainerStyle={styles.containerSecondary}
+            />
+        </>
+    );
+};
+
+const styles = StyleSheet.create({
+    containerSecondary: {
+        paddingHorizontal: 20,
+        alignSelf: "stretch",
+        paddingBottom: 10
+    },
+    searchCtr: {
+        width: "90%",
+        alignSelf: "center",
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 10,
+        marginBottom: 10,
+        marginTop: 10
+    },
+    search: {
+        flex: 8,
+        backgroundColor: colors.surface,
+        padding: 10,
+        borderRadius: 10,
+        borderStyle: "solid",
+        borderWidth: 0.5,
+        borderColor: colors.textSecondary,
+        fontSize: 10
+    },
+    searchBtn: {
+        flex: 1,
+        backgroundColor: colors.transperant,
+        justifyContent: "center",
+        alignItems: "center",
+        borderRadius: 10,
+        borderStyle: "solid",
+        borderWidth: 0.5,
+        borderColor: colors.surface,
+        padding: 7
+    },
+    pressed: {
+        backgroundColor: colors.backgroundDarck,
+        transform: [{ scale: 1.10 }]
+    },
+    searchBtnText: {
+        fontSize: 10
+    },
+    addCitie: {
+        alignItems: "center",
+        marginTop: 10
+    }
+})

@@ -7,6 +7,7 @@ import { View, Text, StyleSheet, Keyboard } from "react-native";
 import { useContext } from "react";
 import AppContext from "../contexts/AppContext.js";
 import { destinationsApi } from "../api/index.js";
+import PublicTripsScreen from "../screens/PublicTripsScreen.jsx";
 
 const Stack = createStackNavigator();
 
@@ -70,6 +71,22 @@ export default function HomeNavigator() {
                     //     onSubmitEditing: (event) => searchHandler(event.nativeEvent.text),
                     // },
                     title: "Explore Cities",
+                    headerTitleStyle: {
+                        fontSize: 18
+                    },
+                    headerStyle: {
+                        backgroundColor: theme.colors.LightBlue,
+                        borderBottomLeftRadius: 20,
+                        borderBottomRightRadius: 20
+                    }
+                }}
+            />
+
+            <Stack.Screen
+                name="PublicPlaces"
+                component={PublicTripsScreen}
+                options={{
+                    title: "Explore shared experience",
                     headerTitleStyle: {
                         fontSize: 18
                     },

@@ -49,6 +49,21 @@ export async function getAll() {
     };
 };
 
+export async function getPublic() {
+    
+    try {
+        const result = await api.get("/trips", {
+            params: {
+                is_public: "eq.true"
+            }
+        })
+
+        return result.data;
+    } catch (error) {
+        Alert.alert(getErrorMessage(error));
+    };
+}
+
 export async function getById(id) {
     try {
         const result = await api.get(`/trips`, {
