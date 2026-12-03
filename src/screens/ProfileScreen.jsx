@@ -232,6 +232,6 @@ const styles = StyleSheet.create({
     },
     manageThemeWrapper: {
         alignItems: "center",
-        marginTop: 10
+        marginTop: 10,
     }
 })

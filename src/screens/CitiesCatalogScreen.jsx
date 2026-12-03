@@ -63,9 +63,19 @@ export default function CitiesCatalogScreen({ route, navigation }) {
     };
 
     async function submitSearchHandler(query) {
-        const result = await destinationsApi.getBySearchQuery(query);
-        setCities(result);
-        setIsSearch(true);
+
+        if (!query.trim()) {
+            return;
+        };
+        
+        try {
+            const result = await destinationsApi.getBySearchQuery(query);
+            setCities(result);
+            setIsSearch(true);
+
+        } catch (error) {
+            Alert.alert(getErrorMessage(error));
+        };
     };
 
     return (

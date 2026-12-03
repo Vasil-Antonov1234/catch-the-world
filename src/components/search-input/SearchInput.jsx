@@ -1,5 +1,6 @@
 import { View, TextInput, Pressable, Text, StyleSheet, Keyboard } from "react-native";
 import colors from "../../theme/colors.js";
+import { Ionicons } from "@expo/vector-icons";
 
 export default function SearchInput({
     value = "",
@@ -16,6 +17,12 @@ export default function SearchInput({
 
     return (
         <View style={styles.container}>
+            <Ionicons
+                name="search"
+                size={20}
+                color={colors.textSecondary}
+                style={{ marginRight: 8 }}
+            />
             <TextInput
                 style={styles.input}
                 value={value}

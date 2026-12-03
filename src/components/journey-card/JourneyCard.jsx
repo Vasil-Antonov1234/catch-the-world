@@ -92,14 +92,16 @@ export default function JourneyCard({ place: {
                         </View>
                         <View style={styles.containerSecondaryFavoritre}>
                             {isInWishlist ? <Ionicons name={"heart-circle"} size={26} color={theme.colors.error} /> : ""}
+                            {isOwner ? <Text style={[styles.myShare, { color: theme.colors.golden }]}>Shared by me</Text> : ""}
                         </View>
                     </View>
                 </Pressable>
             </Animated.View>
             <View style={[styles.hiddenMenu, { top: posterWidth === "48%" ? "10%" : "0%" }, hiddenMenuStyle]}>
                 {isOwner ?
-                    <View style={[styles.textWrapper, { height: "100%" }]}>
-                        <Text style={styles.menuText}>Your trip</Text>
+                    <View style={[styles.textWrapper, { marginTop: 0, height: "100%" }]}>
+                        <Text style={styles.menuText}>You shared</Text>
+                        <Text style={styles.menuText}>this trip</Text>
                     </View> :
 
                     isInWishlist && !wishlistId ?
@@ -220,5 +222,9 @@ const styles = StyleSheet.create({
         alignItems: "center",
         gap: 3,
         flexShrink: 0
+    },
+    myShare: {
+        fontSize: 10,
+        textAlign: "center"
     }
 })

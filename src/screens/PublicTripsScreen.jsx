@@ -44,10 +44,17 @@ export default function PublicTripsScreen({ navigation }) {
 
     async function submitSearchHandler(query) {
 
-        console.log(query)
-        // const result = await destinationsApi.getBySearchQuery(query);
-        // setSharedPlaces(result);
-        // setIsSearch(true);
+        if (!query.trim()) {
+            return;
+        };
+
+        try {
+            const result = await tripsApi.getBySearchQuery(query);
+            setSharedPlaces(result);
+            setIsSearch(true);
+        } catch (error) {
+            Alert.alert(getErrorMessage(error));
+        };
     };
 
     async function refreshHandler() {

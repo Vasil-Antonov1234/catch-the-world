@@ -138,3 +138,19 @@ export async function updateById(id, values) {
         Alert.alert(getErrorMessage(error));
     };
 };
+
+export async function getBySearchQuery(query) {
+
+    try {
+        const result = await api.get("/trips", {
+            params: {
+                or: `(name.ilike.*${query}*,location.ilike.*${query}*)`,
+                is_public: `eq.${true}`
+            }
+        });
+
+        return result.data;
+    } catch (error) {
+        Alert.alert(getErrorMessage(error));
+    };
+};

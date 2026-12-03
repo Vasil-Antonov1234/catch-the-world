@@ -8,14 +8,17 @@ import { destinationsApi, tripsApi } from '../api/index.js';
 import ButtonCustom from '../components/buttons/ButtonCustom.jsx';
 import AppContext from '../contexts/AppContext.js';
 import { getErrorMessage } from '../utils/error.util.js';
+import AuthContext from '../contexts/AuthContext.js';
 
 export default function CityDetailsScreen({ navigation, route }) {
     // const [showImageModal, setShowImageModal] = useState("");
     const [currentPlace, setCurrentPlace] = useState({});
     const [refreshing, setRefreshing] = useState(false);
+    const { user } = useContext(AuthContext);
 
     const placeId = route.params.placeId;
     const isSharedPlace = route.params.isSharedPlace;
+    const isOwner = currentPlace.user_id === user.sub;
 
     const { wishList, addToWishlist, theme } = useContext(AppContext);
 
@@ -87,17 +90,24 @@ export default function CityDetailsScreen({ navigation, route }) {
                     <Image style={[styles.image, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: "https://media.istockphoto.com/id/537383379/photo/plaza-del-triunfo-in-seville-spain.jpg?s=612x612&w=0&k=20&c=caBGrjo_4uBveh-3-dvNqXWWjsTbqXB-JLJdUiTC1Kw=" }} />
                 </Pressable>
             </ScrollView> */}
+
+            {isOwner ? 
             <View style={styles.buttonsCtr}>
-                {isInWishList ?
-                    <Text style={[styles.addedText, { color: theme.colors.textPrimary }]}>Added to your wishlist</Text> :
-                    <ButtonCustom
-                        text="Add to Wishlist"
-                        background={[styles.button, { backgroundColor: theme.colors.primary }]}
-                        textColor={[styles.buttonText, { color: theme.colors.textOnPrimary }]}
-                        onPress={() => addToWishlist(currentPlace)}
-                    />
-                }
-            </View>
+                <Text style={[styles.addedText, { color: theme.colors.golden}]}>Shared by me</Text>
+            </View> :
+
+                <View style={styles.buttonsCtr}>
+                    {isInWishList ?
+                        <Text style={[styles.addedText, { color: theme.colors.primary }]}>Added to your wishlist</Text> :
+                        <ButtonCustom
+                            text="Add to Wishlist"
+                            background={[styles.button, { backgroundColor: theme.colors.primary }]}
+                            textColor={[styles.buttonText, { color: theme.colors.textOnPrimary }]}
+                            onPress={() => addToWishlist(currentPlace)}
+                        />
+                    }
+                </View>
+        }
             {/* <Modal
                 visible={showImageModal !== ""}
                 onRequestClose={() => setShowImageModal("")}
