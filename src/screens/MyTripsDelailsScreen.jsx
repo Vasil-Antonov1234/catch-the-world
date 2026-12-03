@@ -119,7 +119,7 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
                     {currentPlace.description || 'No description yet.'}
                 </Text>
 
-                {isPending ? <ActivityIndicator size="large" /> : ""}
+                {isPending ? <ActivityIndicator size="large" color={theme.colors.accent} /> : ""}
 
                 {currentPlace.sharable ? 
                 <View style={styles.statusManagerCrt}>

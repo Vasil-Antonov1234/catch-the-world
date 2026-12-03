@@ -15,7 +15,8 @@ export async function register(email, password, fullName) {
 
         return result.data;
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        // Alert.alert(getErrorMessage(error));
+        console.log(getErrorMessage(error));
     };
 };
 
@@ -29,7 +30,8 @@ export async function login(email, password) {
 
         return result.data;
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        // Alert.alert(getErrorMessage(error));
+        console.log(getErrorMessage(error));
     };
 };
 
@@ -38,6 +40,7 @@ export async function logout(token) {
     try {
         await auth.post("/logout", null, { headers: { Authorization: `Bearer ${token}` } });
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        // Alert.alert(getErrorMessage(error));
+        console.log(getErrorMessage(error));
     };
 }

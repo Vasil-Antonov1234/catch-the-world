@@ -107,6 +107,7 @@ export default function AuthContextProvider({ children }) {
         onRegister,
         isAuthenticated,
         auth: session,
+        isSessionLoaded,
         isPending,
         user: session?.user?.user_metadata
     };

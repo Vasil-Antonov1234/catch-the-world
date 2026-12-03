@@ -458,6 +458,7 @@ const styles = StyleSheet.create({
         position: "absolute"
     },
     buttonsCtr: {
+        marginTop: 6,
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center"
@@ -474,7 +475,6 @@ const styles = StyleSheet.create({
         fontSize: 12
     },
     createButton: {
-        marginTop: 6,
         paddingVertical: 14,
         paddingHorizontal: 24
     },
@@ -484,7 +484,7 @@ const styles = StyleSheet.create({
     },
     outlineButton: {
         borderWidth: 2,
-        paddingVertical: 14,
+        paddingVertical: 12,
         paddingHorizontal: 24
     },
     outlineButtonText: {

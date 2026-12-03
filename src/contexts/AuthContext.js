@@ -7,7 +7,8 @@ const AuthContext = createContext({
     onRegister(email, password) {},
     isAuthenticated: false,
     isPending: false,
-    user: {}
+    user: {},
+    isSessionLoaded: false
 });
 
 export default AuthContext;

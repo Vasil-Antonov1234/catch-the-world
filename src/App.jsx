@@ -7,10 +7,15 @@ import AuthContext from './contexts/AuthContext.js';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppContext from './contexts/AppContext.js';
 import Banner from './components/banner/Banner.jsx';
+import LoadingScreen from './components/loading-scren/LoadingScreen.jsx';
 
 export default function App() {
-    const { isAuthenticated, auth } = useContext(AuthContext);
+    const { isAuthenticated, isSessionLoaded } = useContext(AuthContext);
     const { theme, isDarkTheme } = useContext(AppContext);
+
+    if (!isSessionLoaded) {
+        return <LoadingScreen />;
+    };
 
     return (
         <SafeAreaProvider>
