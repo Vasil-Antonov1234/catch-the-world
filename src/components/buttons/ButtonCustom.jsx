@@ -1,4 +1,4 @@
-import { Pressable, Text, StyleSheet, View } from "react-native";
+import { Pressable, Text, StyleSheet, View, ActivityIndicator } from "react-native";
 import { Icon } from "react-native-paper";
 
 export default function ButtonCustom({
@@ -9,16 +9,18 @@ export default function ButtonCustom({
     icon = null,
     iconSize = null,
     iconColor = null,
-    iconBack = null
+    iconBack = null,
+    isPending = false
 }) {
     return (
         <Pressable
-            style={({ pressed }) => [styles.container, background, pressed && styles.pressed]}
+            style={({ pressed }) => [styles.container, background, pressed && styles.pressed, isPending && styles.pressed]}
             onPress={onPress}
+            disabled={isPending}
         >
             <View style={styles.buttonContentCtr}>
                 {icon ? <Icon source={icon} size={iconSize} color={iconColor} /> : ""}
-                <Text style={textColor}>{text}</Text>
+                {isPending ? <ActivityIndicator size="small" color={textColor.color}/> : <Text style={textColor}>{text}</Text>}
                 {iconBack ? <Icon source={iconBack} size={iconSize} color={iconColor} /> : ""}
             </View>
         </Pressable>

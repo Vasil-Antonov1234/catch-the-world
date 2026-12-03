@@ -2,7 +2,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import Slider from '@react-native-community/slider';
 import colors from '../../theme/colors.js';
 
-export default function RatingSlider({ value, onChange }) {
+export default function RatingSlider({ value, onChange, isPending = false }) {
   return (
     <View style={styles.container}>
       <View style={styles.labelRow}>
@@ -20,6 +20,7 @@ export default function RatingSlider({ value, onChange }) {
         maximumTrackTintColor={colors.textSecondary}
         thumbTintColor={colors.accent}
         style={styles.slider}
+        disabled={isPending}
       />
 
       <View style={styles.scale}>

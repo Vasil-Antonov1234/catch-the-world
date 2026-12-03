@@ -1,7 +1,7 @@
 import { View, Text, StyleSheet, ScrollView, TextInput, Image, Pressable, KeyboardAvoidingView, Platform, Alert, ActivityIndicator, Keyboard } from 'react-native';
 import ButtonCustom from '../components/buttons/ButtonCustom.jsx';
 import colors from '../theme/colors.js';
-import { useContext, useState, useRef, useEffect } from 'react';
+import { useContext, useState, useRef, useEffect, useLayoutEffect } from 'react';
 import { Icon } from 'react-native-paper';
 import RatingSlider from '../components/rating-slider/RatingSlider.jsx';
 import { tripsApi } from '../api/index.js';
@@ -59,6 +59,13 @@ export default function ManageTripScreen({ navigation, route }) {
         }
     }, [tripId]);
 
+    // useLayoutEffect(() => {
+    //     navigation.setOptions({
+    //         headerLeft: isPending ? () => null : undefined,
+    //         gestureEnabled: !isPending,
+    //     });
+    // }, [navigation, isPending]);
+
     function descriptionScrollHandler() {
         setTimeout(() => {
             scrollRef.current?.scrollToEnd({ animated: true });
@@ -103,8 +110,15 @@ export default function ManageTripScreen({ navigation, route }) {
         changeHandler("startdate", startDate);
         changeHandler("enddate", endDate);
 
+        const errorsField = validate(values);
+        setErrors(errorsField);
+
         setIsShowDurationModal(false);
         setSelectedDate(null);
+        setTouched((state) => ({
+            ...state,
+            date: false
+        }))
     };
 
     async function pickFromGalleryHandler() {
@@ -156,6 +170,11 @@ export default function ManageTripScreen({ navigation, route }) {
     };
 
     function cancelImageHandler() {
+
+        if (isPending) {
+            return;
+        };
+
         Keyboard.dismiss();
 
         changeHandler("poster", null);
@@ -189,9 +208,12 @@ export default function ManageTripScreen({ navigation, route }) {
     async function submitHandler() {
         const fieldErrors = validate(values);
         setErrors(fieldErrors);
+        setTouched((state) => ({
+            ...state,
+            date: true
+        }))
 
-        if (Object.keys(fieldErrors).length > 0) {
-
+        if (Object.keys(fieldErrors).length > 0 || isPending) {
             return;
         };
 
@@ -224,7 +246,11 @@ export default function ManageTripScreen({ navigation, route }) {
             setValues(initialValues);
             setTouched({});
             setErrors({});
-            navigation.goBack();
+
+            if (navigation.isFocused()) {
+                navigation.goBack();
+            };
+
         } catch (error) {
             Alert.alert(getErrorMessage(error));
         } finally {
@@ -257,6 +283,7 @@ export default function ManageTripScreen({ navigation, route }) {
                         onChangeText={(text) => changeHandler("name", text)}
                         placeholder="Enter destination name"
                         placeholderTextColor="#9CA3AF"
+                        editable={!isPending}
                         onEndEditing={() => validateHandler("name", values.name)}
                     />
                     {errors.name && touched.name ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.name}</Text> : ""}
@@ -280,6 +307,7 @@ export default function ManageTripScreen({ navigation, route }) {
                                 iconSize={20}
                                 iconColor={colors.primary}
                                 onPress={pickFromCameraHandler}
+                                isPending={isPending}
                             />
                             <ButtonCustom
                                 text="Gallery"
@@ -289,6 +317,7 @@ export default function ManageTripScreen({ navigation, route }) {
                                 iconSize={20}
                                 iconColor={colors.primary}
                                 onPress={pickFromGalleryHandler}
+                                isPending={isPending}
                             />
                         </View>
                         <View>
@@ -301,6 +330,7 @@ export default function ManageTripScreen({ navigation, route }) {
                                 onChangeText={(text) => changeHandler("poster", text)}
                                 placeholder="Image URL"
                                 placeholderTextColor="#9CA3AF"
+                                editable={!isPending}
                             />
                         </View>
                     </View>
@@ -316,6 +346,7 @@ export default function ManageTripScreen({ navigation, route }) {
                         placeholder="Enter location"
                         placeholderTextColor="#9CA3AF"
                         onEndEditing={() => validateHandler("location", values.location)}
+                        editable={!isPending}
                     />
                     {errors.location && touched.location ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.location}</Text> : ""}
                     <View style={styles.setLocationCtr}>
@@ -326,13 +357,14 @@ export default function ManageTripScreen({ navigation, route }) {
                             mode={"contained"}
                             size={30}
                             onPress={useLocationHandler}
+                            isPending={isPending}
                         />
                     </View>
                 </View>
 
                 {/* Rating */}
                 <View style={styles.field}>
-                    <RatingSlider value={values.rating} onChange={(text) => changeHandler("rating", text)} />
+                    <RatingSlider value={values.rating} onChange={(text) => changeHandler("rating", text)} isPending={isPending} />
                 </View>
 
                 {/* Description */}
@@ -347,6 +379,7 @@ export default function ManageTripScreen({ navigation, route }) {
                         placeholder="Enter trip description"
                         placeholderTextColor="#9CA3AF"
                         onFocus={descriptionScrollHandler}
+                        editable={!isPending}
                     />
                 </View>
 
@@ -366,15 +399,16 @@ export default function ManageTripScreen({ navigation, route }) {
                     <View style={styles.dateButtonsCtr}>
                         <ButtonCustom
                             text={tripId ? "Edit dates" : "Set dates"}
-                            background={[styles.posterButton, { backgroundColor: theme.colors.LightBlue }, (errors.startdate || errors.enddate) ? { borderColor: theme.colors.error, borderWidth: 1 } : ""]}
+                            background={[styles.posterButton, { backgroundColor: theme.colors.LightBlue }, touched.date && (errors.startdate || errors.enddate) ? { borderColor: theme.colors.error, borderWidth: 1 } : ""]}
                             textColor={[styles.posterButtonText, { color: theme.colors.primary }]}
                             onPress={setDatesHandler}
                             icon="calendar"
                             iconSize={20}
                             iconColor={theme.colors.primary}
+                            isPending={isPending}
                         />
                     </View>
-                    {errors.startdate || errors.enddate ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.startdate}</Text> : ""}
+                    {touched.date && (errors.startdate || errors.enddate) ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.startdate}</Text> : ""}
                 </View>
 
                 {isShowModal ? <TripDatePicker onCancel={() => setIsShowModal(false)} onConfirm={setDateHandler} /> : ""}
@@ -382,22 +416,22 @@ export default function ManageTripScreen({ navigation, route }) {
                 {isShowDurationModal ? <PickDurationModal startDate={selectedDate} onCancel={cancelPlanning} onConfirm={confirmDateHandler} /> : ""}
 
                 <View style={styles.buttonsCtr}>
-                    <ButtonCustom 
+                    <ButtonCustom
                         background={[styles.outlineButton, { borderColor: theme.colors.primary }]}
                         text="Cancel"
                         textColor={[styles.outlineButtonText, { color: theme.colors.primary }]}
                         onPress={() => navigation.goBack()}
+                        isPending={isPending}
                     />
-                    
+
                     <ButtonCustom
                         background={[styles.createButton, { backgroundColor: theme.colors.primary }]}
                         text={tripId ? "Update trip" : "Create trip"}
                         textColor={[styles.createButtonText, { color: theme.colors.textOnPrimary }]}
                         onPress={submitHandler}
+                        isPending={isPending}
                     />
                 </View>
-
-                {isPending ? <ActivityIndicator size={"large"} /> : ""}
             </ScrollView>
         </KeyboardAvoidingView>
     );
