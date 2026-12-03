@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import colors from "../theme/colors.js";
-import { StyleSheet, View, TextInput, Pressable, ScrollView, Text, Keyboard, Alert } from "react-native";
+import { StyleSheet, View, TextInput, Pressable, ScrollView, Text, Keyboard, Alert, RefreshControl } from "react-native";
 import { FlatList } from "react-native-gesture-handler";
 import JourneyCard from "../components/journey-card/JourneyCard.jsx";
 import CityDetailsScreen from "./CityDetailsScreen.jsx";
@@ -10,6 +10,7 @@ import { destinationsApi } from "../api/index.js";
 import SwipeablePlaceCard from "../components/SwipablePlace/SwipeablePlaceCard.jsx";
 import AppContext from "../contexts/AppContext.js";
 import SearchInput from "../components/search-input/SearchInput.jsx";
+import { getErrorMessage } from "../utils/error.util.js";
 
 export default function CitiesCatalogScreen({ route, navigation }) {
     const [showModal, setShowModal] = useState(false);
@@ -17,6 +18,7 @@ export default function CitiesCatalogScreen({ route, navigation }) {
     const { addToWishlist } = useContext(AppContext);
     const [searchQuery, setSearchQuery] = useState("");
     const [isSearch, setIsSearch] = useState(false);
+    const [refreshing, setRefreshing] = useState(false);
 
     const continentId = route.params.continentId;
 
@@ -26,17 +28,23 @@ export default function CitiesCatalogScreen({ route, navigation }) {
             title: route.params.continentName
         });
 
-        (async () => {
-            try {
-                const citiesData = await destinationsApi.getByContinentId(continentId);
-
-                setCities(citiesData);
-            } catch (error) {
-                Alert.alert(error.message);
-            };
-        })();
+        refreshHandler();
 
     }, [navigation, route.params.continentName, continentId]);
+
+    async function refreshHandler() {
+        setRefreshing(true);
+
+        try {
+            const citiesData = await destinationsApi.getByContinentId(continentId);
+
+            setCities(citiesData);
+        } catch (error) {
+            Alert.alert(getErrorMessage(error));
+        } finally {
+            setRefreshing(false);
+        };
+    };
 
     function navigateToDetailsHandler(id) {
         navigation.navigate("TopDestinationDetails", { placeId: id });
@@ -89,6 +97,7 @@ export default function CitiesCatalogScreen({ route, navigation }) {
                 />}
                 keyExtractor={item => item.id}
                 contentContainerStyle={styles.containerSecondary}
+                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
             />
         </>
     );

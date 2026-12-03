@@ -1,4 +1,4 @@
-import { ActivityIndicator, Alert, Dimensions, Image, Pressable, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Dimensions, Image, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import { useContext, useEffect, useState, useCallback } from "react";
 import { Ionicons } from "@expo/vector-icons";
@@ -15,36 +15,33 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
     const { theme } = useContext(AppContext);
     const [currentPlace, setCurrentPlace] = useState({});
     const [isPending, setIsPending] = useState(false);
+    const [refreshing, setRefreshing] = useState(false);
     const placeId = route.params.placeId;
 
     useEffect(() => {
 
-        (async () => {
-
-            try {
-                const currentPlaceData = await tripsApi.getById(placeId);
-
-                setCurrentPlace(currentPlaceData);
-            } catch (error) {
-                Alert.alert(getErrorMessage(error));
-            };
-
-        })();
+        refreshHandler();
 
     }, [placeId]);
 
     useFocusEffect(
         useCallback(() => {
-            (async () => {
-                try {
-                    const currentPlaceData = await tripsApi.getById(placeId);
-                    setCurrentPlace(currentPlaceData);
-                } catch (error) {
-                    Alert.alert(getErrorMessage(error));
-                };
-            })();
+            refreshHandler();
         }, [])
     );
+
+    async function refreshHandler() {
+        setRefreshing(true);
+        try {
+            const currentPlaceData = await tripsApi.getById(placeId);
+
+            setCurrentPlace(currentPlaceData);
+        } catch (error) {
+            Alert.alert(getErrorMessage(error));
+        } finally {
+            setRefreshing(false);
+        };
+    };
 
     async function deleteTrip() {
 
@@ -83,6 +80,7 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
             <ScrollView
                 contentContainerStyle={styles.content}
                 showsVerticalScrollIndicator={false}
+                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
             >
                 <View style={[styles.card, { backgroundColor: theme.colors.surface, shadowColor: theme.colors.shadowColor }]}>
                     <View style={styles.hero}>
@@ -121,18 +119,18 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
 
                 {isPending ? <ActivityIndicator size="large" color={theme.colors.accent} /> : ""}
 
-                {currentPlace.sharable ? 
-                <View style={styles.statusManagerCrt}>
-                    <Text style={[styles.statusLabel, { backgroundColor: currentPlace.is_public ? theme.colors.background : theme.colors.LightBlue, color: theme.colors.textPrimary }]}>{currentPlace.is_public ? "Public" : "Private"}</Text>
-                    <View style={{ alignItems: "center" }}>
-                        <Text style={[styles.description, { color: theme.colors.textPrimary }]}>Change trip status</Text>
-                        <Switch
-                            onValueChange={manageTripStatusHandler}
-                            value={currentPlace.is_public}
-                        />
-                    </View>
-                </View> : null
-            }
+                {currentPlace.sharable ?
+                    <View style={styles.statusManagerCrt}>
+                        <Text style={[styles.statusLabel, { backgroundColor: currentPlace.is_public ? theme.colors.background : theme.colors.LightBlue, color: theme.colors.textPrimary }]}>{currentPlace.is_public ? "Public" : "Private"}</Text>
+                        <View style={{ alignItems: "center" }}>
+                            <Text style={[styles.description, { color: theme.colors.textPrimary }]}>Change trip status</Text>
+                            <Switch
+                                onValueChange={manageTripStatusHandler}
+                                value={currentPlace.is_public}
+                            />
+                        </View>
+                    </View> : null
+                }
                 <View style={styles.buttonCtr}>
                     <ButtonIcon
                         icon="pen"

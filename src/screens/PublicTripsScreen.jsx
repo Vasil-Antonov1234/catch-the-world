@@ -1,24 +1,26 @@
-import { StyleSheet, View, Text, Keyboard, Alert } from "react-native";
-import { useContext, useEffect, useState } from "react";
+import { StyleSheet, View, Text, Keyboard, Alert, RefreshControl } from "react-native";
+import { useCallback, useContext, useEffect, useState } from "react";
 import { FlatList } from "react-native-gesture-handler";
 import SwipeablePlaceCard from "../components/SwipablePlace/SwipeablePlaceCard.jsx";
 import AppContext from "../contexts/AppContext.js";
 import SearchInput from "../components/search-input/SearchInput.jsx";
 import colors from "../theme/colors.js";
 import { tripsApi } from "../api/index.js";
+import { getErrorMessage } from "../utils/error.util.js";
+import { useFocusEffect } from "@react-navigation/native";
 
 export default function PublicTripsScreen({ navigation }) {
     const { addToWishlist } = useContext(AppContext);
     const [searchQuery, setSearchQuery] = useState("");
     const [isSearch, setIsSearch] = useState(false);
     const [sharedPlaces, setSharedPlaces] = useState([]);
+    const [refreshing, setRefreshing] = useState(false);
 
     function navigateToDetailsHandler(id) {
         navigation.navigate("TopDestinationDetails", { placeId: id, isSharedPlace: true });
     };
 
     function hiddenPressHandler(item) {
-        console.log(item);
         addToWishlist(item);
     };
 
@@ -31,22 +33,34 @@ export default function PublicTripsScreen({ navigation }) {
     };
 
     useEffect(() => {
-
-        (async() => {
-            const sharedPlacesData = await tripsApi.getPublic();
-
-            setSharedPlaces(sharedPlacesData);
-        })()
-
+        refreshHandler();
     }, []);
 
+    useFocusEffect(
+        useCallback(() => {
+            refreshHandler();
+        }, [])
+    );
+
     async function submitSearchHandler(query) {
-        
+
         console.log(query)
         // const result = await destinationsApi.getBySearchQuery(query);
-            // setSharedPlaces(result);
-            // setIsSearch(true);
-        };
+        // setSharedPlaces(result);
+        // setIsSearch(true);
+    };
+
+    async function refreshHandler() {
+        setRefreshing(true);
+        try {
+            const sharedPlacesData = await tripsApi.getPublic();
+            setSharedPlaces(sharedPlacesData);
+        } catch (error) {
+            Alert.alert(getErrorMessage(error));
+        } finally {
+            setRefreshing(false);
+        }
+    };
 
     return (
         <>
@@ -77,6 +91,7 @@ export default function PublicTripsScreen({ navigation }) {
                 />}
                 keyExtractor={item => item.id}
                 contentContainerStyle={styles.containerSecondary}
+                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler}/>}
             />
         </>
     );

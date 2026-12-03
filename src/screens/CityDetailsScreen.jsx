@@ -1,4 +1,4 @@
-import { View, Text, Image, ScrollView, StyleSheet, Pressable, Modal, Alert } from 'react-native';
+import { View, Text, Image, ScrollView, StyleSheet, Pressable, Modal, Alert, RefreshControl } from 'react-native';
 import colors from "../theme/colors.js";
 import { useContext, useEffect, useState } from 'react';
 import ButtonSecondaty from '../components/buttons/ButtonSecondary.jsx';
@@ -10,8 +10,10 @@ import AppContext from '../contexts/AppContext.js';
 import { getErrorMessage } from '../utils/error.util.js';
 
 export default function CityDetailsScreen({ navigation, route }) {
-    const [showImageModal, setShowImageModal] = useState("");
+    // const [showImageModal, setShowImageModal] = useState("");
     const [currentPlace, setCurrentPlace] = useState({});
+    const [refreshing, setRefreshing] = useState(false);
+
     const placeId = route.params.placeId;
     const isSharedPlace = route.params.isSharedPlace;
 
@@ -19,31 +21,36 @@ export default function CityDetailsScreen({ navigation, route }) {
 
     useEffect(() => {
 
-        (async () => {
-
-            try {
-                let currentPlaceData = {};
-
-                if (isSharedPlace) {
-                    currentPlaceData = await tripsApi.getById(placeId);
-                } else {
-                    currentPlaceData = await destinationsApi.getById(placeId);
-                }
-
-
-                setCurrentPlace(currentPlaceData);
-            } catch (error) {
-                Alert.alert(getErrorMessage(error));
-            };
-
-        })();
+        refreshHandler();
 
     }, [placeId]);
+
+    async function refreshHandler() {
+        setRefreshing(true);
+        try {
+            let currentPlaceData = {};
+
+            if (isSharedPlace) {
+                currentPlaceData = await tripsApi.getById(placeId);
+            } else {
+                currentPlaceData = await destinationsApi.getById(placeId);
+            }
+
+
+            setCurrentPlace(currentPlaceData);
+        } catch (error) {
+            Alert.alert(getErrorMessage(error));
+        } finally {
+            setRefreshing(false);
+        }
+    };
 
     const isInWishList = !!(wishList.find((x) => placeId === x.id));
 
     return (
-        <ScrollView contentContainerStyle={styles.content}>
+        <ScrollView
+            contentContainerStyle={styles.content}
+            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}>
             <View>
                 <Image source={{ uri: currentPlace.poster }} style={styles.poster} resizeMode="cover" alt='Image' />
             </View>
@@ -63,7 +70,7 @@ export default function CityDetailsScreen({ navigation, route }) {
                 {currentPlace.description || 'No description yet.'}
             </Text>
 
-            <ScrollView contentContainerStyle={styles.gallery} horizontal>
+            {/* <ScrollView contentContainerStyle={styles.gallery} horizontal>
                 <Pressable onPress={() => setShowImageModal("https://cdn.getyourguide.com/image/format=avif%2Cfit=cover%2Cgravity=auto%2Cquality=60/dam/iStock-1855850613-2-Header%20Mobile.jpg")}>
                     <Image style={[styles.image, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: "https://cdn.getyourguide.com/image/format=avif%2Cfit=cover%2Cgravity=auto%2Cquality=60/dam/iStock-1855850613-2-Header%20Mobile.jpg" }} />
                 </Pressable>
@@ -79,22 +86,8 @@ export default function CityDetailsScreen({ navigation, route }) {
                 <Pressable onPress={() => setShowImageModal("https://media.istockphoto.com/id/537383379/photo/plaza-del-triunfo-in-seville-spain.jpg?s=612x612&w=0&k=20&c=caBGrjo_4uBveh-3-dvNqXWWjsTbqXB-JLJdUiTC1Kw=")}>
                     <Image style={[styles.image, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: "https://media.istockphoto.com/id/537383379/photo/plaza-del-triunfo-in-seville-spain.jpg?s=612x612&w=0&k=20&c=caBGrjo_4uBveh-3-dvNqXWWjsTbqXB-JLJdUiTC1Kw=" }} />
                 </Pressable>
-            </ScrollView>
+            </ScrollView> */}
             <View style={styles.buttonsCtr}>
-                {/* <ButtonIcon
-                    icon="pen"
-                    mode="contained"
-                    onPress={editHandler}
-                    size={30}
-                />
-                <ButtonIcon
-                    icon="delete"
-                    mode="contained"
-                    onPress={deleteHandler}
-                    color="red"
-                    size={30}
-                /> */}
-
                 {isInWishList ?
                     <Text style={[styles.addedText, { color: theme.colors.textPrimary }]}>Added to your wishlist</Text> :
                     <ButtonCustom
@@ -103,11 +96,9 @@ export default function CityDetailsScreen({ navigation, route }) {
                         textColor={[styles.buttonText, { color: theme.colors.textOnPrimary }]}
                         onPress={() => addToWishlist(currentPlace)}
                     />
-
                 }
-
             </View>
-            <Modal
+            {/* <Modal
                 visible={showImageModal !== ""}
                 onRequestClose={() => setShowImageModal("")}
                 style={styles.modal}
@@ -123,7 +114,7 @@ export default function CityDetailsScreen({ navigation, route }) {
                         size={30}
                     />
                 </View>
-            </Modal>
+            </Modal> */}
         </ScrollView>
     );
 }
