@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Modal, View, Text, Pressable, StyleSheet } from 'react-native';
-import colors from '../../theme/colors.js';
+import { useContext } from 'react';
+import AppContext from '../../contexts/AppContext.js';
 import { convertDate } from '../../utils/convertDate.js';
 
 const MIN_DAYS = 1;
@@ -12,6 +13,7 @@ function formatDate(date) {
 
 export default function PickDurationModal({ startDate, onConfirm, onCancel }) {
     const [days, setDays] = useState(1);
+    const { theme } = useContext(AppContext);
 
     const endDate = new Date(startDate);
     endDate.setDate(endDate.getDate() + days - 1);
@@ -19,37 +21,37 @@ export default function PickDurationModal({ startDate, onConfirm, onCancel }) {
     return (
         <Modal transparent animationType="fade" onRequestClose={onCancel}>
             <View style={styles.backdrop}>
-                <View style={styles.box}>
-                    <Text style={styles.title}>How long will you stay?</Text>
+                <View style={[styles.box, { backgroundColor: theme.colors.surface }]}>
+                    <Text style={[styles.title, { color: theme.colors.textPrimary }]}>How long will you stay?</Text>
 
                     <View style={styles.stepper}>
                         <Pressable
-                            style={styles.stepButton}
+                            style={[styles.stepButton, { backgroundColor: theme.colors.primary }]}
                             onPress={() => setDays((d) => Math.max(MIN_DAYS, d - 1))}
                         >
-                            <Text style={styles.stepText}>-</Text>
+                            <Text style={[styles.stepText, { color: theme.colors.textOnPrimary }]}>-</Text>
                         </Pressable>
-                        <Text style={styles.daysText}>
+                        <Text style={[styles.daysText, { color: theme.colors.textPrimary }]}>
                             {days} {days === 1 ? 'day' : 'days'}
                         </Text>
                         <Pressable
-                            style={styles.stepButton}
+                            style={[styles.stepButton, { backgroundColor: theme.colors.primary }]}
                             onPress={() => setDays((d) => Math.min(MAX_DAYS, d + 1))}
                         >
-                            <Text style={styles.stepText}>+</Text>
+                            <Text style={[styles.stepText, { color: theme.colors.textOnPrimary }]}>+</Text>
                         </Pressable>
                     </View>
 
-                    <Text style={styles.range}>
+                    <Text style={[styles.range, { color: theme.colors.textSecondary }]}>
                         {formatDate(startDate)} - {formatDate(endDate)}
                     </Text>
 
                     <View style={styles.buttons}>
-                        <Pressable style={styles.cancelButton} onPress={onCancel}>
-                            <Text style={styles.cancelText}>Cancel</Text>
+                        <Pressable style={[styles.cancelButton, { borderColor: theme.colors.primary }]} onPress={onCancel}>
+                            <Text style={[styles.cancelText, { color: theme.colors.primary }]}>Cancel</Text>
                         </Pressable>
-                        <Pressable style={styles.confirmButton} onPress={() => onConfirm({days, startDate: convertDate(startDate), endDate: convertDate(endDate)})}>
-                            <Text style={styles.confirmText}>Plan trip</Text>
+                        <Pressable style={[styles.confirmButton, { backgroundColor: theme.colors.accent }]} onPress={() => onConfirm({days, startDate: convertDate(startDate), endDate: convertDate(endDate)})}>
+                            <Text style={[styles.confirmText, { color: theme.colors.textOnPrimary }]}>Plan trip</Text>
                         </Pressable>
                     </View>
                 </View>
@@ -68,14 +70,12 @@ const styles = StyleSheet.create({
     },
     box: {
         width: '100%',
-        backgroundColor: colors.surface,
         borderRadius: 16,
         padding: 20,
     },
     title: {
         fontSize: 20,
         fontWeight: 'bold',
-        color: colors.textPrimary,
         textAlign: 'center',
     },
     stepper: {
@@ -89,26 +89,22 @@ const styles = StyleSheet.create({
         width: 44,
         height: 44,
         borderRadius: 22,
-        backgroundColor: colors.primary,
         alignItems: 'center',
         justifyContent: 'center',
     },
     stepText: {
-        color: colors.textOnPrimary,
         fontSize: 22,
         fontWeight: 'bold',
     },
     daysText: {
         minWidth: 90,
         textAlign: 'center',
-        fontSize: 18,
-        color: colors.textPrimary,
+        fontSize: 18
     },
     range: {
         marginTop: 16,
         textAlign: 'center',
-        fontSize: 14,
-        color: colors.textSecondary,
+        fontSize: 14
     },
     buttons: {
         flexDirection: 'row',
@@ -120,11 +116,9 @@ const styles = StyleSheet.create({
         paddingVertical: 12,
         borderRadius: 12,
         borderWidth: 2,
-        borderColor: colors.primary,
         alignItems: 'center',
     },
     cancelText: {
-        color: colors.primary,
         fontWeight: 'bold',
         fontSize: 16,
     },
@@ -132,11 +126,9 @@ const styles = StyleSheet.create({
         flex: 1,
         paddingVertical: 14,
         borderRadius: 12,
-        backgroundColor: colors.accent,
         alignItems: 'center',
     },
     confirmText: {
-        color: colors.textOnPrimary,
         fontWeight: 'bold',
         fontSize: 16,
     },

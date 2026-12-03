@@ -1,5 +1,4 @@
 import { View, Text, ScrollView, Pressable, StyleSheet, Image } from "react-native";
-import colors from "../../theme/colors.js";
 import { useContext } from "react";
 import AppContext from "../../contexts/AppContext.js";
 

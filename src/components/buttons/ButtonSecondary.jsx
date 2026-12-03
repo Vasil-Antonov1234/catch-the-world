@@ -1,19 +1,21 @@
 import { Link } from "@react-navigation/native";
-import colors from "../../theme/colors.js";
 import { StyleSheet, Text, Pressable } from "react-native";
 import { Button } from "@react-navigation/elements";
+import { useContext } from "react";
+import AppContext from "../../contexts/AppContext.js";
 
-export default function ButtonSecondaty({ text, background, toScreen, params }) {
+export default function ButtonSecondary({ text, background, toScreen, params }) {
+    const { theme } = useContext(AppContext);
 
     return (
         <Button
             screen={toScreen}
             style={styles.btn}
             color={background}
-            pressColor={colors.accent}
+            pressColor={theme.colors.accent}
             params={params}
         >
-            <Text style={styles.twxt}>{text}</Text>
+            <Text style={[styles.twxt, { color: theme.colors.textSecondary }]}>{text}</Text>
         </Button>
     );
 }
@@ -28,17 +30,7 @@ const styles = StyleSheet.create({
         justifyContent: "center"
     },
     twxt: {
-        color: colors.textSecondary,
         fontWeight: 900,
         fontSize: 7
-    },
-    link: {
-        backgroundColor: colors.backgroundDarck,
-        paddingHorizontal: 10,
-        paddingVertical: 5,
-        alignItems: "center",
-        justifyContent: "center",
-        borderRadius: 15,
-        height: 30
     }
 })

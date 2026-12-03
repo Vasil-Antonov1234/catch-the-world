@@ -1,5 +1,4 @@
 import { Pressable, View, Text, StyleSheet, TextInput, Keyboard, KeyboardAvoidingView, Platform, ActivityIndicator, Alert } from "react-native";
-import colors from "../../theme/colors.js";
 import { useContext, useState } from "react";
 import ButtonPrimary from "../buttons/ButtonPrimary.jsx";
 import AuthContext from "../../contexts/AuthContext.js";
@@ -32,7 +31,7 @@ export default function LoginScreen({ navigation }) {
         const fieldErrors = validate(values);
 
         setErrors(fieldErrors);
-        
+
         setTouched((state) => ({
             ...state,
             [name]: true
@@ -63,21 +62,21 @@ export default function LoginScreen({ navigation }) {
     };
 
     return (
-        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "position"} style={styles.container} contentContainerStyle={styles.container}>
+        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "position"} style={[styles.container, { backgroundColor: theme.colors.background }]} contentContainerStyle={[styles.container, { backgroundColor: theme.colors.background }]}>
             {isPending ? <ActivityIndicator size="large" /> : ""}
             <View style={styles.logoCtr}>
-                <Text style={styles.logoL}>Catch</Text>
-                <Text style={styles.LogoM}>the</Text>
-                <Text style={styles.logoR}>World</Text>
+                <Text style={[styles.logoL, { color: theme.colors.primary }]}>Catch</Text>
+                <Text style={{ color: theme.colors.textPrimary }}>the</Text>
+                <Text style={[styles.logoR, { color: theme.colors.accent }]}>World</Text>
             </View>
 
-            <Text style={styles.loginText}>Login to continue</Text>
+            <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Login to continue</Text>
             <TextInput
                 placeholder="Email"
                 value={values.email}
                 onChangeText={(text) => changeHandler("email", text)}
                 onEndEditing={() => validateHandler("email", values.email)}
-                style={[styles.input, touched.email && errors.email ? { borderColor: theme.colors.error } : ""]}
+                style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface }, touched.email && errors.email ? { borderColor: theme.colors.error } : ""]}
             />
             {errors.email && touched.email ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.email}</Text> : ""}
             <TextInput
@@ -85,11 +84,19 @@ export default function LoginScreen({ navigation }) {
                 value={values.password}
                 onChangeText={(text) => changeHandler("password", text)}
                 secureTextEntry
-                style={[styles.input, touched.password && errors.password ? { borderColor: theme.colors.error } : ""]}
+                style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface }, touched.password && errors.password ? { borderColor: theme.colors.error } : ""]}
                 onEndEditing={() => validateHandler("password", values.password)}
             />
             {errors.password && touched.password ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.password}</Text> : ""}
-            <ButtonCustom text="Login" background={styles.button} textColor={styles.buttonText} onPress={submitHandler} />
+            <ButtonCustom
+                text="Login"
+                background={[styles.button, { backgroundColor: theme.colors.accent }]}
+                textColor={[styles.buttonText, { color: theme.colors.textOnPrimary }]}
+                onPress={submitHandler}
+                icon="login"
+                iconColor={theme.colors.textOnPrimary}
+                iconSize={20}
+            />
             <Pressable onPress={() => navigation.navigate("Register")}>
                 <Text style={styles.link}>Don't have an account? Go to register</Text>
             </Pressable>
@@ -101,16 +108,13 @@ const styles = StyleSheet.create({
     container: {
         paddingHorizontal: 20,
         height: "100%",
-        backgroundColor: colors.background,
         gap: 20,
         justifyContent: "center"
     },
     input: {
         padding: 10,
         borderRadius: 15,
-        borderColor: colors.textSecondary,
-        borderWidth: 1,
-        backgroundColor: colors.surface
+        borderWidth: 1
     },
     link: {
         textAlign: "center",
@@ -119,7 +123,6 @@ const styles = StyleSheet.create({
     },
     loginText: {
         textAlign: "center",
-        color: colors.textPrimary,
         fontSize: 10,
         marginBottom: 20,
         marginTop: -20
@@ -132,23 +135,16 @@ const styles = StyleSheet.create({
     },
     logoL: {
         fontSize: 50,
-        fontWeight: 900,
-        color: colors.primary
-    },
-    LogoM: {
-        color: colors.textPrimary
+        fontWeight: 900
     },
     logoR: {
         fontSize: 50,
-        fontWeight: 900,
-        color: colors.accent
+        fontWeight: 900
     },
     button: {
-        backgroundColor: colors.accent,
         paddingVertical: 14
     },
     buttonText: {
-        color: colors.textOnPrimary,
         fontWeight: 700
     },
     error: {

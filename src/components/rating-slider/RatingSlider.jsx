@@ -1,13 +1,16 @@
 import { View, Text, StyleSheet } from 'react-native';
 import Slider from '@react-native-community/slider';
-import colors from '../../theme/colors.js';
+import { useContext } from 'react';
+import AppContext from '../../contexts/AppContext.js';
 
 export default function RatingSlider({ value, onChange, isPending = false }) {
+  const { theme } = useContext(AppContext);
+
   return (
     <View style={styles.container}>
       <View style={styles.labelRow}>
-        <Text style={styles.label}>Rating</Text>
-        <Text style={styles.value}>★ {value.toFixed(1)}</Text>
+        <Text style={[styles.label, { color: theme.colors.textSecondary }]}>Rating</Text>
+        <Text style={[styles.value, { color: theme.colors.golden }]}>★ {value.toFixed(1)}</Text>
       </View>
 
       <Slider
@@ -16,16 +19,16 @@ export default function RatingSlider({ value, onChange, isPending = false }) {
         minimumValue={1}
         maximumValue={5}
         step={0.5}
-        minimumTrackTintColor={colors.accent}
-        maximumTrackTintColor={colors.textSecondary}
-        thumbTintColor={colors.accent}
+        minimumTrackTintColor={theme.colors.accent}
+        maximumTrackTintColor={theme.colors.textSecondary}
+        thumbTintColor={theme.colors.accent}
         style={styles.slider}
         disabled={isPending}
       />
 
       <View style={styles.scale}>
-        <Text style={styles.scaleText}>1</Text>
-        <Text style={styles.scaleText}>5</Text>
+        <Text style={[styles.scaleText, { color: theme.colors.textSecondary }]}>1</Text>
+        <Text style={[styles.scaleText, { color: theme.colors.textSecondary }]}>5</Text>
       </View>
     </View>
   );
@@ -41,13 +44,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   label: {
-    fontSize: 14,
-    color: colors.textSecondary,
+    fontSize: 14
   },
   value: {
     fontSize: 18,
-    fontWeight: 'bold',
-    color: colors.golden,
+    fontWeight: 'bold'
   },
   scale: {
     flexDirection: 'row',
@@ -55,8 +56,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   scaleText: {
-    fontSize: 12,
-    color: colors.textSecondary,
+    fontSize: 12
   },
   slider: {
     width: "71%",

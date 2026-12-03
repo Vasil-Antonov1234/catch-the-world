@@ -1,7 +1,6 @@
 import { View, Text, StyleSheet, Image, Pressable, useWindowDimensions, PixelRatio } from "react-native";
 import { useContext } from "react";
 import AppContext from "../../contexts/AppContext.js";
-import colors from "../../theme/colors.js";
 import ButtonSecondaty from "../buttons/ButtonSecondary.jsx";
 import ButtonIcon from "../buttons/ButtonIcon.jsx";
 import Animated from 'react-native-reanimated';
@@ -50,7 +49,7 @@ export default function JourneyCard({ place: {
         <>
             <Animated.View style={style}>
                 <Pressable
-                    style={({ pressed }) => [{ elevation: pressed ? 0 : 3 }, styles.container, { backgroundColor: theme.colors.surface, shadowColor: colors.shadowColor, height: Math.max(110, 110 * Math.min(fontScale, 1.3)) }]}
+                    style={({ pressed }) => [{ elevation: pressed ? 0 : 3 }, styles.container, { backgroundColor: theme.colors.surface, shadowColor: theme.colors.shadowColor, height: Math.max(110, 110 * Math.min(fontScale, 1.3)) }]}
                     onPress={() => pressHandler(id, wishlistId, user_id)}
                 >
                     <View style={[styles.posterCtr, { width: posterWidth }]}>

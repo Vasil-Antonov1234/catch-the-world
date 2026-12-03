@@ -1,6 +1,5 @@
 import { Pressable, View, Text, StyleSheet, KeyboardAvoidingView, TextInput, Platform, Keyboard, ActivityIndicator } from "react-native";
 import ButtonPrimary from "../buttons/ButtonPrimary.jsx";
-import colors from "../../theme/colors.js";
 import { useContext, useState } from "react";
 import ButtonCustom from "../buttons/ButtonCustom.jsx";
 import AuthContext from "../../contexts/AuthContext.js";
@@ -67,19 +66,19 @@ export default function RegisterScreen({ navigation }) {
     return (
         <View>
             {isPending ? <ActivityIndicator size="large" /> : ""}
-            <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "position"} style={styles.container} contentContainerStyle={styles.container}>
+            <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "position"} style={[styles.container, { backgroundColor: theme.colors.background }]} contentContainerStyle={[styles.container, { backgroundColor: theme.colors.background }]}>
                 <View style={styles.logoCtr}>
-                    <Text style={styles.logoL}>Catch</Text>
-                    <Text style={styles.LogoM}>the</Text>
-                    <Text style={styles.logoR}>World</Text>
+                    <Text style={[styles.logoL, { color: theme.colors.primary }]}>Catch</Text>
+                    <Text style={[styles.LogoM, { color: theme.colors.textPrimary }]}>the</Text>
+                    <Text style={[styles.logoR, { color: theme.colors.accent }]}>World</Text>
                 </View>
 
-                <Text style={styles.loginText}>Create an account</Text>
+                <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Create an account</Text>
                 <TextInput
                     placeholder="FullName"
                     value={values.fullName}
                     onChangeText={(text) => changeHandler("fullName", text)}
-                    style={[styles.input, touched.fullName && errors.fullName ? { borderColor: theme.colors.error } : ""]}
+                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface }, touched.fullName && errors.fullName ? { borderColor: theme.colors.error } : ""]}
                     onEndEditing={() => validateHandler("fullName", values.fullName)}
                 />
                 {errors.fullName && touched.fullName ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.fullName}</Text> : ""}
@@ -87,7 +86,7 @@ export default function RegisterScreen({ navigation }) {
                     placeholder="Email"
                     value={values.email}
                     onChangeText={(text) => changeHandler("email", text)}
-                    style={[styles.input, touched.email && errors.email ? { borderColor: theme.colors.error } : ""]}
+                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface }, touched.email && errors.email ? { borderColor: theme.colors.error } : ""]}
                     onEndEditing={() => validateHandler("email", values.email)}
                 />
                 {errors.email && touched.email ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.email}</Text> : ""}
@@ -96,7 +95,7 @@ export default function RegisterScreen({ navigation }) {
                     value={values.password}
                     onChangeText={(text) => changeHandler("password", text)}
                     secureTextEntry
-                    style={[styles.input, touched.password && errors.password ? { borderColor: theme.colors.error } : ""]}
+                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface }, touched.password && errors.password ? { borderColor: theme.colors.error } : ""]}
                     onEndEditing={() => validateHandler("password", values.password)}
                 />
                 {errors.password && touched.password ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.password}</Text> : ""}
@@ -105,11 +104,19 @@ export default function RegisterScreen({ navigation }) {
                     value={values.confirmPassword}
                     onChangeText={(text) => changeHandler("confirmPassword", text)}
                     secureTextEntry
-                    style={[styles.input, touched.confirmPassword && errors.confirmPassword ? { borderColor: theme.colors.error } : ""]}
+                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface }, touched.confirmPassword && errors.confirmPassword ? { borderColor: theme.colors.error } : ""]}
                     onEndEditing={() => validateHandler("confirmPassword", values.confirmPassword)}
                 />
                 {errors.confirmPassword && touched.confirmPassword ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.confirmPassword}</Text> : ""}
-                <ButtonCustom text="Register" background={styles.button} textColor={styles.buttonText} onPress={submitHandler} />
+                <ButtonCustom
+                    text="Register"
+                    background={[styles.button, { backgroundColor: theme.colors.accent }]}
+                    textColor={[styles.buttonText, { color: theme.colors.textOnPrimary }]}
+                    onPress={submitHandler}
+                    icon="key"
+                    iconColor={theme.colors.textOnPrimary}
+                    iconSize={20}
+                />
                 <Pressable onPress={() => navigation.goBack()}>
                     <Text style={styles.link}>Already have an account? Go to login</Text>
                 </Pressable>
@@ -122,16 +129,13 @@ const styles = StyleSheet.create({
     container: {
         paddingHorizontal: 20,
         height: "100%",
-        backgroundColor: colors.background,
         gap: 20,
         justifyContent: "center"
     },
     input: {
         padding: 10,
         borderRadius: 15,
-        borderColor: colors.textSecondary,
-        borderWidth: 1,
-        backgroundColor: colors.surface
+        borderWidth: 1
     },
     link: {
         textAlign: "center",
@@ -140,7 +144,6 @@ const styles = StyleSheet.create({
     },
     loginText: {
         textAlign: "center",
-        color: colors.textPrimary,
         fontSize: 10,
         marginBottom: 20,
         marginTop: -20
@@ -154,22 +157,15 @@ const styles = StyleSheet.create({
     logoL: {
         fontSize: 50,
         fontWeight: 900,
-        color: colors.primary
-    },
-    LogoM: {
-        color: colors.textPrimary
     },
     logoR: {
         fontSize: 50,
         fontWeight: 900,
-        color: colors.accent
     },
     button: {
-        backgroundColor: colors.accent,
         paddingVertical: 14
     },
     buttonText: {
-        color: colors.textOnPrimary,
         fontWeight: 700
     },
     error: {

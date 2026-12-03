@@ -1,11 +1,13 @@
 import { Image, View, StyleSheet } from "react-native";
-import colors from "../../theme/colors.js";
+import { useContext } from "react";
+import AppContext from "../../contexts/AppContext.js";
 import ButtonIcon from "../buttons/ButtonIcon.jsx";
 
 export default function ImagePreview({ imageUri, onCancel, onRefresh }) {
+    const { theme } = useContext(AppContext);
     return (
         <View style={styles.container}>
-            <Image source={{ uri: imageUri }} style={styles.image} />
+            <Image source={{ uri: imageUri }} style={[styles.image, { backgroundColor: theme.colors.background }]} />
             <View style={styles.buttonsCtr}>
                 <ButtonIcon
                     icon="delete"
@@ -39,7 +41,6 @@ const styles = StyleSheet.create({
         minWidth: '100%',
         minHeight: "100%",
         borderRadius: 10,
-        backgroundColor: colors.background,
         position: "absolute"
     },
     buttonsCtr: {

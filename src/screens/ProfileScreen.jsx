@@ -54,12 +54,17 @@ export default function ProfileScreen({ navigation }) {
     }
 
     function getInitials(fullName) {
+        if (!fullName.trim()) {
+            return;
+        };
+        
         const fullNameSplited = fullName.split(" ");
         const firstLetter = fullNameSplited[0].split("")[0].toUpperCase();
-        const secondLetter = fullNameSplited[1].split("")[0].toUpperCase();
+        const secondLetter = fullNameSplited.length > 1 ? fullNameSplited[1].split("")[0].toUpperCase() : "";
+        const result = `${firstLetter}${secondLetter ? secondLetter : ""}`
 
-        return `${firstLetter}${secondLetter}`
-    }
+        return result;
+    };
 
     return (
         <ScrollView
@@ -124,6 +129,9 @@ export default function ProfileScreen({ navigation }) {
                         background={[styles.outlineButton, { borderColor: theme.colors.primary }]}
                         textColor={[styles.outlineButtonText, { color: theme.colors.primary }]}
                         onPress={onLogout}
+                        icon="logout"
+                        iconColor={theme.colors.primary}
+                        iconSize={20}
                     />
                 </View>
 
