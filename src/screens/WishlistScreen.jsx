@@ -10,8 +10,6 @@ import SwipeablePlaceCard from "../components/SwipablePlace/SwipeablePlaceCard.j
 export default function WishlistScreen({ navigation }) {
     const { wishList, removeFromWishlist } = useContext(AppContext);
 
-    console.log(wishList)
-
     function selectDates(id, wishlistId, user_id) {
         navigation.navigate("WishListDetails", { placeId: id, wishlistId, user_id });
     }

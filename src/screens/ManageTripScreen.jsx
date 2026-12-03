@@ -271,7 +271,7 @@ export default function ManageTripScreen({ navigation, route }) {
                                 <ImagePreview imageUri={values.poster} onCancel={cancelImageHandler} /> :
                                 <Icon source="image" size={240} color={theme.colors.backgroundDarck} />}
                         </View>
-                        <View style={styles.posterButtonsCtr}>
+                        <View style={styles.buttonsCtr}>
                             <ButtonCustom
                                 text="Camera"
                                 background={[styles.posterButton, { backgroundColor: theme.colors.LightBlue }]}
@@ -381,7 +381,14 @@ export default function ManageTripScreen({ navigation, route }) {
 
                 {isShowDurationModal ? <PickDurationModal startDate={selectedDate} onCancel={cancelPlanning} onConfirm={confirmDateHandler} /> : ""}
 
-                <View>
+                <View style={styles.buttonsCtr}>
+                    <ButtonCustom 
+                        background={[styles.outlineButton, { borderColor: theme.colors.primary }]}
+                        text="Cancel"
+                        textColor={[styles.outlineButtonText, { color: theme.colors.primary }]}
+                        onPress={() => navigation.goBack()}
+                    />
+                    
                     <ButtonCustom
                         background={[styles.createButton, { backgroundColor: theme.colors.primary }]}
                         text={tripId ? "Update trip" : "Create trip"}
@@ -450,7 +457,7 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         position: "absolute"
     },
-    posterButtonsCtr: {
+    buttonsCtr: {
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center"
@@ -468,13 +475,21 @@ const styles = StyleSheet.create({
     },
     createButton: {
         marginTop: 6,
-        borderRadius: 12,
         paddingVertical: 14,
-        alignItems: 'center'
+        paddingHorizontal: 24
     },
     createButtonText: {
         fontSize: 15,
         fontWeight: '700'
+    },
+    outlineButton: {
+        borderWidth: 2,
+        paddingVertical: 14,
+        paddingHorizontal: 24
+    },
+    outlineButtonText: {
+        fontSize: 15,
+        fontWeight: '700',
     },
     dateButtonsCtr: {
         flexDirection: "row",

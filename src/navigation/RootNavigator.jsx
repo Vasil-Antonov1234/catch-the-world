@@ -1,4 +1,5 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
 import { Ionicons } from "@expo/vector-icons";
 import colors from '../theme/colors.js';
 import HomeScreen from "../screens/HomeScreen.jsx";
@@ -15,6 +16,8 @@ const Tabs = createBottomTabNavigator();
 
 export default function RootNavigator() {
     const { wishList, theme } = useContext(AppContext);
+
+    const hiddenTabBar = { display: "none" };
 
     return (
         <Tabs.Navigator screenOptions={{
@@ -59,14 +62,15 @@ export default function RootNavigator() {
             <Tabs.Screen
                 name="ProfileTab"
                 component={ProfileNavigator}
-                options={{
+                options={({ route }) => ({
                     tabBarIcon: ({ color, size }) => <Ionicons name="person" color={color} size={size} />,
                     tabBarBackground: () => <View style={{ backgroundColor: theme.colors.LightBlue, flex: 1 }} />,
                     title: "Profile",
                     borderBottomLeftRadius: 20,
                     borderBottomRightRadius: 20,
-                    headerShown: false
-                }}
+                    headerShown: false,
+                    tabBarStyle: getFocusedRouteNameFromRoute(route) === "ManageTrip" ? hiddenTabBar : undefined
+                })}
             />
         </Tabs.Navigator>
     );

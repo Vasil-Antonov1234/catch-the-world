@@ -8,11 +8,13 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
+      "bundleIdentifier": "com.msystem.catchtheworld",
       "entitlements": {
         "com.apple.developer.networking.wifi-info": true
       }
     },
     "android": {
+      "package": "com.msystem.catchtheworld",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",

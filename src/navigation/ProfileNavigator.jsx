@@ -36,16 +36,27 @@ export default function ProfileNavigator() {
                 name="MyTrips"
                 component={MyTripsScreen}
                 options={{
-
+                    headerStyle: {
+                        backgroundColor: theme.colors.LightBlue,
+                        borderBottomLeftRadius: 20,
+                        borderBottomRightRadius: 20
+                    }
                 }}
             />
 
             <Stack.Screen
                 name="ManageTrip"
                 component={ManageTripScreen}
+                options={{
+                    headerStyle: {
+                        backgroundColor: theme.colors.LightBlue,
+                        borderBottomLeftRadius: 20,
+                        borderBottomRightRadius: 20
+                    }
+                }}
             />
 
-            <Stack.Screen 
+            <Stack.Screen
                 name="MyTripsDetails"
                 component={MyTripsDelailsScreen}
                 options={{
