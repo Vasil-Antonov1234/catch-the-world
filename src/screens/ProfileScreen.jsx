@@ -1,17 +1,50 @@
-import { View, Text, Image, Pressable, ActivityIndicator, Alert, StyleSheet, Switch, ScrollView } from "react-native";
+import { View, Text, Image, Pressable, ActivityIndicator, Alert, StyleSheet, Switch, ScrollView, RefreshControl } from "react-native";
 import ButtonSecondaty from "../components/buttons/ButtonSecondary.jsx";
 import ButtonPrimary from "../components/buttons/ButtonPrimary.jsx";
-import { useContext } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import AuthContext from "../contexts/AuthContext.js";
 import AppContext from "../contexts/AppContext.js";
-// import colors from "../theme/colors.js";
 import StatCard from "../components/stat-card/StatCard.jsx";
 import ButtonCustom from "../components/buttons/ButtonCustom.jsx";
 import { Ionicons } from "@expo/vector-icons";
+import { tripsApi } from "../api/index.js";
+import { useFocusEffect } from "@react-navigation/native";
 
 export default function ProfileScreen({ navigation }) {
     const { onLogout, user } = useContext(AuthContext);
     const { isDarkTheme, toggleTheme, theme } = useContext(AppContext);
+    const [myTrips, setMyTrips] = useState([]);
+    const [myPublicTrips, setMyPublicTrips] = useState([]);
+    const [visited, setVisited] = useState([]);
+    const [refreshing, setRefreshing] = useState(false);
+
+    useEffect(() => {
+        refreshHandler();
+    }, [])
+
+    useFocusEffect(
+        useCallback(() => {
+            refreshHandler();
+        }, [])
+    );
+
+    async function refreshHandler() {
+        setRefreshing(true);
+
+        try {
+            const myTripsData = await tripsApi.getAll(user.sub);
+            const myPublicTripsData = await tripsApi.getMyPublic(user.sub);
+            const visitedData = await tripsApi.getVisited(user.sub);
+
+            setMyTrips(myTripsData);
+            setMyPublicTrips(myPublicTripsData);
+            setVisited(visitedData);
+        } catch (error) {
+            Alert.alert("Error", error.message)
+        } finally {
+            setRefreshing(false);
+        };
+    };
 
     const loading = false;
     const stats = { trips: 0, visitedCountries: 0, visitedContinents: 0 };
@@ -29,7 +62,10 @@ export default function ProfileScreen({ navigation }) {
     }
 
     return (
-        <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+        <ScrollView
+            contentContainerStyle={[styles.container, { backgroundColor: theme.colors.background }]}
+            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
+        >
             <View style={[styles.header, { backgroundColor: theme.colors.backgroundDarck }]}>
                 <View style={[styles.avatar, styles.avatarPlaceholder, { backgroundColor: theme.colors.accent }, { borderColor: theme.colors.textOnPrimary }]}>
                     <Text style={[styles.avatarInitials, { color: theme.colors.textOnPrimary }]}>{getInitials(user.display_name)}</Text>
@@ -45,18 +81,14 @@ export default function ProfileScreen({ navigation }) {
                     </View>
                 ) : (
                     <>
-                        <StatCard value={stats.trips} label1="Trips" label2="Counter" />
-                        <StatCard value={stats.visitedCountries} label1="Visited" label2="Countries" />
-                        <StatCard value={stats.visitedContinents} label1="Visited" label2=" Continents" />
+                        <StatCard value={myTrips.length} label1="Trips" label2="Counter" />
+                        <StatCard value={myPublicTrips.length} label1="Shared" label2="Places" />
+                        <StatCard value={visited.length} label1="Visited" label2="Countries" />
                     </>
                 )}
             </View>
 
             <View style={styles.actions}>
-                {/* <Pressable onPress={() => navigation.navigate("MyTrips")}>
-                    <Text style={[styles.link, { color: theme.colors.link }]}>Go to my trips</Text>
-                </Pressable> */}
-
                 <ButtonCustom
                     text="My trips"
                     background={[styles.filledButton, { backgroundColor: theme.colors.accent }]}
@@ -66,6 +98,18 @@ export default function ProfileScreen({ navigation }) {
                     iconColor={theme.colors.textOnPrimary}
                     iconSize={30}
                 />
+                <View style={styles.manageThemeWrapper}>
+                    <Text style={[styles.themeLabel, { color: theme.colors.backgroundDarck }]}>Change theme</Text>
+                    <View style={styles.manageThemeCtr}>
+                        <View style={[styles.themeIconCtr, { backgroundColor: theme.colors.textSecondary }]}>
+                            <Ionicons name={isDarkTheme ? "sunny" : "moon"} size={34} color={theme.colors.textOnPrimary} />
+                        </View>
+                        <Switch
+                            value={isDarkTheme}
+                            onValueChange={toggleTheme}
+                        />
+                    </View>
+                </View>
 
                 <View style={styles.buttonsCtr}>
                     <ButtonCustom
@@ -83,32 +127,23 @@ export default function ProfileScreen({ navigation }) {
                     />
                 </View>
 
-                <View style={styles.manageThemeWrapper}>
-                    <Text style={[styles.themeLabel, { color: theme.colors.backgroundDarck}]}>Change theme</Text>
-                    <View style={styles.manageThemeCtr}>
-                        <View style={[styles.themeIconCtr, { backgroundColor: theme.colors.textSecondary }]}>
-                            <Ionicons name={isDarkTheme ? "sunny" : "moon"} size={34} color={theme.colors.textOnPrimary} />
-                        </View>
-                        <Switch
-                            value={isDarkTheme}
-                            onValueChange={toggleTheme}
-                        />
-                    </View>
-                </View>
             </View>
-        </View>
+        </ScrollView>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1
+        flex: 1,
+        marginTop: 10,
+
     },
     header: {
         alignItems: 'center',
-        paddingTop: 96,
+        paddingTop: 30,
         paddingBottom: 48,
-        marginTop: -70
+        borderTopLeftRadius: 25,
+        borderTopRightRadius: 25
     },
     avatar: {
         width: 96,
@@ -196,7 +231,7 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10
     },
     manageThemeWrapper: {
-        alignItems: "flex-end",
+        alignItems: "center",
         marginTop: 10
     }
 })

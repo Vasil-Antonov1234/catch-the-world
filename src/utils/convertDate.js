@@ -1,8 +1,8 @@
 import { Alert } from "react-native";
 
 export function convertDate(date, upload = false) {
-     
-    if (upload) {
+
+    if (upload) {        
         const tokens = date.split(".");
         const day = tokens[0];
         const month = tokens[1];

@@ -64,6 +64,39 @@ export async function getPublic() {
     };
 }
 
+export async function getMyPublic(userId) {
+    try {
+        const result = await api.get("/trips", {
+            params: {
+                user_id: `eq.${userId}`,
+                is_public: `eq.${true}`
+            }
+        });
+
+        return result.data;
+    } catch (error) {
+        Alert.alert(getErrorMessage(error));
+    };
+};
+
+export async function getVisited(userId) {
+    const today = convertDate(new Date(Date.now()));
+    const converdedDate = convertDate(today, true);
+
+    try {
+      const result = await api.get("/trips", {
+        params: {
+            user_id: `eq.${userId}`,
+            startdate: `lte.${converdedDate}`
+        }
+      });
+      
+      return result.data;
+    } catch (error) {
+        Alert.alert(getErrorMessage(error));
+    };
+}
+
 export async function getById(id) {
     try {
         const result = await api.get(`/trips`, {
