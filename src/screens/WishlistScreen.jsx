@@ -4,7 +4,6 @@ import ButtonCustom from "../components/buttons/ButtonCustom.jsx";
 import colors from "../theme/colors.js";
 import { useContext } from "react";
 import AppContext from "../contexts/AppContext.js";
-import WishListCard from "../components/wishlist-card/WishListCard.jsx";
 import SwipeablePlaceCard from "../components/SwipablePlace/SwipeablePlaceCard.jsx";
 
 export default function WishlistScreen({ navigation }) {

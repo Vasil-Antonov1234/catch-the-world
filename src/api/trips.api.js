@@ -12,7 +12,7 @@ export async function create(values) {
         });
         return response.data;
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        throw error;
     };
 };
 
@@ -31,7 +31,7 @@ export async function uploadImage(file, fileName) {
 
         return publicUrl;
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        throw error;
     };
 };
 
@@ -39,13 +39,14 @@ export async function getAll(userId) {
     try {
         const result = await api.get("/trips", {
             params: {
-                user_id: `eq.${userId}`
+                user_id: `eq.${userId}`,
+                order: "created_at.desc"
             }
         });
 
         return result.data;
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        throw error;
     };
 };
 
@@ -54,13 +55,14 @@ export async function getPublic() {
     try {
         const result = await api.get("/trips", {
             params: {
-                is_public: "eq.true"
+                is_public: "eq.true",
+                order: "created_at.desc"
             }
         })
 
         return result.data;
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        throw error;
     };
 }
 
@@ -75,7 +77,7 @@ export async function getMyPublic(userId) {
 
         return result.data;
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        throw error;
     };
 };
 
@@ -93,7 +95,7 @@ export async function getVisited(userId) {
       
       return result.data;
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        throw error;
     };
 }
 
@@ -108,7 +110,7 @@ export async function getById(id) {
 
         return result.data[0] ?? null;
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        throw error;
     };
 };
 
@@ -118,7 +120,7 @@ export async function deleteById(id) {
             params: {id: `eq.${id}`}
         });
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        throw error;
     };
 };
 
@@ -135,7 +137,7 @@ export async function updateById(id, values) {
 
         return result.data;
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        throw error;
     };
 };
 
@@ -151,7 +153,7 @@ export async function getBySearchQuery(query) {
 
         return result.data;
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        throw error;
     };
 };
 
@@ -167,6 +169,6 @@ export async function getBySearchQueryMyTrips(query, userId) {
 
         return result.data;
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        throw error;
     };
 };

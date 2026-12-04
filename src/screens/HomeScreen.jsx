@@ -1,4 +1,5 @@
 import { View, Text, ScrollView, Pressable, StyleSheet, Alert, RefreshControl } from "react-native";
+import { getErrorMessage } from "../utils/error.util.js";
 import ContinentCard from "../components/continent-card/ContinentCard.jsx";
 import { useEffect, useState } from "react";
 import { continentApi, destinationsApi } from "../api/index.js";
@@ -27,7 +28,7 @@ export default function HomeScreen({ navigation }) {
             setContinents(continentData);
             setTopDestinations(topDestinationsData);
         } catch (error) {
-            Alert.alert("Error", error.message)
+            Alert.alert(getErrorMessage(error));
         } finally {
             setRefreshing(false);
         };

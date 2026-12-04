@@ -15,8 +15,6 @@ export default function AppContextProvider({ children }) {
     const colorScheme = useColorScheme();
     const isDarkTheme = manualDarkTheme ?? colorScheme === 'dark';
 
-    const [wishlistId, setWishlistId] = useState(1);
-
     const lightTheme = useMemo(() => ({
         ...DefaultTheme,
         dark: false,
@@ -123,7 +121,6 @@ export default function AppContextProvider({ children }) {
     function addToWishlist(item) {
         item.wishlistId = Crypto.randomUUID();
 
-        setWishlistId((state) => state + 1);
         setWishList((state) => [...state, item]);
     };
 

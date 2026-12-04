@@ -3,9 +3,10 @@ import HomeScreen from "../screens/HomeScreen.jsx";
 import CityDetailsScreen from "../screens/CityDetailsScreen.jsx";
 import CitiesCatalogScreen from "../screens/CitiesCatalogScreen.jsx";
 import colors from "../theme/colors.js";
-import { View, Text, StyleSheet, Keyboard } from "react-native";
+import { View, Text, StyleSheet, Keyboard, Alert } from "react-native";
 import { useContext } from "react";
 import AppContext from "../contexts/AppContext.js";
+import { getErrorMessage } from "../utils/error.util.js";
 import { destinationsApi } from "../api/index.js";
 import PublicTripsScreen from "../screens/PublicTripsScreen.jsx";
 
@@ -15,9 +16,11 @@ export default function HomeNavigator() {
     const { theme } = useContext(AppContext);
 
     async function searchHandler(query) {
-        const result = await destinationsApi.getBySearchQuery(query);
-
-
+        try {
+            const result = await destinationsApi.getBySearchQuery(query);
+        } catch (error) {
+            Alert.alert(getErrorMessage(error));
+        };
     };
 
     function cancelHandler() {

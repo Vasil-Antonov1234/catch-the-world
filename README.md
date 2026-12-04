@@ -110,11 +110,11 @@ Each of the three tabs of the root navigator contains a nested stack navigator:
 
 #### List / Overview Screen
 
-* Home screen - displays continents and a "Top destinations" section with the five most rated destinations ordered by rating.
-* Destinations Catalog screen - displays destination records by continent.
-* Shared Places screen - displays places shared by users.
+* Home screen - displays continents and a "Top destinations" section with the five most rated destinations sorted by rating.
+* Destinations Catalog screen - displays destination records by continent sorted by rating then by name.
+* Shared Places screen - displays places shared by users, sorted by creation date in descending order
 * Wishlist screen - displays places the user wants to visit.
-* My trips screen - displays the current user's trips and a button to add a new place to visit.
+* My trips screen - displays the current user's trips sorted by creation date and a button to add a new place to visit.
 
 *Home, My trips, Destinations Catalog and Shared Places screens have a pull-to-refresh feature. On the Destinations Catalog and Shared Places screens the user can use a swipe gesture to add a destination/shared place to the wishlist. On the Wishlist screen the user can use a swipe gesture to remove a place from the wishlist. Each card in the "Top destinations" section on the Home screen has a button which allows the user to add it to the wishlist. Adding a destination to the wishlist creates a wishlist id for each.*
 

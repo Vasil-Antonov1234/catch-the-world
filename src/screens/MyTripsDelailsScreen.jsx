@@ -5,7 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AppContext from "../contexts/AppContext.js";
-import { destinationsApi, tripsApi } from "../api/index.js";
+import { tripsApi } from "../api/index.js";
 import { getErrorMessage } from "../utils/error.util.js";
 import ButtonIcon from "../components/buttons/ButtonIcon.jsx";
 import * as Haptics from "expo-haptics";

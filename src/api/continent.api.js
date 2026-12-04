@@ -8,7 +8,7 @@ export async function getAll() {
         const result = await api.get("/continents");
         return result.data;
     } catch (error) {
-        Alert.alert(getErrorMessage(error));
+        throw error;
     };
 
 };

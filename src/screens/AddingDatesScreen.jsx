@@ -36,7 +36,7 @@ export default function AddingDatesScreen({ navigation, route }) {
 
                 setCurrentPlace(currentPlaceData);
             } catch (error) {
-                Alert.alert(error.message);
+                Alert.alert(getErrorMessage(error));
             };
 
         })();
