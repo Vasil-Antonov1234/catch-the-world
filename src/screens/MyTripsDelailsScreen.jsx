@@ -8,6 +8,7 @@ import AppContext from "../contexts/AppContext.js";
 import { destinationsApi, tripsApi } from "../api/index.js";
 import { getErrorMessage } from "../utils/error.util.js";
 import ButtonIcon from "../components/buttons/ButtonIcon.jsx";
+import * as Haptics from "expo-haptics";
 
 const { width } = Dimensions.get("window");
 
@@ -49,8 +50,13 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
             { text: "Cancel", style: "cancel" },
             {
                 text: "OK", onPress: async () => {
-                    await tripsApi.deleteById(placeId);
-                    navigation.goBack();
+                    try {
+                        await tripsApi.deleteById(placeId);
+                        await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+                        navigation.goBack();
+                    } catch (error) {
+                        Alert.alert(getErrorMessage(error));
+                    };
                 }
             }
         ]);
@@ -132,20 +138,26 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
                     </View> : null
                 }
                 <View style={styles.buttonCtr}>
-                    <ButtonIcon
-                        icon="pen"
-                        mode="contained"
-                        color={theme.colors.primary}
-                        size={24}
-                        onPress={() => navigation.navigate("ManageTrip", { tripId: currentPlace.id })}
-                    />
-                    <ButtonIcon
-                        icon="delete"
-                        mode="contained"
-                        color={theme.colors.error}
-                        size={24}
-                        onPress={deleteTrip}
-                    />
+                    <View style={styles.buttonIconCtr}>
+                        <Text style={[styles.description, { color: theme.colors.primary, marginBottom: -4 }]}>Edit</Text>
+                        <ButtonIcon
+                            icon="pen"
+                            mode="contained"
+                            color={theme.colors.primary}
+                            size={24}
+                            onPress={() => navigation.navigate("ManageTrip", { tripId: currentPlace.id })}
+                        />
+                    </View>
+                    <View style={styles.buttonIconCtr}>
+                        <Text style={[styles.description, { color: theme.colors.error, marginBottom: -4 }]}>Delete</Text>
+                        <ButtonIcon
+                            icon="delete"
+                            mode="contained"
+                            color={theme.colors.error}
+                            size={24}
+                            onPress={deleteTrip}
+                        />
+                    </View>
                 </View>
             </ScrollView>
         </SafeAreaView>
@@ -291,5 +303,8 @@ const styles = StyleSheet.create({
         paddingVertical: 5,
         borderWidth: 0.7,
         borderRadius: 15
+    },
+    buttonIconCtr: {
+        alignItems: "center"
     }
 });
