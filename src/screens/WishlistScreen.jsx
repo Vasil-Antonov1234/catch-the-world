@@ -8,7 +8,7 @@ import WishListCard from "../components/wishlist-card/WishListCard.jsx";
 import SwipeablePlaceCard from "../components/SwipablePlace/SwipeablePlaceCard.jsx";
 
 export default function WishlistScreen({ navigation }) {
-    const { wishList, removeFromWishlist } = useContext(AppContext);
+    const { wishList, removeFromWishlist, theme } = useContext(AppContext);
 
     function selectDates(id, wishlistId, user_id) {
         navigation.navigate("WishListDetails", { placeId: id, wishlistId, user_id });
@@ -23,9 +23,11 @@ export default function WishlistScreen({ navigation }) {
     return (
 
         <View style={styles.container}>
-            <Text style={styles.title}>Wishlist</Text>
+            <Text style={[styles.title, { color: theme.colors.textPrimary }]}>Wishlist</Text>
             {wishList.length === 0 ?
-                <Text style={styles.text}>Your wishlist is empty</Text> :
+                <View style={styles.emptyCtr}>
+                    <Text style={{ color: theme.colors.primary }}>Your wishlist is empty</Text>
+                </View> :
                 <GestureDetector gesture={scrollGesture}>
                     <FlatList
                         data={wishList}
@@ -34,7 +36,7 @@ export default function WishlistScreen({ navigation }) {
                             pressHandler={selectDates}
                             onHiddenButtonPress={removeHandler}
                             icon="delete"
-                            hiddenMenuStyle={{ backgroundColor: "#D64545" }}
+                            hiddenMenuStyle={{ backgroundColor: theme.colors.error }}
                             iconLabel="Delete from"
                             scrollGesture={scrollGesture}
                         />}
@@ -55,23 +57,12 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 24,
         fontWeight: 'bold',
-        color: colors.textPrimary,
         marginVertical: 20,
         textAlign: 'center'
     },
-    button: {
-        backgroundColor: colors.LightBlue,
-    },
-    buttonText: {
-        color: colors.textPrimary,
-        fontWeight: 700
-    },
-    buttonCtr: {
-        marginTop: 30,
-        paddingHorizontal: 40
-    },
-    text: {
-        textAlign: "center",
-        color: colors.primary
+    emptyCtr: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center"
     }
 })

@@ -7,10 +7,12 @@ export default function SearchInput({
     onChangeText = () => { },
     placeholder = "",
     onSubmitEditing = () => { },
-    onSetIsSearch = () => { }
+    onSetIsSearch = () => { },
+    onRefreshHandler = () => { }
 }) {
     function clearHandler() {
         onChangeText("");
+        onRefreshHandler();
         onSetIsSearch(false);
         Keyboard.dismiss();
     };

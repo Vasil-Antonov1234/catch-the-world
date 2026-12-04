@@ -196,7 +196,7 @@ Beyond text inputs the app uses:
 * **Image Picker and Location** - the user selects a photo (from the gallery or make it by the camera) for the trip poster, and the image is uploaded to Supabase file storage. The user can use his current loction for the trip location.
 * **Secure Store** - the user session is stored in the device's encrypted storage.
 * **Network status (NetInfo)** - the app detects when the device has no internet connection and display a banner to show this.
-* **Haptic** - the app uses vibration when a place is added or removed from the wishlist
+* **Haptic** - the app triggers haptic feedback when persisted app state is saved (for example after wishlist changes)
 
 #### Usage Description
 

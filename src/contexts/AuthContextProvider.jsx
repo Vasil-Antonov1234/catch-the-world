@@ -7,7 +7,7 @@ import { authApi } from "../api/index.js";
 import { Alert } from "react-native";
 import useSecureState from "../hooks/useSecureState.js";
 import { auth, setAccessToken, setAuthHandlers } from "../api/api.js";
-import { refresh } from "@react-native-community/netinfo";
+// import { refresh } from "@react-native-community/netinfo";
 
 export default function AuthContextProvider({ children }) {
     const [session, setSession, isSessionLoaded] = useSecureState("auth", null);
@@ -59,7 +59,7 @@ export default function AuthContextProvider({ children }) {
             setSession(result);
             setAccessToken(result.access_token);
         } catch (error) {
-            Alert.alert(getErrorMessage(error));
+            Alert.alert("Login fail", getErrorMessage(error));
         } finally {
             setIsPending(false);
         };
@@ -73,7 +73,7 @@ export default function AuthContextProvider({ children }) {
             await AsyncStorage.removeItem("wishList");
             await AsyncStorage.removeItem("manualDarkTheme");
         } catch (error) {
-            Alert.alert(getErrorMessage(error));
+            Alert.alert("Logout fail", getErrorMessage(error));
         } finally {
             sessionRef.current = null;
             setSession(null);

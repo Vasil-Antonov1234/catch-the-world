@@ -10,7 +10,7 @@ import { getErrorMessage } from "../utils/error.util.js";
 import { useFocusEffect } from "@react-navigation/native";
 
 export default function PublicTripsScreen({ navigation }) {
-    const { addToWishlist } = useContext(AppContext);
+    const { addToWishlist, theme } = useContext(AppContext);
     const [searchQuery, setSearchQuery] = useState("");
     const [isSearch, setIsSearch] = useState(false);
     const [sharedPlaces, setSharedPlaces] = useState([]);
@@ -70,7 +70,7 @@ export default function PublicTripsScreen({ navigation }) {
     };
 
     return (
-        <>
+        <View style={styles.container}>
 
             <SearchInput
                 value={searchQuery}
@@ -78,13 +78,20 @@ export default function PublicTripsScreen({ navigation }) {
                 placeholder="Search by Name and Location..."
                 onSubmitEditing={submitSearchHandler}
                 onSetIsSearch={setIsSearch}
+                onRefreshHandler={refreshHandler}
             />
 
             {searchQuery.trim() && isSearch &&
                 <View>
-                    <Text>Result for {searchQuery}</Text>
+                    <Text style={[styles.searchText, { color: theme.colors.textPrimary }]}>Results for <Text style={[styles.searchTextResult, {color: theme.colors.accent}]}>"{searchQuery}"</Text></Text>
                 </View>
             }
+
+            {sharedPlaces.length === 0 && !isSearch && (
+                <View style={styles.sharedPlacesEmptyCtr}>
+                    <Text style={{ color: theme.colors.primary }}>No shared places available</Text>
+                </View>
+            )}
 
             <FlatList
                 data={sharedPlaces}
@@ -100,13 +107,17 @@ export default function PublicTripsScreen({ navigation }) {
                 contentContainerStyle={styles.containerSecondary}
                 refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler}/>}
             />
-        </>
+        </View>
     );
 };
 
 const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        padding: 10,
+    },
     containerSecondary: {
-        paddingHorizontal: 20,
+        paddingHorizontal: 10,
         alignSelf: "stretch",
         paddingBottom: 10
     },
@@ -150,5 +161,17 @@ const styles = StyleSheet.create({
     addCitie: {
         alignItems: "center",
         marginTop: 10
+    },
+    searchText: {
+        fontSize: 12
+    },
+    searchTextResult: {
+        fontWeight: "bold"
+    },
+    sharedPlacesEmptyCtr: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        marginTop: 20
     }
 })

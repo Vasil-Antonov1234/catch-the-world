@@ -154,3 +154,19 @@ export async function getBySearchQuery(query) {
         Alert.alert(getErrorMessage(error));
     };
 };
+
+export async function getBySearchQueryMyTrips(query, userId) {
+
+    try {
+        const result = await api.get("/trips", {
+            params: {
+                or: `(name.ilike.*${query}*,location.ilike.*${query}*)`,
+                user_id: `eq.${userId}`
+            }
+        });
+
+        return result.data;
+    } catch (error) {
+        Alert.alert(getErrorMessage(error));
+    };
+};
