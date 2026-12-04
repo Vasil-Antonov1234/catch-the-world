@@ -65,5 +65,10 @@ export function validate(values) {
 		errors["enddate"] = "Date for the trip is required";
 	};
 
+	// TODO the end date cannot be before the start date
+	if (values.startdate && values.enddate && values.enddate < values.startdate) {
+		errors["enddate"] = "The end date cannot be before the start date";
+	};
+
 	return errors;
 };
