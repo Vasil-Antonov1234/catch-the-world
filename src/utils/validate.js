@@ -28,6 +28,11 @@ export function validate(values) {
 		errors["password"] = "Password must be at least 6 characters long";
 	};
 
+	// Validate Confirm Password
+	if (values.confirmPassword === "") {
+		errors["confirmPassword"] = "Confirm password is required";
+	};
+
 	// Validate Full Name
 	if (values.fullName === "") {
 		errors["fullName"] = "Full name is required"
