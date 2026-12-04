@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { Modal, View, Text, Pressable, Platform, StyleSheet } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import colors from "../../theme/colors.js";
+import AppContext from '../../contexts/AppContext.js';
 
 export default function TripDatePicker({ onConfirm, onCancel }) {
     const [date, setDate] = useState(new Date());
+    const { theme } = useContext(AppContext);
 
     function onAndroidChange(event, selectedDate) {
         if (event?.type === 'dismissed') {
@@ -30,6 +31,7 @@ export default function TripDatePicker({ onConfirm, onCancel }) {
                 mode="date"
                 minimumDate={new Date()}
                 onValueChange={onAndroidChange}
+                onDismiss={onCancel}
             />
         );
     }
@@ -37,7 +39,7 @@ export default function TripDatePicker({ onConfirm, onCancel }) {
     return (
         <Modal transparent animationType="slide" onRequestClose={onCancel}>
             <View style={styles.backdrop}>
-                <View style={styles.sheet}>
+                <View style={[styles.sheet, { backgroundColor: theme.colors.surface }]}>
                     <DateTimePicker
                         value={date}
                         mode="date"
@@ -47,11 +49,11 @@ export default function TripDatePicker({ onConfirm, onCancel }) {
                         onValueChange={onIOSChange}
                     />
                     <View style={styles.buttons}>
-                        <Pressable style={styles.cancelButton} onPress={onCancel}>
-                            <Text style={styles.cancelText}>Cancel</Text>
+                        <Pressable style={[styles.cancelButton, { borderColor: theme.colors.primary }]} onPress={onCancel}>
+                            <Text style={[styles.cancelText, { color: theme.colors.primary }]}>Cancel</Text>
                         </Pressable>
-                        <Pressable style={styles.confirmButton} onPress={() => onConfirm(date)}>
-                            <Text style={styles.confirmText}>Plan trip</Text>
+                        <Pressable style={[styles.confirmButton, { backgroundColor: theme.colors.accent }]} onPress={() => onConfirm(date)}>
+                            <Text style={[styles.confirmText, { color: theme.colors.textOnPrimary }]}>Plan trip</Text>
                         </Pressable>
                     </View>
                 </View>
@@ -67,7 +69,6 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(0, 0, 0, 0.4)',
     },
     sheet: {
-        backgroundColor: colors.surface,
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
         padding: 16,
@@ -83,11 +84,9 @@ const styles = StyleSheet.create({
         paddingVertical: 12,
         borderRadius: 12,
         borderWidth: 2,
-        borderColor: colors.primary,
         alignItems: 'center',
     },
     cancelText: {
-        color: colors.primary,
         fontWeight: 'bold',
         fontSize: 16,
     },
@@ -95,11 +94,9 @@ const styles = StyleSheet.create({
         flex: 1,
         paddingVertical: 14,
         borderRadius: 12,
-        backgroundColor: colors.accent,
         alignItems: 'center',
     },
     confirmText: {
-        color: colors.textOnPrimary,
         fontWeight: 'bold',
         fontSize: 16,
     },

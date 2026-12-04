@@ -201,9 +201,11 @@ export default function ManageTripScreen({ navigation, route }) {
     };
 
     function setDatesHandler() {
+        console.log("setDatesHandler - true")
         Keyboard.dismiss();
         setIsShowModal(true);
     };
+
 
     async function submitHandler() {
         const fieldErrors = validate(values);

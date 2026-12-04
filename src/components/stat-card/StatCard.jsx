@@ -1,5 +1,4 @@
 import { View, Text, StyleSheet } from "react-native";
-import colors from "../../theme/colors.js";
 import { useContext } from "react";
 import AppContext from "../../contexts/AppContext.js";
 
@@ -7,7 +6,7 @@ export default function StatCard({ value, label1, label2 }) {
     const { theme } = useContext(AppContext);
     
     return (
-        <View style={[styles.statCard, {backgroundColor: theme.colors.surface}]}>
+        <View style={[styles.statCard, {backgroundColor: theme.colors.surface, shadowColor: theme.colors.shadowColor}]}>
             <Text style={[styles.statLabel, {color: theme.colors.textSecondary}]}>{label1}</Text>
             <Text style={[styles.statValue, {color: theme.colors.primary}]}>{value}</Text>
             <Text style={[styles.statLabel, {color: theme.colors.textSecondary}]}>{label2}</Text>
@@ -23,7 +22,6 @@ const styles = StyleSheet.create({
         paddingVertical: 14,
         borderRadius: 12,
         elevation: 4,
-        shadowColor: colors.shadowColor,
         shadowOpacity: 0.08,
         shadowRadius: 6,
         shadowOffset: { width: 0, height: 2 },

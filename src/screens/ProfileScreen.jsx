@@ -1,4 +1,5 @@
 import { View, Text, Image, Pressable, ActivityIndicator, Alert, StyleSheet, Switch, ScrollView, RefreshControl } from "react-native";
+import { getErrorMessage } from "../utils/error.util.js";
 import ButtonSecondaty from "../components/buttons/ButtonSecondary.jsx";
 import ButtonPrimary from "../components/buttons/ButtonPrimary.jsx";
 import { useCallback, useContext, useEffect, useState } from "react";
@@ -40,7 +41,7 @@ export default function ProfileScreen({ navigation }) {
             setMyPublicTrips(myPublicTripsData);
             setVisited(visitedData);
         } catch (error) {
-            Alert.alert("Error", error.message)
+            Alert.alert(getErrorMessage(error));
         } finally {
             setRefreshing(false);
         };
