@@ -50,6 +50,7 @@ A logged-in user can access:
 * Home screen
 * Catalog for each of the continents
 * Destination details
+* Rate each catalog destination once and later change their own rate
 * Wishlist
 * Profile
 * Your trips list
@@ -154,10 +155,12 @@ The app communicates with the database through the PostgREST API of Supabase, us
 * Register: creates a new user account.
 * Add new trip form (Manage trip screen): creates a new trip for the current user.
 * Adding dates screen: the user chooses a start date and a duration, and a new trip is created in "My trips".
+* Destination rating: creates a rating record for the current user and selected destination (first time only).
 
 #### Update / Delete (Mutation)
 
 * **Update (PUT):** the user can edit their own trip through the Manage trip form, and can make a trip public or private (only for trips created with the add trip form). The id of the selected trip is passed to the Manage trip form. The data is fetched and displayed. The modified data is validated and updated.
+* **Update (PATCH):** the user can change their own rating for a destination they have already rated.
 * **Delete (DELETE):** the user can delete their own trips.
 * **UI update:** the trips are kept in a state. After a record is edited or removed the data is reloaded from the server and the state is updated, so the lists show the new state. Pull-to-refresh reloads the data from the server.
 
@@ -207,8 +210,8 @@ Beyond text inputs the app uses:
 ### 10. Typical User Flow
 
 1. The user opens the app and registers, or logs in.
-2. On the Home screen the user browses the top destinations, opens a continent to see its destinations or explores the public destinations. 
-3. The user opens a destination to read its details and adds it to the wishlist.
+2. On the Home screen the user browses the top destinations, opens a continent to see its destinations or explores the public destinations.
+3. The user opens a specific destination to read details about it, adds it to their wishlist (if they wish), or rates it in case they have already visited it.
 4. In the Wishlist tab the user opens or removes the place. If opens chooses a start date and a duration, which creates a new trip.
 5. In Profile → My trips the user sees the new trip, opens its details and can edit or delete it.
 6. The user adds a trip of their own with the Add new trip form and can make it public.
