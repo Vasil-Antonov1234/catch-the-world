@@ -201,7 +201,6 @@ export default function ManageTripScreen({ navigation, route }) {
     };
 
     function setDatesHandler() {
-        console.log("setDatesHandler - true")
         Keyboard.dismiss();
         setIsShowModal(true);
     };
@@ -333,7 +332,9 @@ export default function ManageTripScreen({ navigation, route }) {
                                 placeholder="Image URL"
                                 placeholderTextColor="#9CA3AF"
                                 editable={!isPending}
+                                onEndEditing={() => validateHandler("poster", values.name)}
                             />
+                            {errors.poster && touched.poster ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.poster}</Text> : ""}
                         </View>
                     </View>
                 </View>

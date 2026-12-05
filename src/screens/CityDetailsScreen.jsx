@@ -271,9 +271,10 @@ const styles = StyleSheet.create({
         borderWidth: 3
     },
     buttonsCtr: {
-        flexDirection: "row",
+        flexDirection: "column",
         justifyContent: "space-between",
-        marginTop: 10
+        marginTop: 10,
+        gap: 10
     },
     button: {
         paddingHorizontal: 20,

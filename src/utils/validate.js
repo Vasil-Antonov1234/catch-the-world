@@ -70,9 +70,14 @@ export function validate(values) {
 		errors["enddate"] = "Date for the trip is required";
 	};
 
-	// TODO the end date cannot be before the start date
+	// Validate the end date cannot be before the start date
 	if (values.startdate && values.enddate && values.enddate < values.startdate) {
 		errors["enddate"] = "The end date cannot be before the start date";
+	};
+
+	// Validate valid image URL for poster
+	if (values.poster && !values.poster.match(/^https?:\/\//) && !values.poster.startsWith("file://")) {
+		errors["poster"] = "Invalid URL adress";
 	};
 
 	return errors;
