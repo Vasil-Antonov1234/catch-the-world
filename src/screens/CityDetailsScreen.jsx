@@ -1,6 +1,6 @@
 import { View, Text, Image, ScrollView, StyleSheet, Pressable, Modal, Alert, RefreshControl } from 'react-native';
 import colors from "../theme/colors.js";
-import { useContext, useEffect, useState } from 'react';
+import { useCallback, useContext, useEffect, useState } from 'react';
 import ButtonSecondaty from '../components/buttons/ButtonSecondary.jsx';
 import ButtonIcon from '../components/buttons/ButtonIcon.jsx';
 import CreatePlace from '../components/create-place/CreatePlace.jsx';
@@ -10,6 +10,7 @@ import AppContext from '../contexts/AppContext.js';
 import { getErrorMessage } from '../utils/error.util.js';
 import AuthContext from '../contexts/AuthContext.js';
 import RatingSlider from '../components/rating-slider/RatingSlider.jsx';
+import { useFocusEffect } from '@react-navigation/native';
 
 export default function CityDetailsScreen({ navigation, route }) {
     const [currentPlace, setCurrentPlace] = useState({});
@@ -18,6 +19,7 @@ export default function CityDetailsScreen({ navigation, route }) {
     const [isShowRateModal, setIsShowRateModal] = useState(false);
     const [rating, setRating] = useState(0);
     const [isPending, setIsPending] = useState(false);
+    const [isRated, setIsrated] = useState(false);
 
     const placeId = route.params.placeId;
     const isSharedPlace = route.params.isSharedPlace;
@@ -31,6 +33,12 @@ export default function CityDetailsScreen({ navigation, route }) {
 
     }, [placeId]);
 
+    useFocusEffect(
+        useCallback(() => {
+            refreshHandler();
+        }, [])
+    );
+
     async function refreshHandler() {
         setRefreshing(true);
         try {
@@ -40,8 +48,14 @@ export default function CityDetailsScreen({ navigation, route }) {
                 currentPlaceData = await tripsApi.getById(placeId);
             } else {
                 currentPlaceData = await destinationsApi.getById(placeId);
-            }
 
+                const existingRate = await ratingApi.getByUserAndDestination(user.sub, placeId);
+
+                if (existingRate) {
+                    setRating(existingRate.rating);
+                    setIsrated(true);
+                };
+            }
 
             setCurrentPlace(currentPlaceData);
         } catch (error) {
@@ -56,24 +70,17 @@ export default function CityDetailsScreen({ navigation, route }) {
             return;
         };
 
-        const existingRate = await ratingApi.getByUserAndDestination(user.sub, placeId);
-
-        if (existingRate) {
-            setRating(existingRate.rating);
-        };
-
         setIsShowRateModal(true);
     };
 
     function closeRateModalHandler() {
         setIsShowRateModal(false);
+        refreshHandler();
     };
 
     async function ratePlaceHandler() {
 
         try {
-            const existingRate = await ratingApi.getByUserAndDestination(user.sub, placeId);
-            const isRated = !!existingRate;
 
             let result = {};
 
@@ -82,6 +89,9 @@ export default function CityDetailsScreen({ navigation, route }) {
             } else {
                 result = await ratingApi.update(user.sub, placeId, rating);
             };
+
+            setIsShowRateModal(false);
+            refreshHandler();
 
         } catch (error) {
             Alert.alert(getErrorMessage(error));
@@ -132,7 +142,7 @@ export default function CityDetailsScreen({ navigation, route }) {
 
                     {!currentPlace.is_public ?
                         <ButtonCustom
-                            text="Rate this destination"
+                            text={isRated ? "Change your rate" : "Rate this destination"}
                             background={[styles.button, { backgroundColor: theme.colors.accent }]}
                             textColor={[styles.buttonText, { color: theme.colors.textOnPrimary }]}
                             onPress={showRateModalHandler}
