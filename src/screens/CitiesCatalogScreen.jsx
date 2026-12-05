@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import colors from "../theme/colors.js";
 import { StyleSheet, View, TextInput, Pressable, ScrollView, Text, Keyboard, Alert, RefreshControl } from "react-native";
 import { FlatList } from "react-native-gesture-handler";
@@ -11,6 +11,7 @@ import SwipeablePlaceCard from "../components/SwipablePlace/SwipeablePlaceCard.j
 import AppContext from "../contexts/AppContext.js";
 import SearchInput from "../components/search-input/SearchInput.jsx";
 import { getErrorMessage } from "../utils/error.util.js";
+import { useFocusEffect } from "@react-navigation/native";
 
 export default function CitiesCatalogScreen({ route, navigation }) {
     const [showModal, setShowModal] = useState(false);
@@ -31,6 +32,12 @@ export default function CitiesCatalogScreen({ route, navigation }) {
         refreshHandler();
 
     }, [navigation, route.params.continentName, continentId]);
+
+    useFocusEffect(
+        useCallback(() => {
+            refreshHandler();
+        }, [])
+    );
 
     async function refreshHandler() {
         setRefreshing(true);
@@ -67,7 +74,7 @@ export default function CitiesCatalogScreen({ route, navigation }) {
         if (!query.trim()) {
             return;
         };
-        
+
         try {
             const result = await destinationsApi.getBySearchQuery(query);
             setCities(result);

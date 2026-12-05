@@ -1,12 +1,13 @@
 import { View, Text, ScrollView, Pressable, StyleSheet, Alert, RefreshControl } from "react-native";
 import { getErrorMessage } from "../utils/error.util.js";
 import ContinentCard from "../components/continent-card/ContinentCard.jsx";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { continentApi, destinationsApi } from "../api/index.js";
 import { useContext } from "react";
 import AppContext from "../contexts/AppContext.js";
 import TripCard from "../components/trip-card/TripCard.jsx";
 import ButtonCustom from "../components/buttons/ButtonCustom.jsx";
+import { useFocusEffect } from "@react-navigation/native";
 
 export default function HomeScreen({ navigation }) {
     const [continents, setContinents] = useState([]);
@@ -17,6 +18,12 @@ export default function HomeScreen({ navigation }) {
     useEffect(() => {
         refreshHandler();
     }, []);
+
+    useFocusEffect(
+        useCallback(() => {
+            refreshHandler();
+        }, [])
+    );
 
     async function refreshHandler() {
         setRefreshing(true);
@@ -41,9 +48,9 @@ export default function HomeScreen({ navigation }) {
         >
             <View style={styles.headerCtr}>
                 <Text style={styles.headerText}>Choose from the catalog or</Text>
-                <ButtonCustom 
+                <ButtonCustom
                     text="explore shared experience"
-                    background={[styles.filledButton, { backgroundColor: theme.colors.primary}]}
+                    background={[styles.filledButton, { backgroundColor: theme.colors.primary }]}
                     textColor={[styles.filledButtonText, { color: theme.colors.textOnPrimary }]}
                     iconColor={theme.colors.textOnPrimary}
                     iconSize={20}
@@ -108,7 +115,7 @@ const styles = StyleSheet.create({
         marginVertical: 10,
         gap: 10
     },
-     filledButtonText: {
+    filledButtonText: {
         fontSize: 16,
         fontWeight: 'bold'
     },
