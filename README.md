@@ -4,7 +4,8 @@
 **Catch the World** is created for the purposes of [SoftUni React Native Course](https://softuni.bg/trainings/5152/react-native-october-2026) Exam Project, Oct-Dec 2026.
 
 ## 🔗 Links for download
-Coming soon
+- Release - [Page](https://github.com/Vasil-Antonov1234/catch-the-world/releases)
+- Download - [APK](https://github.com/Vasil-Antonov1234/catch-the-world/releases/download/v1.0.0/app-release.apk)
 
 ## ⚙️ Installation
 Steps to install and run (as a developer):
