@@ -20,6 +20,7 @@ export default function CityDetailsScreen({ navigation, route }) {
     const [rating, setRating] = useState(0);
     const [isPending, setIsPending] = useState(false);
     const [isRated, setIsrated] = useState(false);
+    const [ratesCount, setRatesCount] = useState(0);
 
     const placeId = route.params.placeId;
     const isSharedPlace = route.params.isSharedPlace;
@@ -55,6 +56,10 @@ export default function CityDetailsScreen({ navigation, route }) {
                     setRating(existingRate.rating);
                     setIsrated(true);
                 };
+
+                const usersRatedCount = await ratingApi.getRatesCount(placeId);
+
+                setRatesCount(usersRatedCount);
             }
 
             setCurrentPlace(currentPlaceData);
@@ -79,6 +84,7 @@ export default function CityDetailsScreen({ navigation, route }) {
     };
 
     async function ratePlaceHandler() {
+        setIsPending(true);
 
         try {
 
@@ -95,6 +101,8 @@ export default function CityDetailsScreen({ navigation, route }) {
 
         } catch (error) {
             Alert.alert(getErrorMessage(error));
+        } finally {
+            setIsPending(false);
         };
     };
 
@@ -115,6 +123,9 @@ export default function CityDetailsScreen({ navigation, route }) {
                 <View style={[styles.ratingBadge, { backgroundColor: theme.colors.accent }]}>
                     <Text style={[styles.ratingText, { color: theme.colors.textOnPrimary }]}>★ {currentPlace.rating}</Text>
                 </View>
+            </View>
+            <View style={styles.ratesCountCtr}>
+                <Text style={[styles.rateCountText, { color: theme.colors.textSecondary}]}>from {ratesCount} users</Text>
             </View>
 
             <Text style={[styles.location, { color: theme.colors.textSecondary }]}>{currentPlace.location}</Text>
@@ -291,5 +302,11 @@ const styles = StyleSheet.create({
     },
     sliderWrap: {
         width: '100%'
+    },
+    ratesCountCtr: {
+        alignSelf: "flex-end"
+    },
+    rateCountText: {
+        fontSize: 12
     }
 });

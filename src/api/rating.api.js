@@ -33,7 +33,7 @@ export async function update(userId, destinationId, rating) {
     try {
         const result = await api.patch("/ratings", {
             rating
-        },{
+        }, {
             params: {
                 user_id: `eq.${userId}`,
                 destination_id: `eq.${destinationId}`
@@ -43,5 +43,42 @@ export async function update(userId, destinationId, rating) {
         return result.data;
     } catch (error) {
         throw error;
+    };
+};
+
+// export async function getRatesCount(destinationId) {
+//     try {
+//         const result = await api.get("/ratings", {
+//             params: {
+//                 destination_id: `eq.${destinationId}`
+//             }
+//         });
+
+//         return result.data;
+//     } catch (error) {
+//         throw error
+//     }
+// }
+
+export async function getRatesCount(destinationId) {
+    try {
+        const result = await api.get("/ratings", {
+            params: {
+                destination_id: `eq.${destinationId}`,
+                select: "id"
+            },
+            headers: {
+                Prefer: "count=exact",
+                Range: "0-0"
+            }
+        });
+
+        const count = Number(
+            result.headers["content-range"].split("/")[1]
+        );
+
+        return count;
+    } catch (error) {
+        throw error
     };
 };

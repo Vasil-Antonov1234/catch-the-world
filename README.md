@@ -1,9 +1,9 @@
-# Catch the World
+# 🌍 Catch the World
 *Choose your next adventure and share your experience*
 
 **Catch the World** is created for the purposes of [SoftUni React Native Course](https://softuni.bg/trainings/5152/react-native-october-2026) Exam Project, Oct-Dec 2026.
 
-## Links for download
+## 🔗 Links for download
 Coming soon
 
 ## ⚙️ Installation
