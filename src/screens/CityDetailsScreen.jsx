@@ -4,17 +4,20 @@ import { useContext, useEffect, useState } from 'react';
 import ButtonSecondaty from '../components/buttons/ButtonSecondary.jsx';
 import ButtonIcon from '../components/buttons/ButtonIcon.jsx';
 import CreatePlace from '../components/create-place/CreatePlace.jsx';
-import { destinationsApi, tripsApi } from '../api/index.js';
+import { destinationsApi, ratingApi, tripsApi } from '../api/index.js';
 import ButtonCustom from '../components/buttons/ButtonCustom.jsx';
 import AppContext from '../contexts/AppContext.js';
 import { getErrorMessage } from '../utils/error.util.js';
 import AuthContext from '../contexts/AuthContext.js';
+import RatingSlider from '../components/rating-slider/RatingSlider.jsx';
 
 export default function CityDetailsScreen({ navigation, route }) {
-    // const [showImageModal, setShowImageModal] = useState("");
     const [currentPlace, setCurrentPlace] = useState({});
     const [refreshing, setRefreshing] = useState(false);
     const { user } = useContext(AuthContext);
+    const [isShowRateModal, setIsShowRateModal] = useState(false);
+    const [rating, setRating] = useState(0);
+    const [isPending, setIsPending] = useState(false);
 
     const placeId = route.params.placeId;
     const isSharedPlace = route.params.isSharedPlace;
@@ -48,7 +51,45 @@ export default function CityDetailsScreen({ navigation, route }) {
         }
     };
 
+    async function showRateModalHandler() {
+        if (currentPlace.is_public) {
+            return;
+        };
+
+        const existingRate = await ratingApi.getByUserAndDestination(user.sub, placeId);
+
+        if (existingRate) {
+            setRating(existingRate.rating);
+        };
+
+        setIsShowRateModal(true);
+    };
+
+    function closeRateModalHandler() {
+        setIsShowRateModal(false);
+    };
+
+    async function ratePlaceHandler() {
+
+        try {
+            const existingRate = await ratingApi.getByUserAndDestination(user.sub, placeId);
+            const isRated = !!existingRate;
+
+            let result = {};
+
+            if (!isRated) {
+                result = await ratingApi.create(user.sub, placeId, rating);
+            } else {
+                result = await ratingApi.update(user.sub, placeId, rating);
+            };
+
+        } catch (error) {
+            Alert.alert(getErrorMessage(error));
+        };
+    };
+
     const isInWishList = !!(wishList.find((x) => placeId === x.id));
+    const isPublic = !!currentPlace.is_public;
 
     return (
         <ScrollView
@@ -73,28 +114,10 @@ export default function CityDetailsScreen({ navigation, route }) {
                 {currentPlace.description || 'No description yet.'}
             </Text>
 
-            {/* <ScrollView contentContainerStyle={styles.gallery} horizontal>
-                <Pressable onPress={() => setShowImageModal("https://cdn.getyourguide.com/image/format=avif%2Cfit=cover%2Cgravity=auto%2Cquality=60/dam/iStock-1855850613-2-Header%20Mobile.jpg")}>
-                    <Image style={[styles.image, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: "https://cdn.getyourguide.com/image/format=avif%2Cfit=cover%2Cgravity=auto%2Cquality=60/dam/iStock-1855850613-2-Header%20Mobile.jpg" }} />
-                </Pressable>
-                <Pressable onPress={() => setShowImageModal("https://visitasevilla.es/en/wp-content/uploads/sites/2/2026/03/royal-alcazar-of-seville.jpg")}>
-                    <Image style={[styles.image, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: "https://visitasevilla.es/en/wp-content/uploads/sites/2/2026/03/royal-alcazar-of-seville.jpg" }} />
-                </Pressable>
-                <Pressable onPress={() => setShowImageModal("https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=375%2Cheight=375%2Cdpr=2/tour_img/2aa009310af5c647b65b19c4359626cdeea853694cf3f10a8b9139522264d33c.jpg")}>
-                    <Image style={[styles.image, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: "https://cdn.getyourguide.com/image/format=auto%2Cfit=crop%2Cgravity=auto%2Cquality=60%2Cwidth=375%2Cheight=375%2Cdpr=2/tour_img/2aa009310af5c647b65b19c4359626cdeea853694cf3f10a8b9139522264d33c.jpg" }} />
-                </Pressable>
-                <Pressable onPress={() => setShowImageModal("https://www.r1hotels.com/data/fotos/1459356203_1127092828.jpg")}>
-                    <Image style={[styles.image, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: "https://www.r1hotels.com/data/fotos/1459356203_1127092828.jpg" }} />
-                </Pressable>
-                <Pressable onPress={() => setShowImageModal("https://media.istockphoto.com/id/537383379/photo/plaza-del-triunfo-in-seville-spain.jpg?s=612x612&w=0&k=20&c=caBGrjo_4uBveh-3-dvNqXWWjsTbqXB-JLJdUiTC1Kw=")}>
-                    <Image style={[styles.image, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: "https://media.istockphoto.com/id/537383379/photo/plaza-del-triunfo-in-seville-spain.jpg?s=612x612&w=0&k=20&c=caBGrjo_4uBveh-3-dvNqXWWjsTbqXB-JLJdUiTC1Kw=" }} />
-                </Pressable>
-            </ScrollView> */}
-
-            {isOwner ? 
-            <View style={styles.buttonsCtr}>
-                <Text style={[styles.addedText, { color: theme.colors.golden}]}>Shared by me</Text>
-            </View> :
+            {isOwner ?
+                <View style={styles.buttonsCtr}>
+                    <Text style={[styles.addedText, { color: theme.colors.golden }]}>Shared by me</Text>
+                </View> :
 
                 <View style={styles.buttonsCtr}>
                     {isInWishList ?
@@ -106,25 +129,50 @@ export default function CityDetailsScreen({ navigation, route }) {
                             onPress={() => addToWishlist(currentPlace)}
                         />
                     }
+
+                    {!currentPlace.is_public ?
+                        <ButtonCustom
+                            text="Rate this destination"
+                            background={[styles.button, { backgroundColor: theme.colors.accent }]}
+                            textColor={[styles.buttonText, { color: theme.colors.textOnPrimary }]}
+                            onPress={showRateModalHandler}
+                        /> : ""
+                    }
                 </View>
-        }
-            {/* <Modal
-                visible={showImageModal !== ""}
-                onRequestClose={() => setShowImageModal("")}
-                style={styles.modal}
+            }
+            <Modal
+                visible={isShowRateModal}
+                onRequestClose={closeRateModalHandler}
+                style={styles.modalCardWrapper}
                 animationType='slide'
-                backdropColor={colors.transperant}
+                backdropColor={theme.colors.surface}
             >
-                {showImageModal && <Image style={[styles.modalImage, { borderColor: theme.colors.textOnPrimary }]} source={{ uri: showImageModal }} />}
-                <View style={styles.buttonsCtr}>
-                    <ButtonIcon
-                        icon="close"
-                        mode="contained"
-                        onPress={() => setShowImageModal("")}
-                        size={30}
-                    />
+                <View style={[styles.modalContainer, { backgroundColor: theme.colors.transperantSecondary }]}>
+                    <View style={styles.sliderWrap}>
+                        <RatingSlider
+                            value={rating}
+                            onChange={(text) => setRating(text)}
+                            isPending={isPending}
+                        />
+                    </View>
+
+                    <View style={[styles.buttonsCtr, { width: "100%" }]}>
+                        <ButtonCustom
+                            background={styles.button}
+                            text="Save"
+                            textColor={[styles.buttonText, { fontSize: 18, color: theme.colors.accent }]}
+                            onPress={ratePlaceHandler}
+                        />
+
+                        <ButtonIcon
+                            icon="close"
+                            mode="contained"
+                            onPress={closeRateModalHandler}
+                            size={30}
+                        />
+                    </View>
                 </View>
-            </Modal> */}
+            </Modal>
         </ScrollView>
     );
 }
@@ -203,7 +251,7 @@ const styles = StyleSheet.create({
     },
     buttonsCtr: {
         flexDirection: "row",
-        justifyContent: "flex-end",
+        justifyContent: "space-between",
         marginTop: 10
     },
     button: {
@@ -216,5 +264,22 @@ const styles = StyleSheet.create({
     addedText: {
         textTransform: "uppercase",
         fontSize: 10
+    },
+    modalContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        paddingHorizontal: 20
+    },
+    modalCardWrapper: {
+        width: '100%',
+        maxWidth: 420,
+        borderRadius: 16,
+        paddingHorizontal: 16,
+        paddingTop: 16,
+        paddingBottom: 12
+    },
+    sliderWrap: {
+        width: '100%'
     }
 });

@@ -46,6 +46,7 @@ export default function AppContextProvider({ children }) {
 
             // Transperant
             transperant: "rgba(255,255,255,0.70)",
+            transperantSecondary: "rgba(255,255,255,0.70)",
             accentTransperant: '#e85e3f80'
         },
         fonts: Platform.select({
@@ -96,6 +97,7 @@ export default function AppContextProvider({ children }) {
 
             // Transperant
             transperant: "rgba(255,255,255,0.70)",
+            transperantSecondary: "rgba(0, 0, 0, 0.7)",
             accentTransperant: '#e85e3f80'
         },
         fonts: Platform.select({
