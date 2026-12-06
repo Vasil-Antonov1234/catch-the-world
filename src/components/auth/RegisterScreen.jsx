@@ -66,7 +66,7 @@ export default function RegisterScreen({ navigation }) {
     return (
         <View>
             {isPending ? <ActivityIndicator size="large" /> : ""}
-            <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "position"} style={[styles.container, { backgroundColor: theme.colors.background }]} contentContainerStyle={[styles.container, { backgroundColor: theme.colors.background }]}>
+            <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={[styles.container, { backgroundColor: theme.colors.background }]} contentContainerStyle={[styles.container, { backgroundColor: theme.colors.background }]}>
                 <View style={styles.logoCtr}>
                     <Text style={[styles.logoL, { color: theme.colors.primary }]}>Catch</Text>
                     <Text style={[styles.LogoM, { color: theme.colors.textPrimary }]}>the</Text>
@@ -76,35 +76,39 @@ export default function RegisterScreen({ navigation }) {
                 <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Create an account</Text>
                 <TextInput
                     placeholder="FullName"
+                    placeholderTextColor={theme.colors.textSecondary}
                     value={values.fullName}
                     onChangeText={(text) => changeHandler("fullName", text)}
-                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface }, touched.fullName && errors.fullName ? { borderColor: theme.colors.error } : ""]}
+                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface, color: theme.colors.textPrimary }, touched.fullName && errors.fullName ? { borderColor: theme.colors.error } : ""]}
                     onEndEditing={() => validateHandler("fullName", values.fullName)}
                 />
                 {errors.fullName && touched.fullName ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.fullName}</Text> : ""}
                 <TextInput
                     placeholder="Email"
+                    placeholderTextColor={theme.colors.textSecondary}
                     value={values.email}
                     onChangeText={(text) => changeHandler("email", text)}
-                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface }, touched.email && errors.email ? { borderColor: theme.colors.error } : ""]}
+                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface, color: theme.colors.textPrimary }, touched.email && errors.email ? { borderColor: theme.colors.error } : ""]}
                     onEndEditing={() => validateHandler("email", values.email)}
                 />
                 {errors.email && touched.email ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.email}</Text> : ""}
                 <TextInput
                     placeholder="Password"
+                    placeholderTextColor={theme.colors.textSecondary}
                     value={values.password}
                     onChangeText={(text) => changeHandler("password", text)}
                     secureTextEntry
-                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface }, touched.password && errors.password ? { borderColor: theme.colors.error } : ""]}
+                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface, color: theme.colors.textPrimary }, touched.password && errors.password ? { borderColor: theme.colors.error } : ""]}
                     onEndEditing={() => validateHandler("password", values.password)}
                 />
                 {errors.password && touched.password ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.password}</Text> : ""}
                 <TextInput
                     placeholder="Confirm Password"
+                    placeholderTextColor={theme.colors.textSecondary}
                     value={values.confirmPassword}
                     onChangeText={(text) => changeHandler("confirmPassword", text)}
                     secureTextEntry
-                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface }, touched.confirmPassword && errors.confirmPassword ? { borderColor: theme.colors.error } : ""]}
+                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: theme.colors.surface, color: theme.colors.textPrimary }, touched.confirmPassword && errors.confirmPassword ? { borderColor: theme.colors.error } : ""]}
                     onEndEditing={() => validateHandler("confirmPassword", values.confirmPassword)}
                 />
                 {errors.confirmPassword && touched.confirmPassword ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.confirmPassword}</Text> : ""}
@@ -118,7 +122,7 @@ export default function RegisterScreen({ navigation }) {
                     iconSize={20}
                 />
                 <Pressable onPress={() => navigation.goBack()}>
-                    <Text style={styles.link}>Already have an account? Go to login</Text>
+                    <Text style={[styles.link, { color: theme.colors.link }]}>Already have an account? Go to login</Text>
                 </Pressable>
             </KeyboardAvoidingView>
         </View>
@@ -139,8 +143,7 @@ const styles = StyleSheet.create({
     },
     link: {
         textAlign: "center",
-        color: "blue",
-        fontSize: 10
+        fontSize: 12
     },
     loginText: {
         textAlign: "center",

@@ -261,8 +261,8 @@ export default function ManageTripScreen({ navigation, route }) {
 
     return (
         <KeyboardAvoidingView
-            // behavior={Platform.OS === 'ios' ? 'padding' : "height"}
-            // keyboardVerticalOffset={keyboardVerticalOffset}
+            behavior={Platform.OS === 'ios' ? 'padding' : "height"}
+            keyboardVerticalOffset={keyboardVerticalOffset}
             style={{ flex: 1 }}
         >
             <ScrollView

@@ -116,7 +116,6 @@ export default function ProfileScreen({ navigation }) {
                         />
                     </View>
                 </View>
-
                 <View style={styles.buttonsCtr}>
                     <ButtonCustom
                         text="Edit profile"

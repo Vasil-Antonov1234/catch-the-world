@@ -89,7 +89,7 @@ export default function AppContextProvider({ children }) {
             textSecondary: '#B0B0B0',
             textOnSecondary: '#5d5f61',
             textOnPrimary: '#000000',
-            link: '#b8b8eb',
+            link: '#efeff8',
 
             // Feedback
             success: '#3E8E6B',
