@@ -104,14 +104,14 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
                     </View>
 
                     <View style={[styles.details, { backgroundColor: theme.colors.surface }]}>
-                        <View>
-                            <Text style={[styles.region, { color: theme.colors.primary }]}>{currentPlace.location}</Text>
-                            <Text style={[styles.title, { color: theme.colors.textPrimary }]} numberOfLines={1}>{currentPlace.name}</Text>
+                        <View style={styles.regionWrapper}>
+                            <Text style={[styles.region, { color: theme.colors.primary }]} numberOfLines={2} ellipsizeMode="tail">{currentPlace.location}</Text>
                         </View>
                         <View>
                             <Text style={[styles.star, { color: theme.colors.backgroundDarck }]}>★ {currentPlace.rating}</Text>
                         </View>
                     </View>
+                    <Text style={[styles.title, { color: theme.colors.textPrimary }]} numberOfLines={1}>{currentPlace.name}</Text>
                 </View>
                 <View style={styles.amenitiesRow}>
                     <Amenity icon="calendar" label={currentPlace.startdate} theme={theme} text="start date" />
@@ -235,14 +235,18 @@ const styles = StyleSheet.create({
         marginTop: -18,
         flexDirection: "row",
         justifyContent: "space-between",
-        alignItems: "center"
+        alignItems: "center",
+        gap: 20
     },
     region: {
-        textAlign: "center",
+        textAlign: "left",
         fontSize: 11,
         letterSpacing: 1.4,
         fontWeight: "900",
-        marginBottom: 2,
+        marginBottom: 2
+    },
+    regionWrapper: {
+        flexShrink: 1
     },
     title: {
         textAlign: "center",

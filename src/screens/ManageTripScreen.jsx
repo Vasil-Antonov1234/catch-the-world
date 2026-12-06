@@ -209,7 +209,7 @@ export default function ManageTripScreen({ navigation, route }) {
             longitude: location.coords.longitude
         });
 
-        changeHandler("location", `${reversedLocation[0].country}`);
+        changeHandler("location", `${reversedLocation[0].country}, ${reversedLocation[0].region}`);
     };
 
     function setDatesHandler() {

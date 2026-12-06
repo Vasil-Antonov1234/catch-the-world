@@ -51,8 +51,8 @@ export default function TripCard({
 
                 <View style={styles.locationRow}>
                     <Ionicons name="location-sharp" size={20} color={theme.colors.textOnPrimary} />
-                    <View>
-                        <Text style={[styles.location, { color: theme.colors.textOnPrimary }]} numberOfLines={1}>{location}</Text>
+                    <View style={styles.textWrapper}>
+                        <Text style={[styles.location, { color: theme.colors.textOnPrimary }]} numberOfLines={1} ellipsizeMode="tail">{location}</Text>
                         <Text style={[styles.title, { color: theme.colors.textOnPrimary }]} numberOfLines={1}>{name}</Text>
                     </View>
                 </View>
@@ -104,12 +104,17 @@ const styles = StyleSheet.create({
     },
     location: {
         fontSize: 6,
-        textTransform: "uppercase"
+        textTransform: "uppercase",
+        flexShrink: 1
     },
     locationRow: {
         flexDirection: "row",
         alignItems: "center",
         gap: 4,
         marginTop: 4
+    },
+    textWrapper: {
+        flex: 1,
+        minWidth: 0
     }
 })

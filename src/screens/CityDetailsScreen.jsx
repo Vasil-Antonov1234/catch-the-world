@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
     },
     location: {
         marginTop: 6,
-        fontSize: 16
+        fontSize: 14
     },
     sectionTitle: {
         marginTop: 24,
