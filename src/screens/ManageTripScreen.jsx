@@ -143,9 +143,8 @@ export default function ManageTripScreen({ navigation, route }) {
 
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ['images'],
-            allowsEditing: true,
-            aspect: [4, 3],
-            quality: 1,
+            allowsEditing: false,
+            quality: 0.7,
         });
 
         if (result.canceled) {
@@ -166,17 +165,20 @@ export default function ManageTripScreen({ navigation, route }) {
             return;
         }
 
-        let result = await ImagePicker.launchCameraAsync({
-            allowsEditing: true,
-            aspect: [4, 3],
-            quality: 1,
-        });
+        try {
+            let result = await ImagePicker.launchCameraAsync({
+                allowsEditing: false,
+                quality: 0.7,
+            });
 
-        if (result.canceled) {
-            return;
+            if (result.canceled) {
+                return;
+            };
+
+            changeHandler("poster", result.assets[0].uri);
+        } catch (error) {
+            Alert.alert("Could not open the camera. You can choose a photo from the gallery instead.");
         };
-
-        changeHandler("poster", result.assets[0].uri);
     };
 
     function cancelImageHandler() {
