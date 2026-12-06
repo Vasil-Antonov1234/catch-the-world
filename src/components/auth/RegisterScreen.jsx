@@ -132,6 +132,7 @@ export default function RegisterScreen({ navigation }) {
 const styles = StyleSheet.create({
     container: {
         paddingHorizontal: 20,
+        paddingBottom: 120,
         height: "100%",
         gap: 20,
         justifyContent: "center"

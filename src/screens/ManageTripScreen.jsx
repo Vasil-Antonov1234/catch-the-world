@@ -38,6 +38,7 @@ export default function ManageTripScreen({ navigation, route }) {
     const headerHeight = useHeaderHeight();
     const { theme } = useContext(AppContext);
     const scrollRef = useRef(null);
+    const scrollYRef = useRef(0);
 
     const [errors, setErrors] = useState({});
     const [touched, setTouched] = useState({});
@@ -69,6 +70,15 @@ export default function ManageTripScreen({ navigation, route }) {
     function descriptionScrollHandler() {
         setTimeout(() => {
             scrollRef.current?.scrollToEnd({ animated: true });
+        }, 80);
+    }
+
+    function inputScrollHandler() {
+        setTimeout(() => {
+            const step = 300;
+            const nextY = Math.max(0, scrollYRef.current + step);
+
+            scrollRef.current?.scrollTo({ y: nextY, animated: true });
         }, 80);
     }
 
@@ -261,12 +271,16 @@ export default function ManageTripScreen({ navigation, route }) {
 
     return (
         <KeyboardAvoidingView
-            behavior={Platform.OS === 'ios' ? 'padding' : "height"}
-            keyboardVerticalOffset={keyboardVerticalOffset}
-            style={{ flex: 1 }}
+            // behavior={Platform.OS === 'ios' ? 'padding' : "height"}
+            // keyboardVerticalOffset={keyboardVerticalOffset}
+            style={{ flex: 1, paddingBottom: 40 }}
         >
             <ScrollView
                 ref={scrollRef}
+                onScroll={(e) => {
+                    scrollYRef.current = e.nativeEvent.contentOffset.y;
+                }}
+                scrollEventThrottle={16}
                 style={[styles.screen, { backgroundColor: theme.colors.background }]}
                 contentContainerStyle={styles.content}
                 keyboardShouldPersistTaps="handled"
@@ -333,6 +347,7 @@ export default function ManageTripScreen({ navigation, route }) {
                                 placeholderTextColor="#9CA3AF"
                                 editable={!isPending}
                                 onEndEditing={() => validateHandler("poster", values.name)}
+                                onFocus={inputScrollHandler}
                             />
                             {errors.poster && touched.poster ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.poster}</Text> : ""}
                         </View>
@@ -350,6 +365,7 @@ export default function ManageTripScreen({ navigation, route }) {
                         placeholderTextColor="#9CA3AF"
                         onEndEditing={() => validateHandler("location", values.location)}
                         editable={!isPending}
+                        onFocus={inputScrollHandler}
                     />
                     {errors.location && touched.location ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.location}</Text> : ""}
                     <View style={styles.setLocationCtr}>
@@ -495,10 +511,10 @@ const styles = StyleSheet.create({
         position: "absolute"
     },
     buttonsCtr: {
-        marginTop: 6,
+        marginTop: 100,
         flexDirection: "row",
         justifyContent: "space-between",
-        alignItems: "center"
+        alignItems: "flex-end"
     },
     posterButton: {
         marginTop: 10,

@@ -109,6 +109,7 @@ export default function LoginScreen({ navigation }) {
 const styles = StyleSheet.create({
     container: {
         paddingHorizontal: 20,
+        paddingBottom: 50,
         height: "100%",
         gap: 20,
         justifyContent: "center"
