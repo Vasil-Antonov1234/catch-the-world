@@ -58,7 +58,7 @@ export default function ProfileScreen({ navigation }) {
         if (!fullName.trim()) {
             return;
         };
-        
+
         const fullNameSplited = fullName.split(" ");
         const firstLetter = fullNameSplited[0].split("")[0].toUpperCase();
         const secondLetter = fullNameSplited.length > 1 ? fullNameSplited[1].split("")[0].toUpperCase() : "";
@@ -104,35 +104,38 @@ export default function ProfileScreen({ navigation }) {
                     iconColor={theme.colors.textOnPrimary}
                     iconSize={30}
                 />
-                <View style={styles.manageThemeWrapper}>
-                    <Text style={[styles.themeLabel, { color: theme.colors.backgroundDarck }]}>Change theme</Text>
-                    <View style={styles.manageThemeCtr}>
-                        <View style={[styles.themeIconCtr, { backgroundColor: theme.colors.textSecondary }]}>
-                            <Ionicons name={isDarkTheme ? "sunny" : "moon"} size={34} color={theme.colors.textOnPrimary} />
-                        </View>
-                        <Switch
-                            value={isDarkTheme}
-                            onValueChange={toggleTheme}
-                        />
-                    </View>
-                </View>
                 <View style={styles.buttonsCtr}>
-                    <ButtonCustom
+                    {/* <ButtonCustom
                         text="Edit profile"
                         background={[styles.filledButton, { backgroundColor: theme.colors.primary }]}
                         textColor={[styles.filledButtonText, { color: theme.colors.textOnPrimary }]}
                         onPress={onEditProfile}
-                    />
+                        /> */}
 
-                    <ButtonCustom
-                        text="Log out"
-                        background={[styles.outlineButton, { borderColor: theme.colors.primary }]}
-                        textColor={[styles.outlineButtonText, { color: theme.colors.primary }]}
-                        onPress={onLogout}
-                        icon="logout"
-                        iconColor={theme.colors.primary}
-                        iconSize={20}
-                    />
+                    <View>
+                        <ButtonCustom
+                            text="Log out"
+                            background={[styles.outlineButton, { borderColor: theme.colors.primary }]}
+                            textColor={[styles.outlineButtonText, { color: theme.colors.primary }]}
+                            onPress={onLogout}
+                            icon="logout"
+                            iconColor={theme.colors.primary}
+                            iconSize={20}
+                        />
+                    </View>
+
+                    <View style={[styles.manageThemeWrapper, { backgroundColor: theme.colors.surface, shadowColor: theme.colors.shadowColor }]}>
+                        <Text style={[styles.themeLabel, { color: theme.colors.backgroundDarck }]}>Change theme</Text>
+                        <View style={styles.manageThemeCtr}>
+                            <View style={[styles.themeIconCtr, { backgroundColor: theme.colors.textSecondary }]}>
+                                <Ionicons name={isDarkTheme ? "sunny" : "moon"} size={34} color={theme.colors.textOnPrimary} />
+                            </View>
+                            <Switch
+                                value={isDarkTheme}
+                                onValueChange={toggleTheme}
+                            />
+                        </View>
+                    </View>
                 </View>
 
             </View>
@@ -218,7 +221,9 @@ const styles = StyleSheet.create({
     },
     buttonsCtr: {
         flexDirection: "row",
-        justifyContent: "space-between"
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginTop: 40
     },
     themeIconCtr: {
         width: 50,
@@ -241,5 +246,12 @@ const styles = StyleSheet.create({
     manageThemeWrapper: {
         alignItems: "center",
         marginTop: 10,
+        paddingVertical: 5,
+        paddingHorizontal: 10,
+        borderRadius: 12,
+        elevation: 4,
+        shadowOpacity: 0.08,
+        shadowRadius: 6,
+        shadowOffset: { width: 0, height: 2 }
     }
 })

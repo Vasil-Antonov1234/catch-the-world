@@ -11,6 +11,7 @@ import { getErrorMessage } from '../utils/error.util.js';
 import AuthContext from '../contexts/AuthContext.js';
 import RatingSlider from '../components/rating-slider/RatingSlider.jsx';
 import { useFocusEffect } from '@react-navigation/native';
+import { convertDate } from '../utils/convertDate.js';
 
 export default function CityDetailsScreen({ navigation, route }) {
     const [currentPlace, setCurrentPlace] = useState({});
@@ -134,6 +135,10 @@ export default function CityDetailsScreen({ navigation, route }) {
             <Text style={[styles.description, { color: theme.colors.textPrimary }]}>
                 {currentPlace.description || 'No description yet.'}
             </Text>
+
+            <View style={styles.createdAtCtr}>
+                <Text style={[styles.createdAtText, { color: theme.colors.textSecondary}]}>Created on {convertDate(currentPlace.created_at)}</Text>
+            </View>
 
             {isOwner ?
                 <View style={styles.buttonsCtr}>
@@ -309,5 +314,12 @@ const styles = StyleSheet.create({
     },
     rateCountText: {
         fontSize: 12
+    },
+    createdAtCtr: {
+        alignItems: "flex-end"
+    },
+    createdAtText: {
+        fontSize: 10,
+        textTransform: "lowercase"
     }
 });
