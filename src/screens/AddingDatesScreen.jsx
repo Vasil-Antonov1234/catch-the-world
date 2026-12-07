@@ -14,7 +14,8 @@ export default function AddingDatesScreen({ navigation, route }) {
     const [selectedDate, setSelectedDate] = useState(null);
     const [isShowModal, setIsShowModal] = useState(false);
     const [isShowDurationModal, setIsShowDurationModal] = useState(false);
-    const { theme, removeFromWishlist } = useContext(AppContext);
+    const { theme, removeFromWishlist, wishList } = useContext(AppContext);
+    const [isTripDeleted, setIsTripDeleted] = useState(false);
 
     const placeId = route.params.placeId;
     const wishlistId = route.params.wishlistId;
@@ -30,6 +31,12 @@ export default function AddingDatesScreen({ navigation, route }) {
 
                 if (userId) {
                     currentPlaceData = await tripsApi.getById(placeId);
+
+                    if (currentPlaceData === null) {
+                        currentPlaceData = wishList.find((x) => x.id === placeId);
+                        setIsTripDeleted(true);
+                    };
+
                 } else {
                     currentPlaceData = await destinationsApi.getById(placeId);
                 }
@@ -42,6 +49,28 @@ export default function AddingDatesScreen({ navigation, route }) {
         })();
 
     }, [placeId]);
+
+    function showModalHandler() {
+
+        let show = true;
+
+        if (isTripDeleted) {
+            show = false;
+
+            Alert.alert("Test", "The trip is deleted from the owner. Do you want to continue planning?", [
+                { text: "Cancel", style: "cancel" },
+                {
+                    text: "Continue", onPress: () => {
+                        setIsShowModal(true);
+                    }
+                }
+            ])
+        }
+
+        if (show) {
+            setIsShowModal(true);
+        };
+    }
 
     function setDateHandler(selectedDate) {
         setIsShowModal(false);
@@ -95,11 +124,20 @@ export default function AddingDatesScreen({ navigation, route }) {
                 <Text style={[styles.location, { color: theme.colors.textSecondary }]}>{currentPlace.location}</Text>
             </View>
 
+            {isTripDeleted ?
+                <View>
+                    <Text style={[styles.isDeletedTripText, { backgroundColor: theme.colors.error, color: "#fff" }]}>
+                        This trip is deleted by the owner and is no longer exist in the shared places catalog.
+                        However, you can continue and add it to your trips by setting dates from the button below.
+                    </Text>
+                </View> : ""
+            }
+
             <ButtonCustom
-                text="Start date"
+                text="Set dates for the trip"
                 background={[styles.button, { backgroundColor: theme.colors.primary }]}
                 textColor={[styles.buttonText, { color: theme.colors.textOnPrimary }]}
-                onPress={() => setIsShowModal(true)}
+                onPress={showModalHandler}
             />
             {isShowModal ? <TripDatePicker onCancel={() => setIsShowModal(false)} onConfirm={setDateHandler} /> : ""}
 
@@ -161,5 +199,11 @@ const styles = StyleSheet.create({
     modal: {
         justifyContent: 'center',
         alignItems: "center"
+    },
+    isDeletedTripText: {
+        fontSize: 7,
+        textAlign: "center",
+        padding: 5,
+        marginVertical: 10
     }
 });
