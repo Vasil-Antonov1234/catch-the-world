@@ -13,7 +13,8 @@ export default function TripCard({
         rating
     },
     icon = undefined,
-    goTo = undefined
+    goTo = undefined,
+    cardWidth = 170
 }) {
     const navigation = useNavigation();
     const { theme, wishList, addToWishlist } = useContext(AppContext);
@@ -37,7 +38,7 @@ export default function TripCard({
     }
 
     return (
-        <Pressable style={({ pressed }) => [{ elevation: pressed ? 0 : 5, opacity: pressed ? 0.7 : 1 }, styles.container, { backgroundColor: theme.colors.surface, shadowColor: theme.colors.shadow, borderBlockColor: theme.colors.textPrimary }]} onPress={() => pressHandler(id)}>
+        <Pressable style={({ pressed }) => [{ elevation: pressed ? 0 : 5, opacity: pressed ? 0.7 : 1 }, styles.container, { width: cardWidth, backgroundColor: theme.colors.surface, shadowColor: theme.colors.shadow, borderBlockColor: theme.colors.textPrimary }]} onPress={() => pressHandler(id)}>
             <Image source={{ uri: poster }} style={styles.image} resizeMode="cover" />
 
             {icon ?
@@ -63,8 +64,8 @@ export default function TripCard({
 
 const styles = StyleSheet.create({
     container: {
-        width: 180,
         aspectRatio: 3.5 / 4,
+        maxWidth: "100%",
         borderRadius: 20,
         shadowOffset: { width: 0, height: 6 },
         shadowOpacity: 0.12,

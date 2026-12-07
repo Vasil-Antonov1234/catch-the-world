@@ -1,4 +1,4 @@
-import { Alert, FlatList, StyleSheet, View, Text } from "react-native";
+import { Alert, FlatList, StyleSheet, View, Text, useWindowDimensions } from "react-native";
 import { useCallback, useContext, useEffect, useState } from "react";
 import { Keyboard } from "react-native";
 import { tripsApi } from "../api/index.js";
@@ -11,12 +11,18 @@ import AuthContext from "../contexts/AuthContext.js";
 import SearchInput from "../components/search-input/SearchInput.jsx";
 
 export default function MyTripsScreen({ navigation }) {
+    const { width: screenWidth } = useWindowDimensions();
     const { theme } = useContext(AppContext);
     const { user } = useContext(AuthContext);
     const [refreshing, setRefreshing] = useState(false);
     const [trips, setTrips] = useState([]);
     const [searchQuery, setSearchQuery] = useState("");
     const [isSearch, setIsSearch] = useState(false);
+
+    const horizontalScreenPadding = 20;
+    const listHorizontalPadding = 24;
+    const columnGap = 10;
+    const cardWidth = Math.floor((screenWidth - horizontalScreenPadding - listHorizontalPadding - columnGap) / 2);
 
     useEffect(() => {
         if (!user || !user.sub) {
@@ -94,7 +100,7 @@ export default function MyTripsScreen({ navigation }) {
 
             <FlatList
                 data={trips}
-                renderItem={({ item }) => <TripCard destination={item} goTo="MyTripsDetails" />}
+                renderItem={({ item }) => <TripCard destination={item} goTo="MyTripsDetails" cardWidth={cardWidth} />}
                 keyExtractor={(item) => String(item.id)}
                 numColumns={2}
                 columnWrapperStyle={styles.row}
@@ -130,7 +136,7 @@ const styles = StyleSheet.create({
         gap: 10
     },
     row: {
-        justifyContent: "center",
+        justifyContent: "space-between",
         gap: 10
     },
     buttonWrapper: {
