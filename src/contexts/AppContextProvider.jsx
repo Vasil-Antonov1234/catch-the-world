@@ -14,7 +14,7 @@ export default function AppContextProvider({ children }) {
     const [manualDarkTheme, setManualDarkTheme] = usePersistedState("manualDarkTheme", null);
     const colorScheme = useColorScheme();
     const isDarkTheme = manualDarkTheme ?? colorScheme === 'dark';
-
+    
     const lightTheme = useMemo(() => ({
         ...DefaultTheme,
         dark: false,

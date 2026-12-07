@@ -99,6 +99,7 @@ export default function AddingDatesScreen({ navigation, route }) {
 
             setIsShowDurationModal(false);
             removeFromWishlist(wishlistId);
+            Alert.alert("Success", `${currentPlace.name} has been added to your trips`);
             navigation.goBack();
 
         } catch (error) {
