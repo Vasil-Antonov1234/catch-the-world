@@ -45,7 +45,6 @@ export default function RegisterScreen({ navigation }) {
         setErrors(fieldErrors);
 
         if (Object.keys(fieldErrors).length > 0) {
-            console.log(fieldErrors);
 
             setValues((state) => ({
                 ...state,

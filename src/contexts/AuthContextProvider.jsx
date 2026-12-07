@@ -65,10 +65,13 @@ export default function AuthContextProvider({ children }) {
         };
     };
 
-    async function onLogout() {
+    async function onLogout(deleteAccount) {
 
         try {
-            await authApi.logout(session.access_token);
+            
+            if (deleteAccount !== "Delete Account") {
+                await authApi.logout(session.access_token);
+            };
 
             await AsyncStorage.removeItem("wishList");
             await AsyncStorage.removeItem("manualDarkTheme");

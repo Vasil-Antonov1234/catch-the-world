@@ -2,6 +2,8 @@ import * as SecureStore from 'expo-secure-store';
 import { useEffect, useState } from "react";
 import * as Haptics from "expo-haptics";
 import { setAccessToken } from '../api/api.js';
+import { Alert } from 'react-native';
+import { getErrorMessage } from '../utils/error.util.js';
 
 export default function useSecureState(key, initialValues) {
     const [state, setState] = useState(initialValues);
@@ -26,6 +28,7 @@ export default function useSecureState(key, initialValues) {
 
             } catch (error) {
                 console.log("Fail to load from SecureStore", error);
+                Alert.alert(getErrorMessage(error));
             } finally {
                 setIsLoaded(true);
             }
@@ -50,6 +53,7 @@ export default function useSecureState(key, initialValues) {
                 // await Haptics.performAndroidHapticsAsync(Haptics.AndroidHaptics.Keyboard_Press);
             } catch (error) {
                 console.log("Fail to save SecureStore", error);
+                Alert.alert(getErrorMessage(error));
             };
         })()
 

@@ -10,6 +10,7 @@ import ButtonCustom from "../components/buttons/ButtonCustom.jsx";
 import { Ionicons } from "@expo/vector-icons";
 import { tripsApi } from "../api/index.js";
 import { useFocusEffect } from "@react-navigation/native";
+import { api } from "../api/api.js";
 
 export default function ProfileScreen({ navigation }) {
     const { onLogout, user } = useContext(AuthContext);
@@ -67,6 +68,23 @@ export default function ProfileScreen({ navigation }) {
         return result;
     };
 
+    async function deleteAccountHandler(userId) {
+        Alert.alert("Delete account", "This permanently deletes your account and all your trips. This cannot be undone.",
+            [
+                { text: "Cancel", style: "cancel" },
+                {
+                    text: "Delete", style: "destructive", onPress: async () => {
+                        try {
+                            await api.post("/rpc/delete_my_account", {});
+                            await onLogout("Delete Account");
+                        } catch (error) {
+                            Alert.alert("Could not delete the account. Please try again.")
+                        }
+                    }
+                }
+            ])
+    }
+
     return (
         <ScrollView
             contentContainerStyle={[styles.container, { backgroundColor: theme.colors.background }]}
@@ -97,7 +115,7 @@ export default function ProfileScreen({ navigation }) {
             <View style={styles.actions}>
                 <ButtonCustom
                     text="My trips"
-                    background={[styles.filledButton, { backgroundColor: theme.colors.accent }]}
+                    background={[styles.filledButton, { backgroundColor: theme.colors.primary }]}
                     textColor={[styles.filledButtonText, { color: theme.colors.textOnPrimary }]}
                     onPress={() => navigation.navigate("MyTrips")}
                     icon="airplane"
@@ -137,7 +155,18 @@ export default function ProfileScreen({ navigation }) {
                         </View>
                     </View>
                 </View>
-
+                <View style={[styles.dangerZone, { borderColor: theme.colors.error }]}>
+                    <Text style={[styles.dangerZoneText, { color: theme.colors.textPrimary }]}>Danger zone</Text>
+                    <ButtonCustom
+                        text="Delete account"
+                        background={[styles.filledButton, { backgroundColor: theme.colors.error }]}
+                        textColor={[styles.filledButtonText, { color: "#FFF" }]}
+                        icon="alert-octagon"
+                        iconColor="#FFF"
+                        iconSize={30}
+                        onPress={deleteAccountHandler}
+                    />
+                </View>
             </View>
         </ScrollView>
     );
@@ -145,9 +174,9 @@ export default function ProfileScreen({ navigation }) {
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
         marginTop: 10,
-
+        flexGrow: 1,
+        paddingBottom: 40,
     },
     header: {
         alignItems: 'center',
@@ -223,7 +252,7 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
-        marginTop: 40
+        marginTop: 20
     },
     themeIconCtr: {
         width: 50,
@@ -253,5 +282,17 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.08,
         shadowRadius: 6,
         shadowOffset: { width: 0, height: 2 }
+    },
+    dangerZone: {
+        paddingHorizontal: 30,
+        paddingVertical: 15,
+        marginTop: 20,
+        borderWidth: 0.5,
+        borderRadius: 10
+    },
+    dangerZoneText: {
+        textAlign: "center",
+        marginBottom: 10,
+        fontSize: 12
     }
 })
