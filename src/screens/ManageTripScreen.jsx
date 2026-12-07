@@ -133,20 +133,24 @@ export default function ManageTripScreen({ navigation, route }) {
 
     async function pickFromGalleryHandler() {
         Keyboard.dismiss();
-
+        
         const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
-
+        
         if (permissionResult.granted === false) {
             Alert.alert("Permission to access gallery is required!");
             return;
         };
-
+        
+        setIsPending(true);
+        
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ['images'],
             allowsEditing: false,
             quality: 0.7,
         });
 
+        setIsPending(false);
+        
         if (result.canceled) {
             return;
         };
@@ -166,18 +170,23 @@ export default function ManageTripScreen({ navigation, route }) {
         }
 
         try {
+            setIsPending(true);
+
             let result = await ImagePicker.launchCameraAsync({
                 allowsEditing: false,
                 quality: 0.7,
             });
 
             if (result.canceled) {
+                setIsPending(false);
                 return;
             };
 
             changeHandler("poster", result.assets[0].uri);
         } catch (error) {
             Alert.alert("Could not open the camera. You can choose a photo from the gallery instead.");
+        } finally {
+            setIsPending(false);
         };
     };
 
@@ -202,6 +211,8 @@ export default function ManageTripScreen({ navigation, route }) {
             return;
         };
 
+        setIsPending(true);
+        
         const location = await Location.getCurrentPositionAsync({});
 
         const reversedLocation = await Location.reverseGeocodeAsync({
@@ -210,6 +221,7 @@ export default function ManageTripScreen({ navigation, route }) {
         });
 
         changeHandler("location", `${reversedLocation[0].country}, ${reversedLocation[0].region}`);
+        setIsPending(false);
     };
 
     function setDatesHandler() {
