@@ -105,6 +105,10 @@ export async function getById(id) {
             params: {id: `eq.${id}`}
         });
 
+        if (!result.data[0]) {
+            return null;
+        };
+
         result.data[0].startdate = convertDate(result.data[0].startdate);
         result.data[0].enddate = convertDate(result.data[0].enddate);
 

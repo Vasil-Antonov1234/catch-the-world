@@ -17,7 +17,8 @@ export async function getByContinentId(continentId) {
         const result = await api.get("/destinations", {
             params: {
                 continent_id: `eq.${continentId}`,
-                order: "rating.desc.nullslast,name.asc"
+                order: "rating.desc.nullslast,name.asc",
+                select: "id, name, location, rating, poster"
             }
         });
         return result.data;

@@ -43,6 +43,7 @@ export default function CityDetailsScreen({ navigation, route }) {
 
     async function refreshHandler() {
         setRefreshing(true);
+
         try {
             let currentPlaceData = {};
 
@@ -62,6 +63,11 @@ export default function CityDetailsScreen({ navigation, route }) {
 
                 setRatesCount(usersRatedCount);
             }
+
+            if (currentPlaceData === null) {
+                navigation.goBack();
+                return;
+            };
 
             setCurrentPlace(currentPlaceData);
         } catch (error) {
@@ -126,7 +132,7 @@ export default function CityDetailsScreen({ navigation, route }) {
                 </View>
             </View>
             <View style={styles.ratesCountCtr}>
-                <Text style={[styles.rateCountText, { color: theme.colors.textSecondary}]}>from {ratesCount} users</Text>
+                <Text style={[styles.rateCountText, { color: theme.colors.textSecondary }]}>from {ratesCount} users</Text>
             </View>
 
             <Text style={[styles.location, { color: theme.colors.textSecondary }]}>{currentPlace.location}</Text>
@@ -137,7 +143,7 @@ export default function CityDetailsScreen({ navigation, route }) {
             </Text>
 
             <View style={styles.createdAtCtr}>
-                <Text style={[styles.createdAtText, { color: theme.colors.textSecondary}]}>Created on {convertDate(currentPlace.created_at)}</Text>
+                <Text style={[styles.createdAtText, { color: theme.colors.textSecondary }]}>Created on {convertDate(currentPlace.created_at)}</Text>
             </View>
 
             {isOwner ?
