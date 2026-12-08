@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, ScrollView, TextInput, Image, Pressable, KeyboardAvoidingView, Platform, Alert, ActivityIndicator, Keyboard } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TextInput, Image, Pressable, KeyboardAvoidingView, Platform, Alert, ActivityIndicator, Keyboard, UIManager, Dimensions } from 'react-native';
 import ButtonCustom from '../components/buttons/ButtonCustom.jsx';
 import colors from '../theme/colors.js';
 import { useContext, useState, useRef, useEffect, useLayoutEffect } from 'react';
@@ -67,19 +67,41 @@ export default function ManageTripScreen({ navigation, route }) {
     //     });
     // }, [navigation, isPending]);
 
-    function descriptionScrollHandler() {
-        setTimeout(() => {
-            scrollRef.current?.scrollToEnd({ animated: true });
-        }, 80);
-    }
+    // function descriptionScrollHandler() {
+    //     setTimeout(() => {
+    //         scrollRef.current?.scrollToEnd({ animated: true });
+    //     }, 80);
+    // }
 
-    function inputScrollHandler() {
+    function inputScrollHandler(y = 0) {
         setTimeout(() => {
-            const step = 300;
-            const nextY = Math.max(0, scrollYRef.current + step);
+            const step = 280;
+            let nextY = Math.max(0, scrollYRef.current + step);
+
+            if (y < 450) {
+                nextY = scrollYRef.current
+            }
 
             scrollRef.current?.scrollTo({ y: nextY, animated: true });
         }, 80);
+    }
+
+    function FocusedFieldPositionHandler(fieldName, event) {
+        const node = event?.nativeEvent?.target;
+
+        if (!node) {
+            return;
+        }
+
+        UIManager.measureInWindow(node, (x, y, width, height) => {
+            const screenHeight = Dimensions.get('window').height;
+            const positionData = {
+                field: fieldName,
+                y: Number(y.toFixed(1))
+            };
+
+            inputScrollHandler(positionData.y)
+        });
     }
 
     const keyboardVerticalOffset = Platform.OS === 'ios' ? headerHeight : 0;
@@ -303,7 +325,7 @@ export default function ManageTripScreen({ navigation, route }) {
             >
                 <Text style={[styles.title, { color: theme.colors.textPrimary }]}>{tripId ? "Edit Trip" : "Create a Trip"}</Text>
                 <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>{tripId ? "Edit the details of your trip." : "Add the main details for your next destination."}</Text>
-
+                
                 <View style={styles.field}>
                     <Text style={[styles.label, { color: theme.colors.textPrimary }]}>Place name</Text>
                     <TextInput
@@ -361,7 +383,9 @@ export default function ManageTripScreen({ navigation, route }) {
                                 placeholderTextColor="#9CA3AF"
                                 editable={!isPending}
                                 onEndEditing={() => validateHandler("poster", values.name)}
-                                onFocus={inputScrollHandler}
+                                onFocus={(event) => {
+                                    FocusedFieldPositionHandler('poster', event)
+                                }}
                             />
                             {errors.poster && touched.poster ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.poster}</Text> : ""}
                         </View>
@@ -379,7 +403,9 @@ export default function ManageTripScreen({ navigation, route }) {
                         placeholderTextColor="#9CA3AF"
                         onEndEditing={() => validateHandler("location", values.location)}
                         editable={!isPending}
-                        onFocus={inputScrollHandler}
+                        onFocus={(event) => {
+                            FocusedFieldPositionHandler('location', event);
+                        }}
                     />
                     {errors.location && touched.location ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.location}</Text> : ""}
                     <View style={styles.setLocationCtr}>
@@ -411,7 +437,9 @@ export default function ManageTripScreen({ navigation, route }) {
                         textAlignVertical="top"
                         placeholder="Enter trip description"
                         placeholderTextColor="#9CA3AF"
-                        onFocus={descriptionScrollHandler}
+                        onFocus={(event) => {
+                            FocusedFieldPositionHandler('description', event);
+                        }}
                         editable={!isPending}
                     />
                 </View>
@@ -479,13 +507,23 @@ const styles = StyleSheet.create({
         paddingBottom: 32
     },
     title: {
-        fontSize: 28,
+        fontSize: 28, 
         fontWeight: '700'
     },
     subtitle: {
         marginTop: 6,
         marginBottom: 18,
         fontSize: 12
+    },
+    debugBox: {
+        borderWidth: 1,
+        borderRadius: 8,
+        paddingHorizontal: 10,
+        paddingVertical: 8,
+        marginBottom: 12
+    },
+    debugText: {
+        fontSize: 11
     },
     field: {
         marginBottom: 16
