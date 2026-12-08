@@ -6,7 +6,6 @@
 ## 🔗 Links for download
 - Release - [Page](https://github.com/Vasil-Antonov1234/catch-the-world/releases)
 - Download - [APK](https://github.com/Vasil-Antonov1234/catch-the-world/releases/download/v1.2.1/app-release-v1.2.1.apk)
-- Alternative EAS build download - [APK](https://expo.dev/accounts/vasil-antonov1234/projects/catch-the-world/builds/4b2f3cc3-6f56-439a-a76b-7fe3d8dbc644)
 
 ## ⚙️ Installation
 Steps to install and run (as a developer):
