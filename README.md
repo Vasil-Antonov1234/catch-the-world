@@ -7,6 +7,12 @@
 - Release - [Page](https://github.com/Vasil-Antonov1234/catch-the-world/releases)
 - Download - [APK](https://github.com/Vasil-Antonov1234/catch-the-world/releases/download/v1.2.1/app-release-v1.2.1.apk)
 
+## Testing
+### There are two users initialized on the server, which can be used for testing:
+
+- pesho@abv.bg with password: 123456
+- john@abv.bg with password: 123456
+
 ## ⚙️ Installation
 Steps to install and run (as a developer):
 
