@@ -7,6 +7,7 @@ import { View, Text, StyleSheet } from "react-native";
 import { useContext } from "react";
 import AppContext from "../contexts/AppContext.js";
 import MyTripsDelailsScreen from "../screens/MyTripsDelailsScreen.jsx";
+import EditProfileScreen from "../screens/EditProfileScreen.jsx";
 
 const Stack = createStackNavigator();
 
@@ -62,6 +63,11 @@ export default function ProfileNavigator() {
                 options={{
                     headerShown: false
                 }}
+            />
+
+            <Stack.Screen 
+                name="EditProfile"
+                component={EditProfileScreen}
             />
         </Stack.Navigator>
     );

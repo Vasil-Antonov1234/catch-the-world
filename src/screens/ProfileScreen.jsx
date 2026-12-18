@@ -52,8 +52,8 @@ export default function ProfileScreen({ navigation }) {
     const stats = { trips: 0, visitedCountries: 0, visitedContinents: 0 };
 
     function onEditProfile() {
-        alert("Edit profile")
-    }
+        navigation.navigate("EditProfile");
+    };
 
     function getInitials(fullName) {
         if (!fullName.trim()) {
@@ -122,13 +122,30 @@ export default function ProfileScreen({ navigation }) {
                     iconColor={theme.colors.textOnPrimary}
                     iconSize={30}
                 />
+                <View style={styles.manageThemeWrapper}>
+                    <View style={[styles.manageThemeCtr, { backgroundColor: theme.colors.surface, shadowColor: theme.colors.shadowColor }]}>
+                        <Text style={[styles.themeLabel, { color: theme.colors.backgroundDarck }]}>Change theme</Text>
+                        <View style={styles.manageThemeActionsCtr}>
+                            <View style={[styles.themeIconCtr, { backgroundColor: theme.colors.textSecondary }]}>
+                                <Ionicons name={isDarkTheme ? "sunny" : "moon"} size={34} color={theme.colors.textOnPrimary} />
+                            </View>
+                            <Switch
+                                value={isDarkTheme}
+                                onValueChange={toggleTheme}
+                            />
+                        </View>
+                    </View>
+                </View>
                 <View style={styles.buttonsCtr}>
-                    {/* <ButtonCustom
+                    <ButtonCustom
                         text="Edit profile"
-                        background={[styles.filledButton, { backgroundColor: theme.colors.primary }]}
+                        background={[styles.filledButton, { backgroundColor: theme.colors.accent }]}
                         textColor={[styles.filledButtonText, { color: theme.colors.textOnPrimary }]}
                         onPress={onEditProfile}
-                        /> */}
+                        icon="human-edit"
+                        iconColor={theme.colors.textOnPrimary}
+                        iconSize={20}
+                    />
 
                     <View>
                         <ButtonCustom
@@ -141,21 +158,8 @@ export default function ProfileScreen({ navigation }) {
                             iconSize={20}
                         />
                     </View>
-
-                    <View style={[styles.manageThemeWrapper, { backgroundColor: theme.colors.surface, shadowColor: theme.colors.shadowColor }]}>
-                        <Text style={[styles.themeLabel, { color: theme.colors.backgroundDarck }]}>Change theme</Text>
-                        <View style={styles.manageThemeCtr}>
-                            <View style={[styles.themeIconCtr, { backgroundColor: theme.colors.textSecondary }]}>
-                                <Ionicons name={isDarkTheme ? "sunny" : "moon"} size={34} color={theme.colors.textOnPrimary} />
-                            </View>
-                            <Switch
-                                value={isDarkTheme}
-                                onValueChange={toggleTheme}
-                            />
-                        </View>
-                    </View>
                 </View>
-                <View style={[styles.dangerZone, { borderColor: theme.colors.error }]}>
+                {/* <View style={[styles.dangerZone, { borderColor: theme.colors.error }]}>
                     <Text style={[styles.dangerZoneText, { color: theme.colors.textPrimary }]}>Danger zone</Text>
                     <ButtonCustom
                         text="Delete account"
@@ -166,7 +170,7 @@ export default function ProfileScreen({ navigation }) {
                         iconSize={30}
                         onPress={deleteAccountHandler}
                     />
-                </View>
+                </View> */}
             </View>
         </ScrollView>
     );
@@ -261,7 +265,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center"
     },
-    manageThemeCtr: {
+    manageThemeActionsCtr: {
         flexDirection: "row",
         justifyContent: "flex-end",
         padding: 10,
@@ -273,9 +277,13 @@ const styles = StyleSheet.create({
         paddingHorizontal: 10
     },
     manageThemeWrapper: {
+        alignItems: "center"
+    },
+    manageThemeCtr: {
         alignItems: "center",
         marginTop: 10,
         paddingVertical: 5,
+        width: "40%",
         paddingHorizontal: 10,
         borderRadius: 12,
         elevation: 4,
