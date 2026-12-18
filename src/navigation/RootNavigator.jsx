@@ -69,7 +69,7 @@ export default function RootNavigator() {
                     borderBottomLeftRadius: 20,
                     borderBottomRightRadius: 20,
                     headerShown: false,
-                    tabBarStyle: getFocusedRouteNameFromRoute(route) === "ManageTrip" ? hiddenTabBar : undefined
+                    tabBarStyle: getFocusedRouteNameFromRoute(route) === "ManageTrip" || getFocusedRouteNameFromRoute(route) === "EditProfile" ? hiddenTabBar : undefined
                 })}
             />
         </Tabs.Navigator>

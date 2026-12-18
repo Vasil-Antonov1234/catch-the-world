@@ -68,6 +68,13 @@ export default function ProfileNavigator() {
             <Stack.Screen 
                 name="EditProfile"
                 component={EditProfileScreen}
+                options={{
+                    headerStyle: {
+                        backgroundColor: theme.colors.LightBlue,
+                        borderBottomLeftRadius: 20,
+                        borderBottomRightRadius: 20
+                    }
+                }}
             />
         </Stack.Navigator>
     );
