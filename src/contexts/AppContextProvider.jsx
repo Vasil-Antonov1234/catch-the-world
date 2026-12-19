@@ -43,6 +43,7 @@ export default function AppContextProvider({ children }) {
             // Feedback
             success: '#3E8E6B',
             error: '#D64545',
+            closeOpen: "#3E8E6B",
 
             // Transperant
             transperant: "rgba(255,255,255,0.70)",
@@ -94,6 +95,7 @@ export default function AppContextProvider({ children }) {
             // Feedback
             success: '#3E8E6B',
             error: '#D64545',
+            closeOpen: "#F59E0B",
 
             // Transperant
             transperant: "rgba(255,255,255,0.70)",

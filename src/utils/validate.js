@@ -1,4 +1,4 @@
-export function validate(values) {
+export function validate(values, isEditProfile = false) {
 	const errors = {};
 
 	// Validate Email
@@ -15,7 +15,7 @@ export function validate(values) {
 	};
 
 	// Validate Password
-	if (values.password === "") {
+	if (values.password === "" && !isEditProfile) {
 		errors["password"] = "Password is required";
 	};
 
@@ -29,7 +29,7 @@ export function validate(values) {
 	};
 
 	// Validate Confirm Password
-	if (values.confirmPassword === "") {
+	if (values.confirmPassword === "" && !isEditProfile) {
 		errors["confirmPassword"] = "Confirm password is required";
 	};
 
