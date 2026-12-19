@@ -1,7 +1,7 @@
 import { View, Text, Image, Pressable, ActivityIndicator, Alert, StyleSheet, Switch, ScrollView, RefreshControl } from "react-native";
 import { getErrorMessage } from "../utils/error.util.js";
-import ButtonSecondaty from "../components/buttons/ButtonSecondary.jsx";
-import ButtonPrimary from "../components/buttons/ButtonPrimary.jsx";
+// import ButtonSecondaty from "../components/buttons/ButtonSecondary.jsx";
+// import ButtonPrimary from "../components/buttons/ButtonPrimary.jsx";
 import { useCallback, useContext, useEffect, useState } from "react";
 import AuthContext from "../contexts/AuthContext.js";
 import AppContext from "../contexts/AppContext.js";
