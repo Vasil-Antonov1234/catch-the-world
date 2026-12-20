@@ -3,12 +3,12 @@ import { useContext } from "react";
 import AppContext from "../../contexts/AppContext.js";
 import ButtonIcon from "../buttons/ButtonIcon.jsx";
 
-export default function ImagePreview({ imageUri, onCancel, onRefresh }) {
+export default function ImagePreview({ imageUri, onCancel, style = {}, buttonDisplay = "flex" }) {
     const { theme } = useContext(AppContext);
     return (
-        <View style={styles.container}>
+        <View style={[styles.container, style]}>
             <Image source={{ uri: imageUri }} style={[styles.image, { backgroundColor: theme.colors.background }]} />
-            <View style={styles.buttonsCtr}>
+            <View style={[styles.buttonsCtr, { display: buttonDisplay }]}>
                 <ButtonIcon
                     icon="delete"
                     mode="contained"

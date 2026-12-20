@@ -1,12 +1,14 @@
 import { useContext, useState } from "react";
-import { ScrollView, StyleSheet, View, Text, Alert, TextInput, Pressable } from "react-native";
+import { ScrollView, StyleSheet, View, Text, Alert, TextInput, Keyboard } from "react-native";
 import AppContext from "../contexts/AppContext.js";
 import ButtonCustom from "../components/buttons/ButtonCustom.jsx";
 import AuthContext from "../contexts/AuthContext.js";
 import { api } from "../api/api.js";
 import { validate } from "../utils/validate.js";
 import ButtonIcon from "../components/buttons/ButtonIcon.jsx";
-
+import * as ImagePicker from "expo-image-picker";
+import ImagePreview from "../components/image-preview/ImagePreview.jsx";
+import { getInitials } from "../utils/getInitials.js";
 
 export default function EditProfileScreen() {
     const { theme } = useContext(AppContext);
@@ -26,6 +28,7 @@ export default function EditProfileScreen() {
     const [isChangeEmail, setIsChangeEmail] = useState(false);
     const [isChangeFullName, setIsChangeFullName] = useState(false);
     const [isChangePassword, setIsChangePassword] = useState(false);
+    const [isChangeAvatarUrl, setIsChangeAvatarUrl] = useState(false);
     const [isPending, setIsPending] = useState(false);
 
     function changeHandler(name, value) {
@@ -63,6 +66,76 @@ export default function EditProfileScreen() {
                 }
             ])
     }
+
+    async function pickFromGalleryHandler() {
+        Keyboard.dismiss();
+
+        const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
+
+        if (permissionResult.granted === false) {
+            Alert.alert("Permission to access gallery is required!");
+            return;
+        };
+
+        setIsPending(true);
+
+        let result = await ImagePicker.launchImageLibraryAsync({
+            mediaTypes: ['images'],
+            allowsEditing: false,
+            quality: 0.7,
+        });
+
+        setIsPending(false);
+
+        if (result.canceled) {
+            return;
+        };
+
+        changeHandler("avatarUrl", result.assets[0].uri);
+
+    };
+
+    async function pickFromCameraHandler() {
+        Keyboard.dismiss();
+
+        const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
+
+        if (!permissionResult.granted) {
+            Alert.alert('Permission to access the camera is required!');
+            return;
+        }
+
+        try {
+            setIsPending(true);
+
+            let result = await ImagePicker.launchCameraAsync({
+                allowsEditing: false,
+                quality: 0.7,
+            });
+
+            if (result.canceled) {
+                setIsPending(false);
+                return;
+            };
+
+            changeHandler("avatarUrl", result.assets[0].uri);
+        } catch (error) {
+            Alert.alert("Could not open the camera. You can choose a photo from the gallery instead.");
+        } finally {
+            setIsPending(false);
+        };
+    };
+
+    function cancelImageHandler() {
+
+        if (isPending) {
+            return;
+        };
+
+        Keyboard.dismiss();
+
+        changeHandler("avatarUrl", null);
+    };
 
     async function submitHandler() {
         const newValues = {};
@@ -110,6 +183,19 @@ export default function EditProfileScreen() {
             contentContainerStyle={styles.mainContainer}
         >
             <View>
+                <View style={styles.posterCtr}>
+                    {values.avatarUrl ?
+                        <ImagePreview
+                            imageUri={values.avatarUrl} 
+                            onCancel={cancelImageHandler} 
+                            style={[styles.avatar, { borderColor: theme.colors.textOnPrimary }]}
+                            buttonDisplay="none"
+                        /> :
+                        <View style={[styles.avatar, styles.avatarPlaceholder, { backgroundColor: theme.colors.accent }, { borderColor: theme.colors.textOnPrimary }]}>
+                            <Text style={[styles.avatarInitials, { color: theme.colors.textOnPrimary }]}>{getInitials(user.display_name)}</Text>
+                        </View>
+                    }
+                </View>
                 <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change full name</Text>
                 <View style={styles.inputWrapper}>
                     <View style={styles.inputCtr}>
@@ -185,7 +271,6 @@ export default function EditProfileScreen() {
                 </View>
                 <View style={[styles.inputWrapper, { marginTop: 20 }]}>
                     <View style={styles.inputCtr}>
-                        {/* <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change password</Text> */}
                         <TextInput
                             placeholder="Confirm Password"
                             placeholderTextColor={theme.colors.textSecondary}
@@ -206,7 +291,74 @@ export default function EditProfileScreen() {
                     />
                 </View>
             </View>
-            <View style={styles.actionsCtr}>
+
+            <View>
+                <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Add avatar</Text>
+                <View style={[styles.posterCard, { backgroundColor: theme.colors.surface, borderColor: theme.colors.LightBlue }]}>
+
+                    {/* Avatar */}
+                    <View style={styles.buttonsCtr}>
+                        <ButtonCustom
+                            text="Camera"
+                            background={[styles.posterButton, { backgroundColor: theme.colors.LightBlue }]}
+                            textColor={[styles.posterButtonText, { color: theme.colors.primary }]}
+                            icon="camera"
+                            iconSize={20}
+                            iconColor={theme.colors.primary}
+                            onPress={pickFromCameraHandler}
+                            isPending={isPending}
+                        />
+                        <ButtonCustom
+                            text="Gallery"
+                            background={[styles.posterButton, { backgroundColor: theme.colors.LightBlue }]}
+                            textColor={[styles.posterButtonText, { color: theme.colors.primary }]}
+                            icon="image"
+                            iconSize={20}
+                            iconColor={theme.colors.primary}
+                            onPress={pickFromGalleryHandler}
+                            isPending={isPending}
+                        />
+                    </View>
+                    <View>
+                        <Text style={[styles.text, { color: theme.colors.backgroundDarck }]}>or</Text>
+                    </View>
+                    <View>
+                        <View style={[styles.inputWrapper, { marginTop: 4 }]}>
+                            <View style={styles.inputCtr}>
+                                <TextInput
+                                    placeholder="Avatar URL"
+                                    placeholderTextColor={theme.colors.textSecondary}
+                                    value={values.avatarUrl}
+                                    onChangeText={(text) => changeHandler("avatarUrl", text)}
+                                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangeAvatarUrl ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.avatarUrl && errors.avatarUrl ? { borderColor: theme.colors.error } : ""]}
+                                    onEndEditing={() => validateHandler("avatarUrl", values.avatarUrl)}
+                                    editable={isChangeAvatarUrl}
+                                />
+                                {errors.avatarUrl && touched.avatarUrl ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.avatarUrl}</Text> : ""}
+                            </View>
+                            <ButtonIcon
+                                icon={isChangeAvatarUrl ? "lock-open-variant" : "lock"}
+                                style={styles.iconButton}
+                                onPress={() => setIsChangeAvatarUrl((state) => !state)}
+                                color={isChangeAvatarUrl ? theme.colors.closeOpen : theme.colors.textPrimary}
+                            />
+                        </View>
+                    </View>
+                </View>
+            </View>
+
+            <ButtonCustom
+                text="Save"
+                background={[styles.filledButton, { backgroundColor: theme.colors.success }]}
+                textColor={[styles.filledButtonText, { color: "white" }]}
+                icon="check-circle"
+                iconColor={"white"}
+                iconSize={20}
+                onPress={submitHandler}
+            />
+
+
+            {/* <View style={styles.actionsCtr}>
                 <ButtonCustom
                     text="Add avatar"
                     background={[styles.filledButton, { backgroundColor: theme.colors.primary }]}
@@ -225,7 +377,7 @@ export default function EditProfileScreen() {
                     iconSize={20}
                     onPress={submitHandler}
                 />
-            </View>
+            </View> */}
             <View style={[styles.dangerZone, { borderColor: theme.colors.error }]}>
                 <Text style={[styles.dangerZoneText, { color: theme.colors.textPrimary }]}>Danger zone</Text>
                 <ButtonCustom
@@ -248,7 +400,9 @@ const styles = StyleSheet.create({
         padding: 10
     },
     mainContainer: {
-        gap: 40
+        gap: 40,
+        padding: 10,
+        paddingBottom: 50
     },
     dangerZone: {
         paddingHorizontal: 30,
@@ -314,5 +468,62 @@ const styles = StyleSheet.create({
         fontSize: 10,
         marginTop: 5,
         textAlign: "center"
+    },
+    posterCtr: {
+        position: "relative",
+        width: "100%",
+        overflow: "hidden",
+        justifyContent: "center",
+        alignItems: "center"
+    },
+    label: {
+        marginBottom: 8,
+        fontSize: 14,
+        fontWeight: '600'
+    },
+    posterCard: {
+        borderWidth: 1,
+        borderRadius: 12,
+        padding: 10
+    },
+    posterImage: {
+        minWidth: '100%',
+        minHeight: "100%",
+        borderRadius: 10,
+        position: "absolute"
+    },
+    buttonsCtr: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "flex-end"
+    },
+    posterButton: {
+        marginTop: 10,
+        paddingVertical: 10,
+        borderRadius: 10,
+        alignItems: 'center',
+        paddingHorizontal: 20
+    },
+    posterButtonText: {
+        fontWeight: '600',
+        fontSize: 12
+    },
+    text: {
+        fontSize: 12,
+        textAlign: "center"
+    },
+    avatar: {
+        width: 96,
+        height: 96,
+        borderRadius: 48,
+        borderWidth: 3,
+    },
+    avatarPlaceholder: {
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    avatarInitials: {
+        fontSize: 32,
+        fontWeight: 'bold',
     }
 })

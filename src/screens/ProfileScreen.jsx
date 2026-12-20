@@ -11,6 +11,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { tripsApi } from "../api/index.js";
 import { useFocusEffect } from "@react-navigation/native";
 import { api } from "../api/api.js";
+import { getInitials } from "../utils/getInitials.js";
 
 export default function ProfileScreen({ navigation }) {
     const { onLogout, user } = useContext(AuthContext);
@@ -53,19 +54,6 @@ export default function ProfileScreen({ navigation }) {
 
     function onEditProfile() {
         navigation.navigate("EditProfile");
-    };
-
-    function getInitials(fullName) {
-        if (!fullName.trim()) {
-            return;
-        };
-
-        const fullNameSplited = fullName.split(" ");
-        const firstLetter = fullNameSplited[0].split("")[0].toUpperCase();
-        const secondLetter = fullNameSplited.length > 1 ? fullNameSplited[1].split("")[0].toUpperCase() : "";
-        const result = `${firstLetter}${secondLetter ? secondLetter : ""}`
-
-        return result;
     };
 
     async function deleteAccountHandler(userId) {
