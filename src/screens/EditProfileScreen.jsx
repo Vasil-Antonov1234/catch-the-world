@@ -9,6 +9,8 @@ import ButtonIcon from "../components/buttons/ButtonIcon.jsx";
 import * as ImagePicker from "expo-image-picker";
 import ImagePreview from "../components/image-preview/ImagePreview.jsx";
 import { getInitials } from "../utils/getInitials.js";
+import { profileApi } from "../api/index.js";
+import { getErrorMessage } from "../utils/error.util.js";
 
 export default function EditProfileScreen() {
     const { theme } = useContext(AppContext);
@@ -151,7 +153,7 @@ export default function EditProfileScreen() {
         };
 
         if (user.display_name !== values.fullName) {
-            newValues.fullName = values.fullName;
+            newValues.display_name = values.fullName;
         };
 
         if (user.email !== values.email) {
@@ -162,7 +164,23 @@ export default function EditProfileScreen() {
             newValues.password = values.password;
         };
 
+        if (values.avatarUrl) {
+            newValues.avatarUrl = values.avatarUrl;
+        };
+
         console.log(newValues);
+
+        setIsPending(true);
+        
+        if (newValues.avatarUrl) {
+            try {
+                const publicUrl = await profileApi.uploadAvatar(newValues.avatarUrl, user.sub);
+                newValues.avatarUrl = publicUrl;
+            } catch (error) {
+                Alert.alert(getErrorMessage(error));
+                return;
+            }
+        }
 
         // if (Object.keys(newValues).length > 0) {
         //     setIsPending(true);
@@ -186,8 +204,8 @@ export default function EditProfileScreen() {
                 <View style={styles.posterCtr}>
                     {values.avatarUrl ?
                         <ImagePreview
-                            imageUri={values.avatarUrl} 
-                            onCancel={cancelImageHandler} 
+                            imageUri={values.avatarUrl}
+                            onCancel={cancelImageHandler}
                             style={[styles.avatar, { borderColor: theme.colors.textOnPrimary }]}
                             buttonDisplay="none"
                         /> :

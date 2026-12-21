@@ -80,5 +80,10 @@ export function validate(values, isEditProfile = false) {
 		errors["poster"] = "Invalid URL adress";
 	};
 
+	// Validate valid image URL for avatarUrl
+	if (values.avatarUrl && !values.avatarUrl.match(/^https?:\/\//) && !values.avatarUrl.startsWith("file://")) {
+		errors["avatarUrl"] = "Invalid URL adress";
+	};
+
 	return errors;
 };
