@@ -11,6 +11,7 @@ import ImagePreview from "../components/image-preview/ImagePreview.jsx";
 import { getInitials } from "../utils/getInitials.js";
 import { profileApi } from "../api/index.js";
 import { getErrorMessage } from "../utils/error.util.js";
+import { File } from 'expo-file-system';
 
 export default function EditProfileScreen() {
     const { theme } = useContext(AppContext);
@@ -21,7 +22,7 @@ export default function EditProfileScreen() {
         email: user.email,
         password: "",
         confirmPassword: "",
-        avatarUrl: ""
+        avatarUrl: null
     }
 
     const [values, setValues] = useState(initialValues);
@@ -59,11 +60,12 @@ export default function EditProfileScreen() {
                 {
                     text: "Delete", style: "destructive", onPress: async () => {
                         try {
+                            await profileApi.deleteAvatar(user.sub);
                             await api.post("/rpc/delete_my_account", {});
                             await onLogout("Delete Account");
                         } catch (error) {
-                            Alert.alert("Could not delete the account. Please try again.")
-                        }
+                            Alert.alert(getErrorMessage(error));
+                        };
                     }
                 }
             ])
@@ -152,6 +154,8 @@ export default function EditProfileScreen() {
             return;
         };
 
+        setIsPending(true);
+
         if (user.display_name !== values.fullName) {
             newValues.display_name = values.fullName;
         };
@@ -165,34 +169,41 @@ export default function EditProfileScreen() {
         };
 
         if (values.avatarUrl) {
-            newValues.avatarUrl = values.avatarUrl;
+            newValues.avatar_url = values.avatarUrl;
         };
 
-        console.log(newValues);
+        // console.log(newValues);
 
-        setIsPending(true);
-        
-        if (newValues.avatarUrl) {
+        if (newValues.avatar_url) {
+            let avatarUrl = newValues.avatar_url;
+            
             try {
-                const publicUrl = await profileApi.uploadAvatar(newValues.avatarUrl, user.sub);
-                newValues.avatarUrl = publicUrl;
+                const file = new File(avatarUrl);
+
+                const publicUrl = await profileApi.uploadAvatar(file, user.sub);
+                newValues.avatar_url = publicUrl;
             } catch (error) {
+                console.log(getErrorMessage(error));
                 Alert.alert(getErrorMessage(error));
                 return;
-            }
-        }
+            } finally {
+                setIsPending(false);
+            };
+        };
 
-        // if (Object.keys(newValues).length > 0) {
-        //     setIsPending(true);
-        //     try {
-        //         // Make API call to update profile
-        //         await api.post("/rpc/update_profile", newValues);
-        //     } catch (error) {
-        //         Alert.alert("Could not update profile. Please try again.");
-        //     } finally {
-        //         setIsPending(false);
-        //     }
-        // }
+        if (Object.keys(newValues).length > 0) {
+            try {
+                // Make API call to update profile
+                await profileApi.updateProfile(newValues, user.sub);
+            } catch (error) {
+                console.log(getErrorMessage(error));
+                Alert.alert(getErrorMessage(error));
+            } finally {
+                setIsPending(false);
+            };
+        };
+
+        setIsPending(false);
     }
 
     return (

@@ -8,7 +8,7 @@ import AppContext from "../contexts/AppContext.js";
 import StatCard from "../components/stat-card/StatCard.jsx";
 import ButtonCustom from "../components/buttons/ButtonCustom.jsx";
 import { Ionicons } from "@expo/vector-icons";
-import { tripsApi } from "../api/index.js";
+import { profileApi, tripsApi } from "../api/index.js";
 import { useFocusEffect } from "@react-navigation/native";
 import { api } from "../api/api.js";
 import { getInitials } from "../utils/getInitials.js";
@@ -63,11 +63,12 @@ export default function ProfileScreen({ navigation }) {
                 {
                     text: "Delete", style: "destructive", onPress: async () => {
                         try {
-                            await api.post("/rpc/delete_my_account", {});
-                            await onLogout("Delete Account");
+                            await profileApi.deleteAvatar(user.sub)
+                            // await api.post("/rpc/delete_my_account", {});
+                            // await onLogout("Delete Account");
                         } catch (error) {
-                            Alert.alert("Could not delete the account. Please try again.")
-                        }
+                            Alert.alert(getErrorMessage(error));
+                        };
                     }
                 }
             ])
