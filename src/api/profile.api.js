@@ -71,9 +71,8 @@ export async function updateProfile(newValues, userId) {
 
 export async function deleteAvatar(userId) {
 
-    console.log(`/avatars/${userId}/avarat.jpg`)
     try {
-        await storage.delete(`/avatars/${userId}/avarat.jpg`);
+        await storage.delete(`/avatars/${userId}/avatar.jpg`);
     } catch (error) {
         console.log(error)
     }
