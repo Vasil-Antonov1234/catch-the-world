@@ -33,6 +33,32 @@ export function validate(values, isEditProfile = false) {
 		errors["confirmPassword"] = "Confirm password is required";
 	};
 
+	// Validate Change Password
+	if (values.oldPassword && values.newPassword === "") {
+		errors["newPassword"] = "New password is required";
+	};
+
+	if (values.newPassword && values.oldPassword === "") {
+		errors["oldPassword"] = "Old password is required";
+	};
+
+	if (values.oldPassword && values.newPassword && values.confirmNewPassword === "") {
+		errors["confirmNewPassword"] = "Confirm new password is required";
+	};
+
+	if (values.oldPassword && values.newPassword && values.confirmNewPassword && values.newPassword !== values.confirmNewPassword) {
+		errors["newPassword"] = "Passwords mismatch";
+		errors["confirmNewPassword"] = "Password mismatch";
+	};
+
+	if (values.oldPassword && values.newPassword && values.confirmNewPassword && values.oldPassword === values.newPassword) {
+		errors["newPassword"] = "New password cannot be the same as old password";
+	};
+
+	if (values.newPassword && values.newPassword.length < 6) {
+		errors["newPassword"] = "New password must be at least 6 characters long";
+	};
+
 	// Validate Full Name
 	if (values.fullName === "") {
 		errors["fullName"] = "Full name is required"

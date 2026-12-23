@@ -23,8 +23,9 @@ export default function EditProfileScreen() {
     const initialValues = {
         fullName: user.display_name,
         email: user.email,
-        password: "",
-        confirmPassword: "",
+        oldPassword: "",
+        newPassword: "",
+        confirmNewPassword: "",
         avatarUrl: null
     }
 
@@ -167,8 +168,8 @@ export default function EditProfileScreen() {
             newValues.email = values.email;
         };
 
-        if (values.password) {
-            newValues.password = values.password;
+        if (values.newPassword) {
+            newValues.newPassword = values.newPassword;
         };
 
         if (values.avatarUrl) {
@@ -234,6 +235,8 @@ export default function EditProfileScreen() {
                             </View>
                         }
                     </View>
+
+                    {/* Change Full Name */}
                     <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change full name</Text>
                     <View style={styles.inputWrapper}>
                         <View style={styles.inputCtr}>
@@ -256,13 +259,15 @@ export default function EditProfileScreen() {
                         />
                     </View>
                 </View>
+
+                {/* Change Email */}
                 <View>
                     <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change email</Text>
                     <View style={styles.inputWrapper}>
-                        {/* <Pressable onPress={() => {}}>
-                <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change email</Text>
-                    <Text style={[styles.link, { color: theme.colors.link }]}>Change email</Text>
-                </Pressable> */}
+                        {/* <Pressable onPress={() => { }}>
+                            <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change email</Text>
+                            <Text style={[styles.link, { color: theme.colors.link }]}>Change email</Text>
+                        </Pressable> */}
                         <View style={styles.inputCtr}>
                             <TextInput
                                 placeholder="Email"
@@ -283,22 +288,24 @@ export default function EditProfileScreen() {
                         />
                     </View>
                 </View>
-                <View>
-                    <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change password</Text>
+
+                {/* Change Password */}
+                <View style={styles.passwordCtr}>
+                    <Text style={[styles.loginText, { color: theme.colors.textPrimary, marginBottom: -10 }]}>Change password</Text>
                     <View style={styles.inputWrapper}>
                         <View style={styles.inputCtr}>
                             {/* <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change password</Text> */}
                             <TextInput
-                                placeholder="Password"
+                                placeholder="Old Password"
                                 placeholderTextColor={theme.colors.textSecondary}
-                                value={values.password}
-                                onChangeText={(text) => changeHandler("password", text)}
+                                value={values.oldPassword}
+                                onChangeText={(text) => changeHandler("oldPassword", text)}
                                 secureTextEntry
-                                style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangePassword ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.password && errors.password ? { borderColor: theme.colors.error } : ""]}
-                                onEndEditing={() => validateHandler("password", values.password)}
+                                style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangePassword ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.oldPassword && errors.oldPassword ? { borderColor: theme.colors.error } : ""]}
+                                onEndEditing={() => validateHandler("oldPassword", values.oldPassword)}
                                 editable={isChangePassword}
                             />
-                            {errors.password && touched.password ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.password}</Text> : ""}
+                            {errors.oldPassword && touched.oldPassword ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.oldPassword}</Text> : ""}
                         </View>
                         <ButtonIcon
                             icon={isChangePassword ? "lock-open-variant" : "lock"}
@@ -307,19 +314,41 @@ export default function EditProfileScreen() {
                             color={isChangePassword ? theme.colors.closeOpen : theme.colors.textPrimary}
                         />
                     </View>
-                    <View style={[styles.inputWrapper, { marginTop: 20 }]}>
+                    <View style={styles.inputWrapper}>
                         <View style={styles.inputCtr}>
+                            {/* <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change password</Text> */}
                             <TextInput
-                                placeholder="Confirm Password"
+                                placeholder="New Password"
                                 placeholderTextColor={theme.colors.textSecondary}
-                                value={values.confirmPassword}
-                                onChangeText={(text) => changeHandler("confirmPassword", text)}
+                                value={values.newPassword}
+                                onChangeText={(text) => changeHandler("newPassword", text)}
                                 secureTextEntry
-                                style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangePassword ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.confirmPassword && errors.confirmPassword ? { borderColor: theme.colors.error } : ""]}
-                                onEndEditing={() => validateHandler("confirmPassword", values.confirmPassword)}
+                                style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangePassword ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.newPassword && errors.newPassword ? { borderColor: theme.colors.error } : ""]}
+                                onEndEditing={() => validateHandler("newPassword", values.newPassword)}
                                 editable={isChangePassword}
                             />
-                            {errors.confirmPassword && touched.confirmPassword ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.confirmPassword}</Text> : ""}
+                            {errors.newPassword && touched.newPassword ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.newPassword}</Text> : ""}
+                        </View>
+                        <ButtonIcon
+                            icon={isChangePassword ? "lock-open-variant" : "lock"}
+                            style={styles.iconButton}
+                            onPress={() => setIsChangePassword((state) => !state)}
+                            color={isChangePassword ? theme.colors.closeOpen : theme.colors.textPrimary}
+                        />
+                    </View>
+                    <View style={styles.inputWrapper}>
+                        <View style={styles.inputCtr}>
+                            <TextInput
+                                placeholder="Confirm New Password"
+                                placeholderTextColor={theme.colors.textSecondary}
+                                value={values.confirmNewPassword}
+                                onChangeText={(text) => changeHandler("confirmNewPassword", text)}
+                                secureTextEntry
+                                style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangePassword ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.confirmNewPassword && errors.confirmNewPassword ? { borderColor: theme.colors.error } : ""]}
+                                onEndEditing={() => validateHandler("confirmNewPassword", values.confirmNewPassword)}
+                                editable={isChangePassword}
+                            />
+                            {errors.confirmNewPassword && touched.confirmNewPassword ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.confirmNewPassword}</Text> : ""}
                         </View>
                         <ButtonIcon
                             icon={isChangePassword ? "lock-open-variant" : "lock"}
@@ -334,7 +363,7 @@ export default function EditProfileScreen() {
                     <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Add avatar</Text>
                     <View style={[styles.posterCard, { backgroundColor: theme.colors.surface, borderColor: theme.colors.LightBlue }]}>
 
-                        {/* Avatar */}
+                        {/* Change Avatar */}
                         <View style={styles.buttonsCtr}>
                             <ButtonCustom
                                 text="Camera"
@@ -564,5 +593,8 @@ const styles = StyleSheet.create({
     avatarInitials: {
         fontSize: 32,
         fontWeight: 'bold',
+    },
+    passwordCtr: {
+        gap: 20
     }
 })
