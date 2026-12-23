@@ -43,3 +43,24 @@ export async function logout(token) {
         throw error;
     };
 };
+
+export async function verifyPassword(email, password) {
+    const result = await auth.post("/token?grant_type=password", {
+        email,
+        password
+    });
+
+    return result.data.access_token;
+};
+
+export async function changePassword(newPassword, accessToken) {
+    const result = await auth.put(
+        "/user",
+        { password: newPassword },
+        {
+            headers: {
+                Authorization: `Bearer ${accessToken}`
+            }
+        }
+    );
+};

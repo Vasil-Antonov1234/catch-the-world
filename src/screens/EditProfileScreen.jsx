@@ -10,11 +10,11 @@ import ButtonIcon from "../components/buttons/ButtonIcon.jsx";
 import * as ImagePicker from "expo-image-picker";
 import ImagePreview from "../components/image-preview/ImagePreview.jsx";
 import { getInitials } from "../utils/getInitials.js";
-import { profileApi } from "../api/index.js";
+import { authApi, profileApi } from "../api/index.js";
 import { getErrorMessage } from "../utils/error.util.js";
 import { File } from 'expo-file-system';
 
-export default function EditProfileScreen() {
+export default function EditProfileScreen({ navigation }) {
     const headerHeight = useHeaderHeight();
 
     const { theme } = useContext(AppContext);
@@ -168,6 +168,10 @@ export default function EditProfileScreen() {
             newValues.email = values.email;
         };
 
+        if (values.oldPassword) {
+            newValues.oldPassword = values.oldPassword;
+        };
+
         if (values.newPassword) {
             newValues.newPassword = values.newPassword;
         };
@@ -198,7 +202,20 @@ export default function EditProfileScreen() {
         if (Object.keys(newValues).length > 0) {
             try {
                 // Make API call to update profile
-                await profileApi.updateProfile(newValues, user.sub);
+
+                if (newValues.avatar_url || newValues.display_name) {
+                    await profileApi.updateProfile(newValues, user.sub);
+                };
+
+                if (newValues.oldPassword && newValues.newPassword) {
+                    const refreshToken = await authApi.verifyPassword(user.email, newValues.oldPassword);
+                    await authApi.changePassword(newValues.newPassword, refreshToken);
+                    onLogout("Delete Account");
+                    Alert.alert("Your password has been changed successfully. Please log in with your new password.");
+                    return;
+                };
+
+                navigation.goBack();
             } catch (error) {
                 console.log(getErrorMessage(error));
                 Alert.alert(getErrorMessage(error));
