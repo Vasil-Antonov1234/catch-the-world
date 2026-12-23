@@ -18,15 +18,15 @@ export default function EditProfileScreen({ navigation }) {
     const headerHeight = useHeaderHeight();
 
     const { theme } = useContext(AppContext);
-    const { user, onLogout } = useContext(AuthContext);
+    const { user, onLogout, userProfile, updateUserProfile } = useContext(AuthContext);
 
     const initialValues = {
-        fullName: user.display_name,
+        fullName: userProfile.display_name,
         email: user.email,
         oldPassword: "",
         newPassword: "",
         confirmNewPassword: "",
-        avatarUrl: null
+        avatarUrl: userProfile.avatar_url
     }
 
     const [values, setValues] = useState(initialValues);
@@ -160,7 +160,7 @@ export default function EditProfileScreen({ navigation }) {
 
         setIsPending(true);
 
-        if (user.display_name !== values.fullName) {
+        if (userProfile.display_name !== values.fullName) {
             newValues.display_name = values.fullName;
         };
 
@@ -176,13 +176,13 @@ export default function EditProfileScreen({ navigation }) {
             newValues.newPassword = values.newPassword;
         };
 
-        if (values.avatarUrl) {
+        if (userProfile.avatar_url !== values.avatarUrl) {
             newValues.avatar_url = values.avatarUrl;
         };
 
         // console.log(newValues);
 
-        if (newValues.avatar_url) {
+        if (newValues.avatar_url && newValues.avatar_url.startsWith("file://")) {
             let avatarUrl = newValues.avatar_url;
 
             try {
@@ -205,6 +205,7 @@ export default function EditProfileScreen({ navigation }) {
 
                 if (newValues.avatar_url || newValues.display_name) {
                     await profileApi.updateProfile(newValues, user.sub);
+                    updateUserProfile(newValues.display_name, newValues.avatar_url);
                 };
 
                 if (newValues.oldPassword && newValues.newPassword) {

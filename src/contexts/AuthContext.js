@@ -8,6 +8,8 @@ const AuthContext = createContext({
     isAuthenticated: false,
     isPending: false,
     user: {},
+    userProfile: {},
+    updateUserProfile(display_name, avatar_url) {},
     isSessionLoaded: false
 });
 

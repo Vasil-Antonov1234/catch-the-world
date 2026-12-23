@@ -3,7 +3,7 @@ import { getErrorMessage } from "../utils/error.util.js";
 import AuthContext from "./AuthContext.js";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import AppContext from "./AppContext.js";
-import { authApi } from "../api/index.js";
+import { authApi, profileApi } from "../api/index.js";
 import { Alert } from "react-native";
 import useSecureState from "../hooks/useSecureState.js";
 import { auth, setAccessToken, setAuthHandlers } from "../api/api.js";
@@ -12,6 +12,7 @@ import { auth, setAccessToken, setAuthHandlers } from "../api/api.js";
 export default function AuthContextProvider({ children }) {
     const [session, setSession, isSessionLoaded] = useSecureState("auth", null);
     const [isPending, setIsPending] = useState(false);
+    const [userProfile, setUserProfile] = useState({});
     const { clearWishlist, resetTheme } = useContext(AppContext);
 
     const sessionRef = useRef(null);
@@ -49,6 +50,33 @@ export default function AuthContextProvider({ children }) {
             onExpired: onLogout
         });
     }, []);
+
+    useEffect(() => {
+        (async() => {
+            if (session?.user?.user_metadata?.sub) {
+                const userProfileData = await profileApi.getById(session.user.user_metadata.sub)
+                setUserProfile(userProfileData);
+            }
+        })()
+    }, [])
+
+    function updateUserProfile(display_name = null, avatar_url = null) {
+        
+        if (display_name) {
+            setUserProfile((state) => ({
+                ...state,
+                display_name
+            }));
+        };
+
+        if (avatar_url) {
+            setUserProfile((state) => ({
+                ...state,
+                avatar_url
+            }));
+        };
+
+    };
 
     async function onLogin(email, password) {
         setIsPending(true);
@@ -112,7 +140,9 @@ export default function AuthContextProvider({ children }) {
         auth: session,
         isSessionLoaded,
         isPending,
-        user: session?.user?.user_metadata
+        user: session?.user?.user_metadata,
+        userProfile,
+        updateUserProfile
     };
 
     return (

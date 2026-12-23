@@ -14,7 +14,7 @@ import { api } from "../api/api.js";
 import { getInitials } from "../utils/getInitials.js";
 
 export default function ProfileScreen({ navigation }) {
-    const { onLogout, user } = useContext(AuthContext);
+    const { onLogout, user, userProfile } = useContext(AuthContext);
     const { isDarkTheme, toggleTheme, theme } = useContext(AppContext);
     const [myTrips, setMyTrips] = useState([]);
     const [myPublicTrips, setMyPublicTrips] = useState([]);
@@ -56,24 +56,6 @@ export default function ProfileScreen({ navigation }) {
         navigation.navigate("EditProfile");
     };
 
-    async function deleteAccountHandler(userId) {
-        Alert.alert("Delete account", "This permanently deletes your account and all your trips. This cannot be undone.",
-            [
-                { text: "Cancel", style: "cancel" },
-                {
-                    text: "Delete", style: "destructive", onPress: async () => {
-                        try {
-                            await profileApi.deleteAvatar(user.sub)
-                            // await api.post("/rpc/delete_my_account", {});
-                            // await onLogout("Delete Account");
-                        } catch (error) {
-                            Alert.alert(getErrorMessage(error));
-                        };
-                    }
-                }
-            ])
-    }
-
     return (
         <ScrollView
             contentContainerStyle={[styles.container, { backgroundColor: theme.colors.background }]}
@@ -81,9 +63,9 @@ export default function ProfileScreen({ navigation }) {
         >
             <View style={[styles.header, { backgroundColor: theme.colors.backgroundDarck }]}>
                 <View style={[styles.avatar, styles.avatarPlaceholder, { backgroundColor: theme.colors.accent }, { borderColor: theme.colors.textOnPrimary }]}>
-                    <Text style={[styles.avatarInitials, { color: theme.colors.textOnPrimary }]}>{getInitials(user.display_name)}</Text>
+                    <Text style={[styles.avatarInitials, { color: theme.colors.textOnPrimary }]}>{getInitials(userProfile.display_name)}</Text>
                 </View>
-                <Text style={[styles.name, { color: theme.colors.textPrimary }]}>{user.display_name}</Text>
+                <Text style={[styles.name, { color: theme.colors.textPrimary }]}>{userProfile.display_name}</Text>
                 <Text style={[styles.email, { color: theme.colors.textOnSecondary }]}>{user.email}</Text>
             </View>
 
@@ -148,18 +130,6 @@ export default function ProfileScreen({ navigation }) {
                         />
                     </View>
                 </View>
-                {/* <View style={[styles.dangerZone, { borderColor: theme.colors.error }]}>
-                    <Text style={[styles.dangerZoneText, { color: theme.colors.textPrimary }]}>Danger zone</Text>
-                    <ButtonCustom
-                        text="Delete account"
-                        background={[styles.filledButton, { backgroundColor: theme.colors.error }]}
-                        textColor={[styles.filledButtonText, { color: "#FFF" }]}
-                        icon="alert-octagon"
-                        iconColor="#FFF"
-                        iconSize={30}
-                        onPress={deleteAccountHandler}
-                    />
-                </View> */}
             </View>
         </ScrollView>
     );
