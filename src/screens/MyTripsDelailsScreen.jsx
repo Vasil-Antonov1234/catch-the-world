@@ -65,7 +65,8 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
     async function manageTripStatusHandler() {
         try {
             setIsPending(true);
-            await tripsApi.updateById(placeId, { ...currentPlace, is_public: !currentPlace.is_public });
+            // await tripsApi.updateById(placeId, { ...currentPlace, is_public: !currentPlace.is_public });
+            await tripsApi.changeIsPublic(placeId, !currentPlace.is_public);
 
             setCurrentPlace((state) => ({
                 ...state,

@@ -467,6 +467,7 @@ export default function EditProfileScreen({ navigation }) {
                         iconColor={"white"}
                         iconSize={20}
                         onPress={submitHandler}
+                        isPending={isPending}
                     /> : ""
                 }
 

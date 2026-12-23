@@ -113,6 +113,8 @@ export default function CityDetailsScreen({ navigation, route }) {
         };
     };
 
+    console.log(currentPlace?.profiles?.display_name)
+
     const isInWishList = !!(wishList.find((x) => placeId === x.id));
     const isPublic = !!currentPlace.is_public;
 
@@ -143,7 +145,15 @@ export default function CityDetailsScreen({ navigation, route }) {
             </Text>
 
             <View style={styles.createdAtCtr}>
-                <Text style={[styles.createdAtText, { color: theme.colors.textSecondary }]}>Created on {convertDate(currentPlace.created_at)}</Text>
+                <View style={styles.createtByWrapper}>
+                    <Text style={[styles.createdAtText, { color: theme.colors.textSecondary }]}>Created by</Text>
+                    {currentPlace?.profiles?.avatar_url ?
+                        <Image source={{ uri: currentPlace.profiles.avatar_url }} style={styles.avatar} resizeMode="cover" alt='Avatar' /> :
+                        ""
+                    }
+                    <Text style={styles.createdBy}>{currentPlace?.profiles?.display_name}</Text>
+                </View>
+                <Text style={[styles.createdAtText, { color: theme.colors.textSecondary }]}>on {convertDate(currentPlace.created_at)}</Text>
             </View>
 
             {isOwner ?
@@ -220,6 +230,11 @@ const styles = StyleSheet.create({
         height: 340,
         borderRadius: 15,
         position: "absolute"
+    },
+    avatar: {
+        width: 25,
+        height: 25,
+        borderRadius: 25,
     },
     titleRow: {
         flexDirection: 'row',
@@ -327,5 +342,15 @@ const styles = StyleSheet.create({
     createdAtText: {
         fontSize: 10,
         textTransform: "lowercase"
+    },
+    createdBy: {
+        fontWeight: 'bold',
+        fontSize: 12,
+        textTransform: "none",
+    },
+    createtByWrapper: {
+        flexDirection: "row",
+        alignItems: "baseline",
+        gap: 5
     }
 });

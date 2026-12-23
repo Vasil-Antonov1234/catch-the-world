@@ -49,7 +49,7 @@ export async function getAll(userId) {
 };
 
 export async function getPublic() {
-    
+
     try {
         const result = await api.get("/trips", {
             params: {
@@ -84,23 +84,26 @@ export async function getVisited(userId) {
     const converdedDate = convertDate(today, true);
 
     try {
-      const result = await api.get("/trips", {
-        params: {
-            user_id: `eq.${userId}`,
-            startdate: `lte.${converdedDate}`
-        }
-      });
-      
-      return result.data;
+        const result = await api.get("/trips", {
+            params: {
+                user_id: `eq.${userId}`,
+                startdate: `lte.${converdedDate}`
+            }
+        });
+
+        return result.data;
     } catch (error) {
         throw error;
     };
 }
 
-export async function getById(id) {
+export async function getById(placeId) {
     try {
         const result = await api.get(`/trips`, {
-            params: {id: `eq.${id}`}
+            params: {
+                id: `eq.${placeId}`,
+                select: "*,profiles(display_name,avatar_url)"
+            }
         });
 
         if (!result.data[0]) {
@@ -119,7 +122,7 @@ export async function getById(id) {
 export async function deleteById(id) {
     try {
         await api.delete('/trips', {
-            params: {id: `eq.${id}`}
+            params: { id: `eq.${id}` }
         });
     } catch (error) {
         throw error;
@@ -127,14 +130,14 @@ export async function deleteById(id) {
 };
 
 export async function updateById(id, values) {
-    
+
     try {
         const result = await api.put('/trips', {
             ...values,
             startdate: convertDate(values.startdate, true),
             enddate: convertDate(values.enddate, true)
         }, {
-            params: {id: `eq.${id}`}
+            params: { id: `eq.${id}` }
         });
 
         return result.data;
@@ -142,6 +145,22 @@ export async function updateById(id, values) {
         throw error;
     };
 };
+
+export async function changeIsPublic(tripId, state) {
+
+    console.log("test")
+
+    try {
+        await api.patch(
+            `/trips?id=eq.${tripId}`,
+            { is_public: state },
+            { headers: { Prefer: "return=representation" } }
+        );
+    } catch (error) {
+        throw error
+    }
+
+}
 
 export async function getBySearchQuery(query) {
 
