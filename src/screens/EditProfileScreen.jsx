@@ -37,12 +37,15 @@ export default function EditProfileScreen({ navigation }) {
     const [isChangePassword, setIsChangePassword] = useState(false);
     const [isChangeAvatarUrl, setIsChangeAvatarUrl] = useState(false);
     const [isPending, setIsPending] = useState(false);
+    const [showSaveButton, setShowSaveButton] = useState(false);
 
     function changeHandler(name, value) {
         setValues(state => ({
             ...state,
             [name]: value
         }));
+
+        setShowSaveButton(true);
     };
 
     function validateHandler(name, value) {
@@ -145,6 +148,15 @@ export default function EditProfileScreen({ navigation }) {
         changeHandler("avatarUrl", null);
     };
 
+    function resetAvatarUrlInput() {
+        setValues((state) => ({
+            ...state,
+            avatarUrl: ""
+        }))
+
+        setShowSaveButton(true);
+    }
+
     async function submitHandler() {
         const newValues = {};
 
@@ -177,7 +189,12 @@ export default function EditProfileScreen({ navigation }) {
         };
 
         if (userProfile.avatar_url !== values.avatarUrl) {
-            newValues.avatar_url = values.avatarUrl;
+
+            if (values.avatarUrl === "") {
+                newValues.avatar_url = null;
+            } else {
+                newValues.avatar_url = values.avatarUrl;
+            };
         };
 
         // console.log(newValues);
@@ -203,7 +220,7 @@ export default function EditProfileScreen({ navigation }) {
             try {
                 // Make API call to update profile
 
-                if (newValues.avatar_url || newValues.display_name) {
+                if (newValues.avatar_url || newValues.avatar_url === null || newValues.display_name) {
                     await profileApi.updateProfile(newValues, user.sub);
                     updateUserProfile(newValues.display_name, newValues.avatar_url);
                 };
@@ -378,7 +395,7 @@ export default function EditProfileScreen({ navigation }) {
                 </View>
 
                 <View>
-                    <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Add avatar</Text>
+                    <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>{values.avatarUrl ? "Change avatar" : "Add avatar"}</Text>
                     <View style={[styles.posterCard, { backgroundColor: theme.colors.surface, borderColor: theme.colors.LightBlue }]}>
 
                         {/* Change Avatar */}
@@ -421,6 +438,15 @@ export default function EditProfileScreen({ navigation }) {
                                     />
                                     {errors.avatarUrl && touched.avatarUrl ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.avatarUrl}</Text> : ""}
                                 </View>
+                                {values.avatarUrl && isChangeAvatarUrl ?
+                                    <ButtonIcon
+                                        icon="delete"
+                                        color={theme.colors.error}
+                                        style={{ marginRight: -4 }}
+                                        onPress={resetAvatarUrlInput}
+                                    /> :
+                                    ""
+                                }
                                 <ButtonIcon
                                     icon={isChangeAvatarUrl ? "lock-open-variant" : "lock"}
                                     style={styles.iconButton}
@@ -432,15 +458,18 @@ export default function EditProfileScreen({ navigation }) {
                     </View>
                 </View>
 
-                <ButtonCustom
-                    text="Save"
-                    background={[styles.filledButton, { backgroundColor: theme.colors.success }]}
-                    textColor={[styles.filledButtonText, { color: "white" }]}
-                    icon="check-circle"
-                    iconColor={"white"}
-                    iconSize={20}
-                    onPress={submitHandler}
-                />
+                {showSaveButton ?
+                    <ButtonCustom
+                        text="Save"
+                        background={[styles.filledButton, { backgroundColor: theme.colors.success }]}
+                        textColor={[styles.filledButtonText, { color: "white" }]}
+                        icon="check-circle"
+                        iconColor={"white"}
+                        iconSize={20}
+                        onPress={submitHandler}
+                    /> : ""
+                }
+
 
 
                 {/* <View style={styles.actionsCtr}>

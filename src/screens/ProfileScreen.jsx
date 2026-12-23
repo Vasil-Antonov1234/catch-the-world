@@ -12,6 +12,7 @@ import { profileApi, tripsApi } from "../api/index.js";
 import { useFocusEffect } from "@react-navigation/native";
 import { api } from "../api/api.js";
 import { getInitials } from "../utils/getInitials.js";
+import ImagePreview from "../components/image-preview/ImagePreview.jsx";
 
 export default function ProfileScreen({ navigation }) {
     const { onLogout, user, userProfile } = useContext(AuthContext);
@@ -62,9 +63,17 @@ export default function ProfileScreen({ navigation }) {
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refreshHandler} />}
         >
             <View style={[styles.header, { backgroundColor: theme.colors.backgroundDarck }]}>
-                <View style={[styles.avatar, styles.avatarPlaceholder, { backgroundColor: theme.colors.accent }, { borderColor: theme.colors.textOnPrimary }]}>
-                    <Text style={[styles.avatarInitials, { color: theme.colors.textOnPrimary }]}>{getInitials(userProfile.display_name)}</Text>
-                </View>
+                {
+                    userProfile.avatar_url ?
+                        <ImagePreview
+                            imageUri={userProfile.avatar_url}
+                            style={[styles.avatar, { borderColor: theme.colors.textOnPrimary }]}
+                            buttonDisplay="none"
+                        /> :
+                        <View style={[styles.avatar, styles.avatarPlaceholder, { backgroundColor: theme.colors.accent }, { borderColor: theme.colors.textOnPrimary }]}>
+                            <Text style={[styles.avatarInitials, { color: theme.colors.textOnPrimary }]}>{getInitials(userProfile.display_name)}</Text>
+                        </View>
+                }
                 <Text style={[styles.name, { color: theme.colors.textPrimary }]}>{userProfile.display_name}</Text>
                 <Text style={[styles.email, { color: theme.colors.textOnSecondary }]}>{user.email}</Text>
             </View>

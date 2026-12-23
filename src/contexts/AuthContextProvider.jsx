@@ -58,7 +58,7 @@ export default function AuthContextProvider({ children }) {
                 setUserProfile(userProfileData);
             }
         })()
-    }, [])
+    }, [session?.user?.user_metadata?.sub])
 
     function updateUserProfile(display_name = null, avatar_url = null) {
         
@@ -69,7 +69,7 @@ export default function AuthContextProvider({ children }) {
             }));
         };
 
-        if (avatar_url) {
+        if (avatar_url || avatar_url === null) {
             setUserProfile((state) => ({
                 ...state,
                 avatar_url
