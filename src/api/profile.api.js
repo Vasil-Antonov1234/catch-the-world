@@ -1,11 +1,11 @@
 import { api, storage } from "./api.js"
 
-export async function getById(id) {
+export async function getById(userId) {
 
     try {
         const result = await api.get("/profiles", {
             params: {
-                id: `eq.${id}`
+                id: `eq.${userId}`
             }
         });
 

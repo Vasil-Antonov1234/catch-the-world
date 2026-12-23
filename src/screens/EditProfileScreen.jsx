@@ -1,5 +1,6 @@
 import { useContext, useState } from "react";
-import { ScrollView, StyleSheet, View, Text, Alert, TextInput, Keyboard } from "react-native";
+import { ScrollView, StyleSheet, View, Text, Alert, TextInput, Keyboard, KeyboardAvoidingView, Platform } from "react-native";
+import { useHeaderHeight } from "@react-navigation/elements";
 import AppContext from "../contexts/AppContext.js";
 import ButtonCustom from "../components/buttons/ButtonCustom.jsx";
 import AuthContext from "../contexts/AuthContext.js";
@@ -14,6 +15,8 @@ import { getErrorMessage } from "../utils/error.util.js";
 import { File } from 'expo-file-system';
 
 export default function EditProfileScreen() {
+    const headerHeight = useHeaderHeight();
+
     const { theme } = useContext(AppContext);
     const { user, onLogout } = useContext(AuthContext);
 
@@ -176,7 +179,7 @@ export default function EditProfileScreen() {
 
         if (newValues.avatar_url) {
             let avatarUrl = newValues.avatar_url;
-            
+
             try {
                 const file = new File(avatarUrl);
 
@@ -207,196 +210,181 @@ export default function EditProfileScreen() {
     }
 
     return (
-        <ScrollView
-            style={[styles.container, { backgroundColor: theme.colors.background }]}
-            contentContainerStyle={styles.mainContainer}
+        <KeyboardAvoidingView
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
+            style={{ flex: 1 }}
+            keyboardVerticalOffset={headerHeight}
         >
-            <View>
-                <View style={styles.posterCtr}>
-                    {values.avatarUrl ?
-                        <ImagePreview
-                            imageUri={values.avatarUrl}
-                            onCancel={cancelImageHandler}
-                            style={[styles.avatar, { borderColor: theme.colors.textOnPrimary }]}
-                            buttonDisplay="none"
-                        /> :
-                        <View style={[styles.avatar, styles.avatarPlaceholder, { backgroundColor: theme.colors.accent }, { borderColor: theme.colors.textOnPrimary }]}>
-                            <Text style={[styles.avatarInitials, { color: theme.colors.textOnPrimary }]}>{getInitials(user.display_name)}</Text>
-                        </View>
-                    }
-                </View>
-                <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change full name</Text>
-                <View style={styles.inputWrapper}>
-                    <View style={styles.inputCtr}>
-                        <TextInput
-                            placeholder="FullName"
-                            placeholderTextColor={theme.colors.textSecondary}
-                            value={values.fullName}
-                            onChangeText={(text) => changeHandler("fullName", text)}
-                            style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangeFullName ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.fullName && errors.fullName ? { borderColor: theme.colors.error } : ""]}
-                            onEndEditing={() => validateHandler("fullName", values.fullName)}
-                            editable={isChangeFullName}
-                        />
-                        {errors.fullName && touched.fullName ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.fullName}</Text> : ""}
+            <ScrollView
+                style={[styles.container, { backgroundColor: theme.colors.background }]}
+                contentContainerStyle={styles.mainContainer}
+                keyboardShouldPersistTaps="handled"
+            >
+                <View>
+                    <View style={styles.posterCtr}>
+                        {values.avatarUrl ?
+                            <ImagePreview
+                                imageUri={values.avatarUrl}
+                                onCancel={cancelImageHandler}
+                                style={[styles.avatar, { borderColor: theme.colors.textOnPrimary }]}
+                                buttonDisplay="none"
+                            /> :
+                            <View style={[styles.avatar, styles.avatarPlaceholder, { backgroundColor: theme.colors.accent }, { borderColor: theme.colors.textOnPrimary }]}>
+                                <Text style={[styles.avatarInitials, { color: theme.colors.textOnPrimary }]}>{getInitials(user.display_name)}</Text>
+                            </View>
+                        }
                     </View>
-                    <ButtonIcon
-                        icon={isChangeFullName ? "lock-open-variant" : "lock"}
-                        style={styles.iconButton}
-                        color={isChangeFullName ? theme.colors.closeOpen : theme.colors.textPrimary}
-                        onPress={() => setIsChangeFullName((state) => !state)}
-                    />
+                    <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change full name</Text>
+                    <View style={styles.inputWrapper}>
+                        <View style={styles.inputCtr}>
+                            <TextInput
+                                placeholder="FullName"
+                                placeholderTextColor={theme.colors.textSecondary}
+                                value={values.fullName}
+                                onChangeText={(text) => changeHandler("fullName", text)}
+                                style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangeFullName ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.fullName && errors.fullName ? { borderColor: theme.colors.error } : ""]}
+                                onEndEditing={() => validateHandler("fullName", values.fullName)}
+                                editable={isChangeFullName}
+                            />
+                            {errors.fullName && touched.fullName ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.fullName}</Text> : ""}
+                        </View>
+                        <ButtonIcon
+                            icon={isChangeFullName ? "lock-open-variant" : "lock"}
+                            style={styles.iconButton}
+                            color={isChangeFullName ? theme.colors.closeOpen : theme.colors.textPrimary}
+                            onPress={() => setIsChangeFullName((state) => !state)}
+                        />
+                    </View>
                 </View>
-            </View>
-            <View>
-                <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change email</Text>
-                <View style={styles.inputWrapper}>
-                    {/* <Pressable onPress={() => {}}>
+                <View>
+                    <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change email</Text>
+                    <View style={styles.inputWrapper}>
+                        {/* <Pressable onPress={() => {}}>
                 <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change email</Text>
                     <Text style={[styles.link, { color: theme.colors.link }]}>Change email</Text>
                 </Pressable> */}
-                    <View style={styles.inputCtr}>
-                        <TextInput
-                            placeholder="Email"
-                            placeholderTextColor={theme.colors.textSecondary}
-                            value={values.email}
-                            onChangeText={(text) => changeHandler("email", text)}
-                            style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangeEmail ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.email && errors.email ? { borderColor: theme.colors.error } : ""]}
-                            onEndEditing={() => validateHandler("email", values.email)}
-                            editable={isChangeEmail}
-                        />
-                        {errors.email && touched.email ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.email}</Text> : ""}
-                    </View>
-                    <ButtonIcon
-                        icon={isChangeEmail ? "lock-open-variant" : "lock"}
-                        style={styles.iconButton}
-                        color={isChangeEmail ? theme.colors.closeOpen : theme.colors.textPrimary}
-                        onPress={() => setIsChangeEmail((state) => !state)}
-                    />
-                </View>
-            </View>
-            <View>
-                <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change password</Text>
-                <View style={styles.inputWrapper}>
-                    <View style={styles.inputCtr}>
-                        {/* <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change password</Text> */}
-                        <TextInput
-                            placeholder="Password"
-                            placeholderTextColor={theme.colors.textSecondary}
-                            value={values.password}
-                            onChangeText={(text) => changeHandler("password", text)}
-                            secureTextEntry
-                            style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangePassword ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.password && errors.password ? { borderColor: theme.colors.error } : ""]}
-                            onEndEditing={() => validateHandler("password", values.password)}
-                            editable={isChangePassword}
-                        />
-                        {errors.password && touched.password ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.password}</Text> : ""}
-                    </View>
-                    <ButtonIcon
-                        icon={isChangePassword ? "lock-open-variant" : "lock"}
-                        style={styles.iconButton}
-                        onPress={() => setIsChangePassword((state) => !state)}
-                        color={isChangePassword ? theme.colors.closeOpen : theme.colors.textPrimary}
-                    />
-                </View>
-                <View style={[styles.inputWrapper, { marginTop: 20 }]}>
-                    <View style={styles.inputCtr}>
-                        <TextInput
-                            placeholder="Confirm Password"
-                            placeholderTextColor={theme.colors.textSecondary}
-                            value={values.confirmPassword}
-                            onChangeText={(text) => changeHandler("confirmPassword", text)}
-                            secureTextEntry
-                            style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangePassword ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.confirmPassword && errors.confirmPassword ? { borderColor: theme.colors.error } : ""]}
-                            onEndEditing={() => validateHandler("confirmPassword", values.confirmPassword)}
-                            editable={isChangePassword}
-                        />
-                        {errors.confirmPassword && touched.confirmPassword ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.confirmPassword}</Text> : ""}
-                    </View>
-                    <ButtonIcon
-                        icon={isChangePassword ? "lock-open-variant" : "lock"}
-                        style={styles.iconButton}
-                        onPress={() => setIsChangePassword((state) => !state)}
-                        color={isChangePassword ? theme.colors.closeOpen : theme.colors.textPrimary}
-                    />
-                </View>
-            </View>
-
-            <View>
-                <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Add avatar</Text>
-                <View style={[styles.posterCard, { backgroundColor: theme.colors.surface, borderColor: theme.colors.LightBlue }]}>
-
-                    {/* Avatar */}
-                    <View style={styles.buttonsCtr}>
-                        <ButtonCustom
-                            text="Camera"
-                            background={[styles.posterButton, { backgroundColor: theme.colors.LightBlue }]}
-                            textColor={[styles.posterButtonText, { color: theme.colors.primary }]}
-                            icon="camera"
-                            iconSize={20}
-                            iconColor={theme.colors.primary}
-                            onPress={pickFromCameraHandler}
-                            isPending={isPending}
-                        />
-                        <ButtonCustom
-                            text="Gallery"
-                            background={[styles.posterButton, { backgroundColor: theme.colors.LightBlue }]}
-                            textColor={[styles.posterButtonText, { color: theme.colors.primary }]}
-                            icon="image"
-                            iconSize={20}
-                            iconColor={theme.colors.primary}
-                            onPress={pickFromGalleryHandler}
-                            isPending={isPending}
-                        />
-                    </View>
-                    <View>
-                        <Text style={[styles.text, { color: theme.colors.backgroundDarck }]}>or</Text>
-                    </View>
-                    <View>
-                        <View style={[styles.inputWrapper, { marginTop: 4 }]}>
-                            <View style={styles.inputCtr}>
-                                <TextInput
-                                    placeholder="Avatar URL"
-                                    placeholderTextColor={theme.colors.textSecondary}
-                                    value={values.avatarUrl}
-                                    onChangeText={(text) => changeHandler("avatarUrl", text)}
-                                    style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangeAvatarUrl ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.avatarUrl && errors.avatarUrl ? { borderColor: theme.colors.error } : ""]}
-                                    onEndEditing={() => validateHandler("avatarUrl", values.avatarUrl)}
-                                    editable={isChangeAvatarUrl}
-                                />
-                                {errors.avatarUrl && touched.avatarUrl ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.avatarUrl}</Text> : ""}
-                            </View>
-                            <ButtonIcon
-                                icon={isChangeAvatarUrl ? "lock-open-variant" : "lock"}
-                                style={styles.iconButton}
-                                onPress={() => setIsChangeAvatarUrl((state) => !state)}
-                                color={isChangeAvatarUrl ? theme.colors.closeOpen : theme.colors.textPrimary}
+                        <View style={styles.inputCtr}>
+                            <TextInput
+                                placeholder="Email"
+                                placeholderTextColor={theme.colors.textSecondary}
+                                value={values.email}
+                                onChangeText={(text) => changeHandler("email", text)}
+                                style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangeEmail ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.email && errors.email ? { borderColor: theme.colors.error } : ""]}
+                                onEndEditing={() => validateHandler("email", values.email)}
+                                editable={isChangeEmail}
                             />
+                            {errors.email && touched.email ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.email}</Text> : ""}
+                        </View>
+                        <ButtonIcon
+                            icon={isChangeEmail ? "lock-open-variant" : "lock"}
+                            style={styles.iconButton}
+                            color={isChangeEmail ? theme.colors.closeOpen : theme.colors.textPrimary}
+                            onPress={() => setIsChangeEmail((state) => !state)}
+                        />
+                    </View>
+                </View>
+                <View>
+                    <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change password</Text>
+                    <View style={styles.inputWrapper}>
+                        <View style={styles.inputCtr}>
+                            {/* <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change password</Text> */}
+                            <TextInput
+                                placeholder="Password"
+                                placeholderTextColor={theme.colors.textSecondary}
+                                value={values.password}
+                                onChangeText={(text) => changeHandler("password", text)}
+                                secureTextEntry
+                                style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangePassword ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.password && errors.password ? { borderColor: theme.colors.error } : ""]}
+                                onEndEditing={() => validateHandler("password", values.password)}
+                                editable={isChangePassword}
+                            />
+                            {errors.password && touched.password ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.password}</Text> : ""}
+                        </View>
+                        <ButtonIcon
+                            icon={isChangePassword ? "lock-open-variant" : "lock"}
+                            style={styles.iconButton}
+                            onPress={() => setIsChangePassword((state) => !state)}
+                            color={isChangePassword ? theme.colors.closeOpen : theme.colors.textPrimary}
+                        />
+                    </View>
+                    <View style={[styles.inputWrapper, { marginTop: 20 }]}>
+                        <View style={styles.inputCtr}>
+                            <TextInput
+                                placeholder="Confirm Password"
+                                placeholderTextColor={theme.colors.textSecondary}
+                                value={values.confirmPassword}
+                                onChangeText={(text) => changeHandler("confirmPassword", text)}
+                                secureTextEntry
+                                style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangePassword ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.confirmPassword && errors.confirmPassword ? { borderColor: theme.colors.error } : ""]}
+                                onEndEditing={() => validateHandler("confirmPassword", values.confirmPassword)}
+                                editable={isChangePassword}
+                            />
+                            {errors.confirmPassword && touched.confirmPassword ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.confirmPassword}</Text> : ""}
+                        </View>
+                        <ButtonIcon
+                            icon={isChangePassword ? "lock-open-variant" : "lock"}
+                            style={styles.iconButton}
+                            onPress={() => setIsChangePassword((state) => !state)}
+                            color={isChangePassword ? theme.colors.closeOpen : theme.colors.textPrimary}
+                        />
+                    </View>
+                </View>
+
+                <View>
+                    <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Add avatar</Text>
+                    <View style={[styles.posterCard, { backgroundColor: theme.colors.surface, borderColor: theme.colors.LightBlue }]}>
+
+                        {/* Avatar */}
+                        <View style={styles.buttonsCtr}>
+                            <ButtonCustom
+                                text="Camera"
+                                background={[styles.posterButton, { backgroundColor: theme.colors.LightBlue }]}
+                                textColor={[styles.posterButtonText, { color: theme.colors.primary }]}
+                                icon="camera"
+                                iconSize={20}
+                                iconColor={theme.colors.primary}
+                                onPress={pickFromCameraHandler}
+                                isPending={isPending}
+                            />
+                            <ButtonCustom
+                                text="Gallery"
+                                background={[styles.posterButton, { backgroundColor: theme.colors.LightBlue }]}
+                                textColor={[styles.posterButtonText, { color: theme.colors.primary }]}
+                                icon="image"
+                                iconSize={20}
+                                iconColor={theme.colors.primary}
+                                onPress={pickFromGalleryHandler}
+                                isPending={isPending}
+                            />
+                        </View>
+                        <View>
+                            <Text style={[styles.text, { color: theme.colors.backgroundDarck }]}>or</Text>
+                        </View>
+                        <View>
+                            <View style={[styles.inputWrapper, { marginTop: 4 }]}>
+                                <View style={styles.inputCtr}>
+                                    <TextInput
+                                        placeholder="Avatar URL"
+                                        placeholderTextColor={theme.colors.textSecondary}
+                                        value={values.avatarUrl}
+                                        onChangeText={(text) => changeHandler("avatarUrl", text)}
+                                        style={[styles.input, { borderColor: theme.colors.textSecondary, backgroundColor: isChangeAvatarUrl ? theme.colors.surface : "#bfcad3", color: theme.colors.textPrimary }, touched.avatarUrl && errors.avatarUrl ? { borderColor: theme.colors.error } : ""]}
+                                        onEndEditing={() => validateHandler("avatarUrl", values.avatarUrl)}
+                                        editable={isChangeAvatarUrl}
+                                    />
+                                    {errors.avatarUrl && touched.avatarUrl ? <Text style={[styles.error, { color: theme.colors.error }]}>{errors.avatarUrl}</Text> : ""}
+                                </View>
+                                <ButtonIcon
+                                    icon={isChangeAvatarUrl ? "lock-open-variant" : "lock"}
+                                    style={styles.iconButton}
+                                    onPress={() => setIsChangeAvatarUrl((state) => !state)}
+                                    color={isChangeAvatarUrl ? theme.colors.closeOpen : theme.colors.textPrimary}
+                                />
+                            </View>
                         </View>
                     </View>
                 </View>
-            </View>
 
-            <ButtonCustom
-                text="Save"
-                background={[styles.filledButton, { backgroundColor: theme.colors.success }]}
-                textColor={[styles.filledButtonText, { color: "white" }]}
-                icon="check-circle"
-                iconColor={"white"}
-                iconSize={20}
-                onPress={submitHandler}
-            />
-
-
-            {/* <View style={styles.actionsCtr}>
-                <ButtonCustom
-                    text="Add avatar"
-                    background={[styles.filledButton, { backgroundColor: theme.colors.primary }]}
-                    textColor={[styles.filledButtonText, { color: theme.colors.textOnPrimary }]}
-                    icon="account-box-plus-outline"
-                    iconColor={theme.colors.textOnPrimary}
-                    iconSize={20}
-                    onPress={() => { }}
-                />
                 <ButtonCustom
                     text="Save"
                     background={[styles.filledButton, { backgroundColor: theme.colors.success }]}
@@ -406,32 +394,54 @@ export default function EditProfileScreen() {
                     iconSize={20}
                     onPress={submitHandler}
                 />
-            </View> */}
-            <View style={[styles.dangerZone, { borderColor: theme.colors.error }]}>
-                <Text style={[styles.dangerZoneText, { color: theme.colors.textPrimary }]}>Danger zone</Text>
+
+
+                {/* <View style={styles.actionsCtr}>
                 <ButtonCustom
-                    text="Delete account"
-                    background={[styles.filledButton, { backgroundColor: theme.colors.error }]}
-                    textColor={[styles.filledButtonText, { color: "#FFF" }]}
-                    icon="alert-octagon"
-                    iconColor="#FFF"
-                    iconSize={30}
-                    onPress={deleteAccountHandler}
-                />
-            </View>
-        </ScrollView>
+                text="Add avatar"
+                background={[styles.filledButton, { backgroundColor: theme.colors.primary }]}
+                textColor={[styles.filledButtonText, { color: theme.colors.textOnPrimary }]}
+                icon="account-box-plus-outline"
+                iconColor={theme.colors.textOnPrimary}
+                iconSize={20}
+                onPress={() => { }}
+                    />
+                    <ButtonCustom
+                    text="Save"
+                    background={[styles.filledButton, { backgroundColor: theme.colors.success }]}
+                    textColor={[styles.filledButtonText, { color: "white" }]}
+                    icon="check-circle"
+                    iconColor={"white"}
+                    iconSize={20}
+                    onPress={submitHandler}
+                    />
+                    </View> */}
+                <View style={[styles.dangerZone, { borderColor: theme.colors.error }]}>
+                    <Text style={[styles.dangerZoneText, { color: theme.colors.textPrimary }]}>Danger zone</Text>
+                    <ButtonCustom
+                        text="Delete account"
+                        background={[styles.filledButton, { backgroundColor: theme.colors.error }]}
+                        textColor={[styles.filledButtonText, { color: "#FFF" }]}
+                        icon="alert-octagon"
+                        iconColor="#FFF"
+                        iconSize={30}
+                        onPress={deleteAccountHandler}
+                    />
+                </View>
+            </ScrollView >
+        </KeyboardAvoidingView>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
         flexGrow: 1,
-        padding: 10
+        padding: 10,
     },
     mainContainer: {
         gap: 40,
         padding: 10,
-        paddingBottom: 50
+        paddingBottom: 40
     },
     dangerZone: {
         paddingHorizontal: 30,
