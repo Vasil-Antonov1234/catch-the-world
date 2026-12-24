@@ -38,6 +38,10 @@ export function validate(values, isEditProfile = false) {
 		errors["newPassword"] = "New password is required";
 	};
 
+	if (values.oldPassword && values.oldPassword.length < 6) {
+		errors["oldPassword"] = "Old password must be at least 6 characters long";
+	};
+
 	if (values.newPassword && values.oldPassword === "") {
 		errors["oldPassword"] = "Old password is required";
 	};

@@ -154,6 +154,11 @@ export default function EditProfileScreen({ navigation }) {
             avatarUrl: ""
         }))
 
+        setErrors((state) => ({
+            ...state,
+            avatarUrl: null
+        }));
+        
         setShowSaveButton(true);
     }
 
@@ -167,6 +172,7 @@ export default function EditProfileScreen({ navigation }) {
         }))
 
         if (Object.keys(fieldErrors).length > 0 || isPending) {
+            Alert.alert(fieldErrors[Object.keys(fieldErrors)[0]]);
             return;
         };
 
@@ -242,6 +248,7 @@ export default function EditProfileScreen({ navigation }) {
             };
         };
 
+        navigation.goBack();
         setIsPending(false);
     }
 
@@ -296,13 +303,9 @@ export default function EditProfileScreen({ navigation }) {
                 </View>
 
                 {/* Change Email */}
-                <View>
+                {/* <View>
                     <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change email</Text>
                     <View style={styles.inputWrapper}>
-                        {/* <Pressable onPress={() => { }}>
-                            <Text style={[styles.loginText, { color: theme.colors.textPrimary }]}>Change email</Text>
-                            <Text style={[styles.link, { color: theme.colors.link }]}>Change email</Text>
-                        </Pressable> */}
                         <View style={styles.inputCtr}>
                             <TextInput
                                 placeholder="Email"
@@ -322,7 +325,7 @@ export default function EditProfileScreen({ navigation }) {
                             onPress={() => setIsChangeEmail((state) => !state)}
                         />
                     </View>
-                </View>
+                </View> */}
 
                 {/* Change Password */}
                 <View style={styles.passwordCtr}>

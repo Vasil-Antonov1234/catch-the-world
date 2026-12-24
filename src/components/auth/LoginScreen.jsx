@@ -1,6 +1,5 @@
 import { Pressable, View, Text, StyleSheet, TextInput, Keyboard, KeyboardAvoidingView, Platform, ActivityIndicator, Alert } from "react-native";
 import { useContext, useState } from "react";
-import ButtonPrimary from "../buttons/ButtonPrimary.jsx";
 import AuthContext from "../../contexts/AuthContext.js";
 import ButtonCustom from "../buttons/ButtonCustom.jsx";
 import { validate } from "../../utils/validate.js";
@@ -50,6 +49,7 @@ export default function LoginScreen({ navigation }) {
                 password: ""
             }));
 
+            Alert.alert(fieldErrors[Object.keys(fieldErrors)[0]]);
             return
         }
 

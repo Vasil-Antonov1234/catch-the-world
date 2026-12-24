@@ -113,8 +113,6 @@ export default function CityDetailsScreen({ navigation, route }) {
         };
     };
 
-    console.log(currentPlace?.profiles?.display_name)
-
     const isInWishList = !!(wishList.find((x) => placeId === x.id));
     const isPublic = !!currentPlace.is_public;
 
