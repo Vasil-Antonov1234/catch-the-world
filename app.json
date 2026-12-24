@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "catch-the-world",
+    "name": "Catch The World",
     "slug": "catch-the-world",
-    "version": "1.2.1",
+    "version": "1.3.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -15,7 +15,7 @@
     },
     "android": {
       "package": "com.msystem.catchtheworld",
-      "versionCode": 4,
+      "versionCode": 5,
       "adaptiveIcon": {
         "backgroundColor": "#0B4F6C",
         "foregroundImage": "./assets/adaptive-icon.png",

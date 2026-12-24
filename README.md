@@ -6,6 +6,7 @@
 ## 🔗 Links for download
 - Release - [Page](https://github.com/Vasil-Antonov1234/catch-the-world/releases)
 - Download - [APK](https://github.com/Vasil-Antonov1234/catch-the-world/releases/download/v1.2.1/app-release-v1.2.1.apk)
+- Alternative download - [APK-alternative](https://drive.google.com/file/d/1bTp_yqH2MjOfya7Aai8vd0OJjb541FV6/view?usp=sharing)
 
 ## Testing
 ### There are two users initialized on the server, which can be used for testing:
