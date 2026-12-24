@@ -517,11 +517,12 @@ const styles = StyleSheet.create({
     container: {
         flexGrow: 1,
         padding: 10,
+        paddingBottom: 40
     },
     mainContainer: {
         gap: 40,
         padding: 10,
-        paddingBottom: 40
+        paddingBottom: 100
     },
     dangerZone: {
         paddingHorizontal: 30,
