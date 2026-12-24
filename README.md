@@ -5,7 +5,7 @@
 
 ## 🔗 Links for download
 - Release - [Page](https://github.com/Vasil-Antonov1234/catch-the-world/releases)
-- Download - [APK](https://github.com/Vasil-Antonov1234/catch-the-world/releases/download/v1.2.1/app-release-v1.2.1.apk)
+- Download - [APK](https://github.com/Vasil-Antonov1234/catch-the-world/releases/download/v1.3.0/app-release-v1.3.0.apk)
 - Alternative download - [APK-alternative](https://drive.google.com/file/d/1lIKvq84BHIKOq2bzLpsPwPBxPM5DLhqc/view?usp=sharing)
 
 ## Testing
