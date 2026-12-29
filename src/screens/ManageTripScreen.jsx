@@ -155,16 +155,16 @@ export default function ManageTripScreen({ navigation, route }) {
 
     async function pickFromGalleryHandler() {
         Keyboard.dismiss();
-        
+
         const permissionResult = await ImagePicker.requestMediaLibraryPermissionsAsync();
-        
+
         if (permissionResult.granted === false) {
             Alert.alert("Permission to access gallery is required!");
             return;
         };
-        
+
         setIsPending(true);
-        
+
         let result = await ImagePicker.launchImageLibraryAsync({
             mediaTypes: ['images'],
             allowsEditing: false,
@@ -172,7 +172,7 @@ export default function ManageTripScreen({ navigation, route }) {
         });
 
         setIsPending(false);
-        
+
         if (result.canceled) {
             return;
         };
@@ -234,7 +234,7 @@ export default function ManageTripScreen({ navigation, route }) {
         };
 
         setIsPending(true);
-        
+
         const location = await Location.getCurrentPositionAsync({});
 
         const reversedLocation = await Location.reverseGeocodeAsync({
@@ -294,6 +294,9 @@ export default function ManageTripScreen({ navigation, route }) {
             setTouched({});
             setErrors({});
 
+            setBannerTextHandler(`${values.name} has been saved successfully`);
+            setBannerStyleHandler({ backgroundColor: theme.colors.success, top: "30%", textTransform: "uppercase" });
+            
             if (navigation.isFocused()) {
                 navigation.goBack();
             };
@@ -302,8 +305,6 @@ export default function ManageTripScreen({ navigation, route }) {
             Alert.alert(getErrorMessage(error));
         } finally {
             setIsPending(false);
-            setBannerTextHandler(`${values.name} has been saved successfully`);
-            setBannerStyleHandler({ backgroundColor: theme.colors.success, top: "30%", textTransform: "uppercase" });
         };
     };
 
@@ -327,7 +328,7 @@ export default function ManageTripScreen({ navigation, route }) {
             >
                 <Text style={[styles.title, { color: theme.colors.textPrimary }]}>{tripId ? "Edit Trip" : "Create a Trip"}</Text>
                 <Text style={[styles.subtitle, { color: theme.colors.textSecondary }]}>{tripId ? "Edit the details of your trip." : "Add the main details for your next destination."}</Text>
-                
+
                 <View style={styles.field}>
                     <Text style={[styles.label, { color: theme.colors.textPrimary }]}>Place name</Text>
                     <TextInput
@@ -509,7 +510,7 @@ const styles = StyleSheet.create({
         paddingBottom: 32
     },
     title: {
-        fontSize: 28, 
+        fontSize: 28,
         fontWeight: '700'
     },
     subtitle: {

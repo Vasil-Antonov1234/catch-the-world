@@ -13,7 +13,7 @@ import * as Haptics from "expo-haptics";
 const { width } = Dimensions.get("window");
 
 export default function MyTripsDelailsScreen({ navigation, route }) {
-    const { theme } = useContext(AppContext);
+    const { theme, setBannerTextHandler, setBannerStyleHandler } = useContext(AppContext);
     const [currentPlace, setCurrentPlace] = useState({});
     const [isPending, setIsPending] = useState(false);
     const [refreshing, setRefreshing] = useState(false);
@@ -51,12 +51,17 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
             {
                 text: "OK", onPress: async () => {
                     try {
+                        setRefreshing(true);
                         await tripsApi.deleteById(placeId);
                         await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
                         navigation.goBack();
+                        setBannerTextHandler(`${currentPlace?.name} has been deleted successfully`);
+                        setBannerStyleHandler({ backgroundColor: theme.colors.success, top: "30%", textTransform: "uppercase" });
                     } catch (error) {
                         Alert.alert(getErrorMessage(error));
-                    };
+                    } finally {
+                        setRefreshing(false);
+                    }
                 }
             }
         ]);
