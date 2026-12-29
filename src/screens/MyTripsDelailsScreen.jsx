@@ -56,7 +56,7 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
                         await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
                         navigation.goBack();
                         setBannerTextHandler(`${currentPlace?.name} has been deleted successfully`);
-                        setBannerStyleHandler({ backgroundColor: theme.colors.success, top: "30%", textTransform: "uppercase" });
+                        setBannerStyleHandler({ backgroundColor: theme.colors.success, top: "30%", textTransform: "uppercase", fontSize: 12 });
                         setBannerIconHandler("check-circle-outline");
                     } catch (error) {
                         Alert.alert(getErrorMessage(error));

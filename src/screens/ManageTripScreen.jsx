@@ -295,7 +295,7 @@ export default function ManageTripScreen({ navigation, route }) {
             setErrors({});
 
             setBannerTextHandler(`${values.name} has been saved successfully`);
-            setBannerStyleHandler({ backgroundColor: theme.colors.success, top: "30%", textTransform: "uppercase" });
+            setBannerStyleHandler({ backgroundColor: theme.colors.success, top: "30%", textTransform: "uppercase", fontSize: 12 });
             setBannerIconHandler("check-circle-outline");
             
             if (navigation.isFocused()) {

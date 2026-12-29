@@ -240,9 +240,9 @@ export default function EditProfileScreen({ navigation }) {
                 };
 
                 setBannerTextHandler("Your profile has been updated successfully");
-                setBannerStyleHandler({ backgroundColor: theme.colors.success, top: "30%", textTransform: "uppercase" });
+                setBannerStyleHandler({ backgroundColor: theme.colors.success, top: "30%", textTransform: "uppercase", fontSize: 12 });
                 setBannerIconHandler("check-circle-outline");
-                
+
                 navigation.goBack();
             } catch (error) {
                 console.log(getErrorMessage(error));

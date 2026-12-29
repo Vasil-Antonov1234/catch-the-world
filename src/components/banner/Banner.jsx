@@ -15,7 +15,7 @@ export default function Banner({ text = "DISCONNECTED", style = {}, icon = "conn
 
     return (
         <View style={[styles.container, { backgroundColor: theme.colors.error }, style]}>
-            <Text style={styles.text}>{text}</Text>
+            <Text style={styles.text}>{text === "" ? "DISCONNECTED" : text}</Text>
             <Icon source={icon} size={14} color="white" />
         </View>
     );
@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     },
     text: {
         color: "white",
-        fontSize: 10,
+        fontSize: 12,
         fontWeight: 700
     }
 })
