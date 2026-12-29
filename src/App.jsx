@@ -11,7 +11,7 @@ import LoadingScreen from './components/loading-scren/LoadingScreen.jsx';
 
 export default function App() {
     const { isAuthenticated, isSessionLoaded } = useContext(AuthContext);
-    const { theme, isDarkTheme } = useContext(AppContext);
+    const { theme, isDarkTheme, bannerText, bannerStyle } = useContext(AppContext);
 
     if (!isSessionLoaded) {
         return <LoadingScreen />;
@@ -21,7 +21,12 @@ export default function App() {
         <SafeAreaProvider>
             <StatusBar style={isDarkTheme ? "light" : "dark"} animated />
             <NavigationContainer theme={theme} >
-                <Banner text="DISCONNECTED" icon="connection"/>
+                <Banner
+                    text={bannerText} 
+                    icon="connection" 
+                    additionalState={bannerText !== ""} 
+                    style={bannerStyle}
+                />
                 {isAuthenticated ?
                     <RootNavigator /> : <AuthNavigator />
                 }

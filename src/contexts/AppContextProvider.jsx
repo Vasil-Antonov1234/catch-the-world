@@ -14,7 +14,9 @@ export default function AppContextProvider({ children }) {
     const [manualDarkTheme, setManualDarkTheme] = usePersistedState("manualDarkTheme", null);
     const colorScheme = useColorScheme();
     const isDarkTheme = manualDarkTheme ?? colorScheme === 'dark';
-    
+    const [bannerText, setBannerText] = useState("");
+    const [bannerStyle, setBannerStyle] = useState({});
+
     const lightTheme = useMemo(() => ({
         ...DefaultTheme,
         dark: false,
@@ -145,6 +147,15 @@ export default function AppContextProvider({ children }) {
         setManualDarkTheme((state) => !state);
     };
 
+    function setBannerTextHandler(text) {
+        setBannerText(text);
+        setTimeout(() => setBannerText(""), 3000);
+    };
+
+    function setBannerStyleHandler(style) {
+        setBannerStyle(style);
+        setTimeout(() => setBannerStyle({}), 3000);
+    };
 
     const AppContextValues = {
         wishList,
@@ -154,7 +165,11 @@ export default function AppContextProvider({ children }) {
         isDarkTheme,
         resetTheme,
         toggleTheme,
-        theme: isDarkTheme ? darckTheme : lightTheme
+        theme: isDarkTheme ? darckTheme : lightTheme,
+        bannerText,
+        setBannerTextHandler,
+        bannerStyle,
+        setBannerStyleHandler
     };
 
     return (

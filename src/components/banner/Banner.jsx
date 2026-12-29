@@ -4,12 +4,12 @@ import { StyleSheet, View, Text } from "react-native";
 import AppContext from "../../contexts/AppContext.js";
 import { Icon } from "react-native-paper";
 
-export default function Banner({ text, style = {}, icon = undefined }) {
+export default function Banner({ text = "DISCONNECTED", style = {}, icon = undefined, additionalState = false }) {
     const { theme } = useContext(AppContext);
 
     const { isOffline } = useNetInfo();
 
-    if (!isOffline) {
+    if (!isOffline && !additionalState) {
         return null;
     };
 

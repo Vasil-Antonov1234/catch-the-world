@@ -8,7 +8,11 @@ const AppContext = createContext({
    isDarkTheme: false,
    resetTheme() { },
    toggleTheme() { },
-   theme: {}
+   theme: {},
+   bannerText: "",
+   setBannerTextHandler(text) {},
+   bannerStyle: {},
+   setBannerStyleHandler(style) {},
 });
 
 export default AppContext;
