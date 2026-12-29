@@ -36,7 +36,7 @@ export default function ManageTripScreen({ navigation, route }) {
     const [isShowDurationModal, setIsShowDurationModal] = useState(false);
     const [isPending, setIsPending] = useState(false);
     const headerHeight = useHeaderHeight();
-    const { theme, setBannerTextHandler, setBannerStyleHandler } = useContext(AppContext);
+    const { theme, setBannerTextHandler, setBannerStyleHandler, setBannerIconHandler } = useContext(AppContext);
     const scrollRef = useRef(null);
     const scrollYRef = useRef(0);
 
@@ -296,6 +296,7 @@ export default function ManageTripScreen({ navigation, route }) {
 
             setBannerTextHandler(`${values.name} has been saved successfully`);
             setBannerStyleHandler({ backgroundColor: theme.colors.success, top: "30%", textTransform: "uppercase" });
+            setBannerIconHandler("check-circle-outline");
             
             if (navigation.isFocused()) {
                 navigation.goBack();

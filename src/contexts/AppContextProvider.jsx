@@ -16,6 +16,7 @@ export default function AppContextProvider({ children }) {
     const isDarkTheme = manualDarkTheme ?? colorScheme === 'dark';
     const [bannerText, setBannerText] = useState("");
     const [bannerStyle, setBannerStyle] = useState({});
+    const [bannerIcon, setBannerIcon] = useState("connection");
 
     const lightTheme = useMemo(() => ({
         ...DefaultTheme,
@@ -157,6 +158,11 @@ export default function AppContextProvider({ children }) {
         setTimeout(() => setBannerStyle({}), 3000);
     };
 
+    function setBannerIconHandler(icon) {
+        setBannerIcon(icon);
+        setTimeout(() => setBannerIcon("connection"), 3000);
+    };
+
     const AppContextValues = {
         wishList,
         addToWishlist,
@@ -169,7 +175,9 @@ export default function AppContextProvider({ children }) {
         bannerText,
         setBannerTextHandler,
         bannerStyle,
-        setBannerStyleHandler
+        setBannerStyleHandler,
+        bannerIcon,
+        setBannerIconHandler
     };
 
     return (

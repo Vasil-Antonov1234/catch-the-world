@@ -17,7 +17,7 @@ import { File } from 'expo-file-system';
 export default function EditProfileScreen({ navigation }) {
     const headerHeight = useHeaderHeight();
 
-    const { theme } = useContext(AppContext);
+    const { theme, setBannerTextHandler, setBannerStyleHandler, setBannerIconHandler } = useContext(AppContext);
     const { user, onLogout, userProfile, updateUserProfile } = useContext(AuthContext);
 
     const initialValues = {
@@ -239,6 +239,10 @@ export default function EditProfileScreen({ navigation }) {
                     return;
                 };
 
+                setBannerTextHandler("Your profile has been updated successfully");
+                setBannerStyleHandler({ backgroundColor: theme.colors.success, top: "30%", textTransform: "uppercase" });
+                setBannerIconHandler("check-circle-outline");
+                
                 navigation.goBack();
             } catch (error) {
                 console.log(getErrorMessage(error));

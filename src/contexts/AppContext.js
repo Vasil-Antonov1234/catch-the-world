@@ -13,6 +13,8 @@ const AppContext = createContext({
    setBannerTextHandler(text) {},
    bannerStyle: {},
    setBannerStyleHandler(style) {},
+   bannerIcon: "connection",
+   setBannerIconHandler(icon) {},
 });
 
 export default AppContext;
