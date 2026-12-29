@@ -132,8 +132,12 @@ export async function deleteById(id) {
 export async function updateById(id, values) {
 
     try {
-        const result = await api.put('/trips', {
-            ...values,
+        const result = await api.patch('/trips', {
+            name: values.name,
+            location: values.location,
+            poster: values.poster,
+            description: values.description,
+            rating: values.rating,
             startdate: convertDate(values.startdate, true),
             enddate: convertDate(values.enddate, true)
         }, {
