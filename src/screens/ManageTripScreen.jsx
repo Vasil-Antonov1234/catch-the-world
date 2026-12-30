@@ -25,7 +25,9 @@ const initialValues = {
     rating: 0,
     description: "",
     startdate: null,
-    enddate: null
+    enddate: null,
+    latitude: null,
+    longitude: null
 };
 
 export default function ManageTripScreen({ navigation, route }) {
@@ -229,7 +231,8 @@ export default function ManageTripScreen({ navigation, route }) {
         const { status } = await Location.requestForegroundPermissionsAsync();
 
         if (status !== 'granted') {
-            setErrorMsg('Permission to access location was denied');
+            // setErrorMsg('Permission to access location was denied');
+            Alert.alert('Permission to access location was denied');
             return;
         };
 
@@ -237,12 +240,17 @@ export default function ManageTripScreen({ navigation, route }) {
 
         const location = await Location.getCurrentPositionAsync({});
 
+        const latitude = location.coords.latitude;
+        const longitude = location.coords.longitude;
+
         const reversedLocation = await Location.reverseGeocodeAsync({
             latitude: location.coords.latitude,
             longitude: location.coords.longitude
         });
 
         changeHandler("location", `${reversedLocation[0].country}, ${reversedLocation[0].region}`);
+        changeHandler("latitude", latitude);
+        changeHandler("longitude", longitude);
         setIsPending(false);
     };
 
@@ -297,7 +305,7 @@ export default function ManageTripScreen({ navigation, route }) {
             setBannerTextHandler(`${values.name} has been saved successfully`);
             setBannerStyleHandler({ backgroundColor: theme.colors.success, top: "30%", textTransform: "uppercase", fontSize: 12 });
             setBannerIconHandler("check-circle-outline");
-            
+
             if (navigation.isFocused()) {
                 navigation.goBack();
             };

@@ -139,7 +139,9 @@ export async function updateById(id, values) {
             description: values.description,
             rating: values.rating,
             startdate: convertDate(values.startdate, true),
-            enddate: convertDate(values.enddate, true)
+            enddate: convertDate(values.enddate, true),
+            latitude: values.latitude,
+            longitude: values.longitude
         }, {
             params: { id: `eq.${id}` }
         });
@@ -151,8 +153,6 @@ export async function updateById(id, values) {
 };
 
 export async function changeIsPublic(tripId, state) {
-
-    console.log("test")
 
     try {
         await api.patch(

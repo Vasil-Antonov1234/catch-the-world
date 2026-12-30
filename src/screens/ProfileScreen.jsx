@@ -87,7 +87,7 @@ export default function ProfileScreen({ navigation }) {
                     <>
                         <StatCard value={myTrips.length} label1="Trips" label2="Counter" />
                         <StatCard value={myPublicTrips.length} label1="Shared" label2="Places" />
-                        <StatCard value={visited.length} label1="Visited" label2="Countries" />
+                        <StatCard value={visited.length} label1="Visited" label2="Places" />
                     </>
                 )}
             </View>

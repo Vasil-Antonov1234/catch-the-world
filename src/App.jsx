@@ -25,7 +25,7 @@ export default function App() {
                 <Banner
                     text={bannerText} 
                     icon={bannerIcon}
-                    additionalState={bannerText !== ""} 
+                    additionalState={bannerText !== ""}
                     style={bannerStyle}
                 />
                 {isAuthenticated ?

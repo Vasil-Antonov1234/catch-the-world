@@ -1,8 +1,8 @@
-import { ActivityIndicator, Alert, Dimensions, Image, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
+import { ActivityIndicator, Alert, Dimensions, Image, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, View, Linking } from "react-native";
 import { useFocusEffect } from "@react-navigation/native";
 import { useContext, useEffect, useState, useCallback } from "react";
 import { Ionicons } from "@expo/vector-icons";
-import { useNavigation } from "@react-navigation/native";
+import { Icon } from "react-native-paper";
 import { SafeAreaView } from "react-native-safe-area-context";
 import AppContext from "../contexts/AppContext.js";
 import { tripsApi } from "../api/index.js";
@@ -85,6 +85,11 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
         };
     };
 
+    function openInMaps(latitude, longitude, label) {
+        const url = `https://www.google.com/maps/search/?api=1&query=${latitude}, ${longitude}`;
+        Linking.openURL(url);
+    };
+
     return (
         <SafeAreaView
             style={[styles.screen, { backgroundColor: theme.colors.surface }]}
@@ -119,6 +124,14 @@ export default function MyTripsDelailsScreen({ navigation, route }) {
                         </View>
                     </View>
                     <Text style={[styles.title, { color: theme.colors.textPrimary }]} numberOfLines={1}>{currentPlace.name}</Text>
+                    <View style={styles.openMapsWrapper}>
+                        <Pressable onPress={() => openInMaps(currentPlace.latitude, currentPlace.longitude, currentPlace.name)} style={[styles.openMapsBtn, { backgroundColor: theme.colors.accent }]}>
+                            <View style={styles.openMapsCtr}>
+                                <Text style={[styles.openMapsText, { color: theme.colors.textOnPrimary }]}>Open in Maps</Text>
+                                <Icon source="map-marker" color={theme.colors.textOnPrimary} size={14}/>
+                            </View>
+                        </Pressable>
+                    </View>
                 </View>
                 <View style={styles.amenitiesRow}>
                     <Amenity icon="calendar" label={currentPlace.startdate} theme={theme} text="start date" />
@@ -317,5 +330,23 @@ const styles = StyleSheet.create({
     },
     buttonIconCtr: {
         alignItems: "center"
+    },
+    openMapsWrapper: {
+        padding: 10,
+        alignItems: "flex-end"
+    },
+    openMapsBtn: {
+        paddingHorizontal: 10,
+        paddingVertical: 5,
+        borderRadius: 10
+    },
+    openMapsText: {
+        fontSize: 10,
+        fontWeight: 700
+    },
+    openMapsCtr: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 7
     }
 });
