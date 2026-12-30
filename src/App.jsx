@@ -8,6 +8,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppContext from './contexts/AppContext.js';
 import Banner from './components/banner/Banner.jsx';
 import LoadingScreen from './components/loading-scren/LoadingScreen.jsx';
+import OfflineScreen from './screens/OfflineScreen.jsx';
 
 export default function App() {
     const { isAuthenticated, isSessionLoaded } = useContext(AuthContext);
@@ -31,6 +32,7 @@ export default function App() {
                     <RootNavigator /> : <AuthNavigator />
                 }
             </NavigationContainer>
+            <OfflineScreen />
         </SafeAreaProvider>
     );
 }

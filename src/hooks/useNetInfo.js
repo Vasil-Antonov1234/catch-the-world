@@ -11,7 +11,8 @@ export default function useNetInfo() {
         return () => unsubscribe();
     }, []);
 
-    const isOffline = netInfo ? !netInfo.isConnected || !netInfo.isInternetReachable : false;
+    // Both values are null while still unknown, which must not count as offline
+    const isOffline = netInfo?.isConnected === false || netInfo?.isInternetReachable === false;
     
     return { isOffline };
 }
