@@ -14,7 +14,7 @@ export default function AddingDatesScreen({ navigation, route }) {
     const [selectedDate, setSelectedDate] = useState(null);
     const [isShowModal, setIsShowModal] = useState(false);
     const [isShowDurationModal, setIsShowDurationModal] = useState(false);
-    const { theme, removeFromWishlist, wishList } = useContext(AppContext);
+    const { theme, removeFromWishlist, wishList, setBannerTextHandler, setBannerStyleHandler, setBannerIconHandler } = useContext(AppContext);
     const [isTripDeleted, setIsTripDeleted] = useState(false);
 
     const placeId = route.params.placeId;
@@ -94,12 +94,17 @@ export default function AddingDatesScreen({ navigation, route }) {
                 description: currentPlace.description,
                 rating: currentPlace.rating,
                 startdate: startDate,
-                enddate: endDate
+                enddate: endDate,
+                latitude: currentPlace.latitude,
+                longitude: currentPlace.longitude
             });
 
             setIsShowDurationModal(false);
             removeFromWishlist(wishlistId);
-            Alert.alert("Success", `${currentPlace.name} has been added to your trips`);
+            // Alert.alert("Success", `${currentPlace.name} has been added to your trips`);
+            setBannerTextHandler(`${currentPlace.name} has been added to your trips`);
+            setBannerStyleHandler({ backgroundColor: theme.colors.success, top: "30%", textTransform: "uppercase", fontSize: 12 });
+            setBannerIconHandler("check-circle-outline");
             navigation.goBack();
 
         } catch (error) {
