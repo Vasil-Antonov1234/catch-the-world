@@ -97,7 +97,7 @@ The application navigates conditionally by checking the current authentication s
 The main/root navigator is a bottom tab navigator that contains three tabs:
 * **Home** - A catalog of locations organized by continents and a button which leads to a screen that contains places shared by users.
 * **Wishlist** - A place where destinations chosen by you, from the catalog or the shared places screen, wait for you to specify a travel date, which creates a new entry in your trips (without an option to make it public).
-* **Profile** - Brief information about you. Option to switch between light and dark theme. A button which leads to your trips. And a logout button.
+* **Profile** - Brief information about you. Option to switch between light and dark theme. A button which leads to your trips, logout button and "Edit Profile" button. The "Edit Profile" button navigates to the screen where you can add, change or remove your avatar, options to change your name and password and a button which allows you to delete your profile.
 
 #### Nested Navigation
 Each of the three tabs of the root navigator contains a nested stack navigator:
@@ -111,6 +111,7 @@ Each of the three tabs of the root navigator contains a nested stack navigator:
   * Adding dates screen
 * **Profile tab** - contains the Profile navigator with:
   * Profile screen
+  * Edit profile screen
   * My trips screen
   * My trip details screen (different from the Destination Details screen)
   * Manage trip screen (reusable for create/edit trip)
@@ -206,12 +207,12 @@ Beyond text inputs the app uses:
 
 * **Image Picker and Location** - the user selects a photo (from the gallery or make it by the camera) for the trip poster, and the image is uploaded to Supabase file storage. The user can use his current loction for the trip location.
 * **Secure Store** - the user session is stored in the device's encrypted storage.
-* **Network status (NetInfo)** - the app detects when the device has no internet connection and display a banner to show this.
+* **Network status (NetInfo)** - the app detects when the device has no internet connection and displays a screen which briefly says to the user that there is no connection and the application is not available offline. The users are unable to interact with the application while there is no connection. When the connection is restored the application automatically returns to it's normal state.
 * **Haptic** - the app triggers haptic feedback when persisted app state is saved (for example after wishlist changes) or when a trip is deleted from my trips.
 
 #### Usage Description
 
-* The Image Picker (gallery and camera) is used on the Manage trip screen and provides the picture shown on the trip card and details.
+* The Image Picker (gallery and camera) is used on the Manage trip screen and on the Edit profile screen. It provides the picture shown on the trip card and details and the avatar shown on the profile screen.
 * Secure Store keeps the user logged in after the app is restarted.
 * NetInfo is used to inform the user when there is no connection.
 
